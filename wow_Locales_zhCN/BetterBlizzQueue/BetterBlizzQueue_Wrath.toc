@@ -1,0 +1,13 @@
+## Interface: 30404, 38000, 38002
+## Title: Better|cff00c0ffBlizz|rQueue
+## Author: Bodify
+## Version: 1.1.5
+## Notes: Shows a timer for your PvP/PvE Queue Pop
+## SavedVariables: BetterBlizzQueueDB
+## IconAtlas: gmchat-icon-blizz
+
+locales\enUS.lua
+locales\zhCN.lua
+locales\locale.lua
+
+BetterBlizzQueue_Classic.lua

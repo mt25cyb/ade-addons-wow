@@ -351,6 +351,78 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
 - 节日名取官方日历用词：新年节 / 爱就在空中 / 贵族花园节 / 儿童周 / 仲夏火焰节 / 美酒节 /
   万圣节 / 亡者节 / 朝圣者的恩赐 / 冬幕节 / 暗月马戏团 / 魔兽世界周年庆。
 
+### AuctionMaster（A-①：语言文件缺失新建，自研 Locale 注册表，2026-11-24）
+
+- 判定：`AuctionMaster` v11.8.4（Udorn，`X-Localizations: enUS, deDE`）有自研 locale
+  机制但无 zhCN——`src/locale/Locale.lua` 注册表（`AM.Locale.Texts(code)` 填表 + enUS 为
+  base 叠加覆盖 + `AM.L` 元表缺键返回 key），`Core.lua` 启动时 `Locale.Apply(GetLocale())`
+  **按客户端语言自动生效**（另有 `/am locale` 开发者 override）→ 新建 `src/locale/zhCN.lua`
+  + TOC 登记即生效，A-①。
+- 主档：[`AuctionMaster_zhCN.lua`](AuctionMaster_zhCN.lua)（版本头 + 464 键全量自译，
+  分段与键序对齐 enUS.lua）。键为**固定 key**（`SCAN_BAR`/`LEDGER_NET` 等 18 段），非英文原文。
+- **TOC 登记**：镜像 `AuctionMaster.toc` 的 `src/locale/deDE.lua` 行后加 `src/locale/zhCN.lua`
+  ——TOC 行是成果的一部分，**上游重装/更新后需重打**（sync 只管语言文件）。
+- 术语：完整扫描/市场价/账本（Ledger）与日志（Journal）/捡漏（Bargains）/挂售/退回/押金/
+  拍卖行抽成（AH cut）/分解（Disenchant）；`Warband bank`=战团银行（官译）。
+- 校验：464=464 缺失 0、占位符不一致 0、值相同 4（`%d/%d`/`<=`/`AuctionMaster`/`Discord`
+  合理同文）；落点 Lua OK、sync 幂等 EQUAL、check_versions MATCH。
+- 工具链：sync `SYNC_FILES`、check_versions `HEADER_FILES`、diff_keys `ADDONS` 三处登记
+  （routine 维护全可用）。
+
+### BetterBlizzFrames / BetterBlizzPlates（A-②：官方收录 zhCN + 社区修正版对比裁决，2026-11-24）
+
+- 判定：官方已自带**全量覆盖**的 zhCN（BBF 1921 键、BBP 2161 键，与 enUS 键集合完全一致）；
+  `_temp/_CN` 下有社区修正包（同版本 v2.2.3c/v2.2.5c，仅改 zhCN.lua + 源码注入）。
+- **对比裁决**（键级 diff：BBF 928 译值不同 = 纯标点 394 + 实质 534；BBP 519 = 47 + 472）：
+  实质差异绝大多数是排版风格（CN 版半角标点紧贴 vs 官方全角规范），少数真实译法差异中
+  **官方版整体占优**（术语保守、姓名板 340 处统一）。CN 版贡献的是方向提示：
+  `Retail`→「正式服」（官方版错译「零售」，BBF 2 键）、`Pandemic` 应译出（官方版保留英文，
+  CN 版译「恶疾」错，正确官译为术士机制「瘟疫肆虐」，共 21 处值内替换）、
+  `Forever`→官方译名「无限」（CN 版「无限服」方向正确，见下条更正）。
+- 修正落地（主档＝官方 zhCN 全文 + 受控修正，脚本生成）：
+  `BetterBlizzFrames_zhCN.lua`（零售→正式服 2 键 + 值内 Pandemic→瘟疫肆虐 + Forever 16 键）、
+  `BetterBlizzPlates_zhCN.lua`（值内 Pandemic→瘟疫肆虐 11 键 + Forever 6 键）。
+  键集合/键序/键名不动。
+- **Forever 官方译名更正**（2026-11-24，用户提供启动器截图证实：暴雪官方译名为
+  《魔兽世界》："无限"，"冒险永无止境"）：初版误判「无限」为 CN 版自创而保留英文 Forever，
+  已纠正——值内 `Forever`/`WoW Forever`/`WoW: Forever` 统一改为「“无限”」（BBF 16 键、
+  BBP 6 键，整键精确替换 + 长串局部替换）；`Retail/Forever` 并列表述统一为「正式服/“无限”」。
+  **经验：客户端版本名是否为社区自创，先查官方启动器/官网译名再裁决。**
+- **刻意不改**：`%1$s`/`%2$s` 位置参数（BBF `Tooltip_Icon_Tweaks_Move` 语序调换需要，
+  koKR/deDE/zhTW 官方翻译同写法，客户端支持）；CN 版的源码注入（968 行中文更新公告）与
+  去 Patreon 改动——超出翻译范畴，不采纳。
+- 校验：键数 1921/2161 双 0 缺失、值内 Pandemic/零售/Forever 残留均 0、双 Lua OK、
+  sync EQUAL 幂等、check_versions MATCH、diff_keys untranslated 5/2 条均合理（A/B 单字母、
+  Icon_Pvp、Name_Bg_SharedMedia、Snowfall_Keypress、Toggle_PvE/PvP 等技术名/缩写）。
+- 工具链：sync/check_versions/diff_keys 三处登记。⚠ 此类「官方收录 zhCN + 修正」插件
+  上游更新后会整体覆盖镜像 zhCN.lua——例行体检时 diff_keys 对照后**直接把修正重放**。
+  版本头首行必须保持规范格式（`（基准 enUS <版本>）` 后直接闭括号），附加说明放次行，
+  否则 check_versions 正则不识别。
+
+### BetterBlizzQueue（新类型：语言机制注入改造，v1.1.5，2026-11-24）
+
+- 判定：Bodify 小插件（BBF 同作者，队列弹出计时器），**无任何本地化机制**，retail 与
+  classic 两套源码（主 TOC + 5 分客户端 TOC）共 13 处硬编码英文。
+- **多语言改造**（用户指定仅 enUS + zhCN）：
+  - 新建 `locales/locale.lua` 加载器：`BBQL` 全局注册表，`GetLocale()` 选表、缺键回退
+    enUS；TOC 中语言文件先于主 lua 加载。
+  - 新建 `locales/enUS.lua` / `locales/zhCN.lua`：13 键（固定 key：`QUEUE_EXPIRES_IN`/
+    `DUNGEON_POPPED_*`/`POPPED_*`/`SAFEQUEUE_CONFLICT`/`BBF_INTEGRATION`/`SETTINGS_TITLE`/
+    3 个复选框/`CHAT_PREFIX`）。**逐条赋值统一用局部变量 `L.xxx = "..."`**（RG 的
+    `dotted` 口径同构）——初版用 `BBQL.enUS = { ... }` 表结构 diff_keys 解析到 0 键，
+    表内项无点号前缀不可解析。
+  - 两个源码文件各 12 处替换（`local L = BBQL.L` 注入 + 13 处字符串改 L 引用），脚本
+    逐条断言恰好命中 1 次 + 硬编码残留检查；6 个 TOC 各插入 locales 三行。
+- 术语：队列即将过期/队列立即弹出/地下城队列在 %s 后弹出/启用 5 秒预警音/隐藏其他计时条
+  （如 BigWigs）；`CHAT_PREFIX` 的 `QueueTimer:` 译「队列计时器:」（色码保留）。
+- 工具链：sync 登记全部 11 个文件（3 locales + 2 源码 + 6 TOC，**源码与 TOC 均为成果，
+  上游更新后全量重放**）；check_versions（版本头在 locales/zhCN.lua，`TaxiCatalog` 式
+  子路径登记）；diff_keys `dotted: r"L\.\w+"`。⚠ 首次落盘镜像需先建 `locales/` 子目录
+  （sync 不自建父目录，缺目录报 `NO_LOCALE`）。
+- 校验：13=13 缺失 0、5 文件 Lua OK、sync 幂等 EQUAL、check_versions MATCH。
+- 经验：新语言键形态要与 diff_keys 既有口径对齐（`L["KEY"]=` 或 `X.y.z=` 逐条赋值），
+  纯表构造 `{ KEY = "..." }` 无法被解析。
+
 ### CooldownManagerProfiles_LocalesPatch（D 类外挂补丁：由 _temp 旧 ADE 迁移，2026-11-24）
 
 - 目标插件判定：`CooldownManagerProfiles` 2.3.1（AqueGen）**无任何本地化机制**——无
