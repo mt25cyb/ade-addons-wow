@@ -1,5 +1,9 @@
 # adeBagPack CHANGELOG
 
+## v6.5-r001-a20 - 2026-11-24（Bagnon/Bagnonium 背包与银行整理按钮，并入 Extra）
+
+**按用户要求新增外部背包插件支持，遵循「Extra 子目录下以被支持插件为名」的项目约定（不是独立插件）：新增 `Extra/Bagnon.lua`，参考只读镜像 `BankStack_Button_for_Bagnon_and_Bagnonium` v2.0.1（原作者 Fr0stwing，MIT，原插件零修改）的实现手法——`Frames:New("inventory"/"bank")` 取帧、hook Bagnon `PlaceMenuButtons`（加宽 24px）/`PlaceSearchBar`/`PlaceTitle` 预留标题栏槽位、hook Bagnonium `GetExtraButtons`/`Layout` 插透明 spacer 并重锚按钮链；排序动作改为直接调用本插件 `ABP.Pack:Start(target)` / `SetTransfer(dir)`（不再模拟聊天框 slash 命令），整理中左键点击走 `Pack:Stop()` 中止，右键菜单列出四个整理目标 + 三个转移方向 + 设置；银行帧按激活 tab 选 `bank`/`accountbank`。按 Extra 模块模式接入：`Core.MODULE_KEYS` 加 `Bagnon`、`External:Apply` 委托 `Bagnon:ApplySettings()` 即时挂/卸、`InitDB` 增 `external.bagnonButton`（默认 true）、`Options` 增开关（Bagnon/Bagnonium 任一加载才可用）、三语各增 3 键、`TOC` 在 `External.lua` 前加载。TOC bump v6.5-r001-a20。**
+
 ## v6.5-r001-a19 - 2026-11-21（修复：adeBP 整理按钮跟随 Baganator 排序按钮显隐）
 
 **修复用户实测问题：Baganator 设置可单独指定每个按钮 show/hide/alt（镜像 `Baganator/ItemViewCommon/Buttons.lua:72-110` 读 `BUTTONS` 配置），把 sort 设为 hide 后 adeBP 标题栏整理按钮也一起消失。根因：`Extra/Baganator.lua` 的 `ReflowButtons()` 把 `sortBtn:IsShown()` 当作 adeBP 按钮的隐藏条件。按 `Extra/Blizzard.lua:103-132` 的解耦模式改造：① 显隐只由本插件开关 `external.baganatorButton` 决定，sort 隐藏不再隐藏本按钮；② 锚点分两路——sort 可见照旧锚其左侧，sort 隐藏时回退到 `mgr.active.topRight[1]`（当前可见链最右按钮，通常 customise，即 sort 原位置），无可见按钮时照 `Buttons.lua:125-128` 锚 `view.CloseButton`；左邻重锚逻辑改用实际 anchor 查找；③ FrameLevel 显式设 700（与 Baganator `Arrange()` 一致），不再取可能隐藏的 sortBtn。Baganator 设置变更触发 `SettingChanged("buttons.*")` → `Arrange()` → hook 自动重排，无需新增事件。TOC bump v6.5-r001-a19。**

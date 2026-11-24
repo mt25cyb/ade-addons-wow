@@ -97,6 +97,9 @@ L["DESC_BAGANATOR_SORT"] = "Adds 'adeBagPack' to Baganator's container sort opti
 L["LABEL_BAGANATOR_BUTTON"] = "Button inside Baganator views"
 L["DESC_BAGANATOR_BUTTON"] = "Shows an icon sort button to the left of Baganator's title-bar sort button in the backpack/bank (incl. warband bank) views (left-click: sort the active container; Shift combos transfer items - see the button tooltip)."
 L["DESC_NEED_BAGANATOR"] = "Baganator is not loaded - install and enable it to use these options."L["SRC_BUILTIN"] = "Built-in"
+L["LABEL_BAGNON_BUTTON"] = "Bagnon/Bagnonium sort button"
+L["DESC_BAGNON_BUTTON"] = "Shows an icon sort button in the Bagnon / Bagnonium bag and bank title bars (left-click: sort the active container; click again while sorting: abort; Shift+left: transfer to/from bank - see the button tooltip)."
+L["DESC_NEED_BAGNON"] = "Neither Bagnon nor Bagnonium is loaded - install and enable one to use this option."
 -- ============ P3 入口（Minimap.lua / Extra/Blizzard.lua / Extra/Baganator.lua） ============
 L["MENU_SETTINGS"] = "Settings"
 L["MENU_SORT_BAGS"] = "Sort bags"

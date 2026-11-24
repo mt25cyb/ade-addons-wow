@@ -233,6 +233,18 @@ sections.external = {
             return L["DESC_NEED_BAGANATOR"]
         end,
     }, "external.baganatorButton"),
+    KeySpec({
+        kind = "toggle", label = L["LABEL_BAGNON_BUTTON"],
+        disabled = function()
+            return not UIKit.IsAddOnLoaded("Bagnon") and not UIKit.IsAddOnLoaded("Bagnonium")
+        end,
+        desc = function()
+            if UIKit.IsAddOnLoaded("Bagnon") or UIKit.IsAddOnLoaded("Bagnonium") then
+                return L["DESC_BAGNON_BUTTON"]
+            end
+            return L["DESC_NEED_BAGNON"]
+        end,
+    }, "external.bagnonButton"),
 }
 -- ============ 统计 / 恢复默认 ============
 
@@ -246,7 +258,7 @@ local sectionKeys = {
     sort = { "desc", "symmetricJunk" },
     categories = { "orders.CustomOrder", "orders.EquipLocOrder" },
     interface = { "showmessage", "messageframe", "minimap.hide", "minimap.minimapPos" },
-    external = { "external.junkSource", "external.infoSource", "external.baganatorSort", "external.baganatorButton" },
+    external = { "external.junkSource", "external.infoSource", "external.baganatorSort", "external.baganatorButton", "external.bagnonButton" },
 }
 
 local function SameValue(a, b)

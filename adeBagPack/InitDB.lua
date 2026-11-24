@@ -25,6 +25,7 @@ ns.defaults = {
             infoSource = "builtin",       -- 物品信息来源：builtin | itemera
             baganatorSort = false,        -- 注册为 Baganator 容器排序
             baganatorButton = true,       -- Baganator 视图内注入整理按钮（RegisterRegion）
+            bagnonButton = true,          -- Bagnon / Bagnonium 背包与银行标题栏注入整理按钮
         },
     },
     global = {},

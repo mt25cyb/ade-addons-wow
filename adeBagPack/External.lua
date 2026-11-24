@@ -98,6 +98,9 @@ function External:Apply()
     if ABP.Baganator and ABP.Baganator.ApplySettings then
         ABP.Baganator:ApplySettings()
     end
+    if ABP.Bagnon and ABP.Bagnon.ApplySettings then
+        ABP.Bagnon:ApplySettings()
+    end
 end
 
 function External:Init()

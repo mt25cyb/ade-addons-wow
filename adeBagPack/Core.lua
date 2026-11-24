@@ -32,7 +32,7 @@ ABP.version = meta.version
 
 ABP.Debug = function() end
 
-ABP.MODULE_KEYS = { "Config", "Rule", "Bag", "Slot", "Item", "Group", "Pack", "External", "Minimap", "Blizzard", "Baganator" }
+ABP.MODULE_KEYS = { "Config", "Rule", "Bag", "Slot", "Item", "Group", "Pack", "External", "Minimap", "Blizzard", "Baganator", "Bagnon" }
 
 function ABP:InitModules()
     for _, key in ipairs(self.MODULE_KEYS) do
