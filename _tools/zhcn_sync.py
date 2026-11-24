@@ -52,6 +52,29 @@ ADDONS = {
     "MinimalArchaeology": [
         ("MinimalArchaeology_zhCN.lua", "MinimalArchaeology/addon/locales/ZhCN.lua"),
     ],
+    "AuctionMaster": [
+        ("AuctionMaster_zhCN.lua", "AuctionMaster/src/locale/zhCN.lua"),
+    ],
+    "BetterBlizzFrames": [
+        ("BetterBlizzFrames_zhCN.lua", "BetterBlizzFrames/locales/zhCN.lua"),
+    ],
+    "BetterBlizzPlates": [
+        ("BetterBlizzPlates_zhCN.lua", "BetterBlizzPlates/locales/zhCN.lua"),
+    ],
+    # BetterBlizzQueue：多语言改造（E 类）——语言文件 + 源码 + TOC 均为成果，全量落盘
+    "BetterBlizzQueue": [
+        ("BetterBlizzQueue/locales/locale.lua", "BetterBlizzQueue/locales/locale.lua"),
+        ("BetterBlizzQueue/locales/enUS.lua", "BetterBlizzQueue/locales/enUS.lua"),
+        ("BetterBlizzQueue/locales/zhCN.lua", "BetterBlizzQueue/locales/zhCN.lua"),
+        ("BetterBlizzQueue/BetterBlizzQueue.lua", "BetterBlizzQueue/BetterBlizzQueue.lua"),
+        ("BetterBlizzQueue/BetterBlizzQueue_Classic.lua", "BetterBlizzQueue/BetterBlizzQueue_Classic.lua"),
+        ("BetterBlizzQueue/BetterBlizzQueue.toc", "BetterBlizzQueue/BetterBlizzQueue.toc"),
+        ("BetterBlizzQueue/BetterBlizzQueue_Cata.toc", "BetterBlizzQueue/BetterBlizzQueue_Cata.toc"),
+        ("BetterBlizzQueue/BetterBlizzQueue_Mists.toc", "BetterBlizzQueue/BetterBlizzQueue_Mists.toc"),
+        ("BetterBlizzQueue/BetterBlizzQueue_TBC.toc", "BetterBlizzQueue/BetterBlizzQueue_TBC.toc"),
+        ("BetterBlizzQueue/BetterBlizzQueue_Vanilla.toc", "BetterBlizzQueue/BetterBlizzQueue_Vanilla.toc"),
+        ("BetterBlizzQueue/BetterBlizzQueue_Wrath.toc", "BetterBlizzQueue/BetterBlizzQueue_Wrath.toc"),
+    ],
     "MouseoverActionSettings": [
         ("MouseoverActionSettings_zhCN.lua", "MouseoverActionSettings/Locales/zhCN.lua"),
     ],

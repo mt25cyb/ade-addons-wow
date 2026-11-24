@@ -38,6 +38,10 @@ HEADER_FILES = {
     "Krowi_AchievementFilter_Khamuls_ExpMetaAchievementFilter":
         "Krowi_AchievementFilter_Khamuls_ExpMetaAchievementFilter_zhCN.lua",
     "MinimalArchaeology": "MinimalArchaeology_zhCN.lua",
+    "AuctionMaster": "AuctionMaster_zhCN.lua",
+    "BetterBlizzFrames": "BetterBlizzFrames_zhCN.lua",
+    "BetterBlizzPlates": "BetterBlizzPlates_zhCN.lua",
+    "BetterBlizzQueue": "BetterBlizzQueue/locales/zhCN.lua",
     "MouseoverActionSettings": "MouseoverActionSettings_zhCN.lua",
     "CooldownManagerCentered": "CooldownManagerCentered_zhCN.lua",
     "TLDRMissions": "TLDRMissions_zhCN.lua",

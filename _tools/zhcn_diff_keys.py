@@ -45,6 +45,23 @@ ADDONS = {
         "enus": "MinimalArchaeology/addon/locales/EnUS.lua",
         "zhcn": "MinimalArchaeology_zhCN.lua",
     },
+    "AuctionMaster": {
+        "enus": "AuctionMaster/src/locale/enUS.lua",
+        "zhcn": "AuctionMaster_zhCN.lua",
+    },
+    "BetterBlizzFrames": {
+        "enus": "BetterBlizzFrames/locales/enUS.lua",
+        "zhcn": "BetterBlizzFrames_zhCN.lua",
+    },
+    "BetterBlizzPlates": {
+        "enus": "BetterBlizzPlates/locales/enUS.lua",
+        "zhcn": "BetterBlizzPlates_zhCN.lua",
+    },
+    "BetterBlizzQueue": {
+        "enus": "BetterBlizzQueue/locales/enUS.lua",
+        "zhcn": "BetterBlizzQueue/locales/zhCN.lua",
+        "dotted": r"L\.\w+",
+    },
     "MouseoverActionSettings": {
         "enus": "MouseoverActionSettings/Locales/enUS.lua",
         "zhcn": "MouseoverActionSettings_zhCN.lua",
