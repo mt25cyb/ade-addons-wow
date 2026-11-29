@@ -30,6 +30,9 @@ ADDONS = {
     "RCT": [
         ("RCT_zhCN.lua", "RCT/Locale/zhCN.lua"),
     ],
+    "ItemEra": [
+        ("ItemEra_zhCN.lua", "ItemEra/Locales/zhCN.lua"),
+    ],
     "EmberLedger": [
         ("EmberLedger/Localization.lua", "EmberLedger/Localization.lua"),
     ],
@@ -74,6 +77,41 @@ ADDONS = {
         ("BetterBlizzQueue/BetterBlizzQueue_TBC.toc", "BetterBlizzQueue/BetterBlizzQueue_TBC.toc"),
         ("BetterBlizzQueue/BetterBlizzQueue_Vanilla.toc", "BetterBlizzQueue/BetterBlizzQueue_Vanilla.toc"),
         ("BetterBlizzQueue/BetterBlizzQueue_Wrath.toc", "BetterBlizzQueue/BetterBlizzQueue_Wrath.toc"),
+    ],
+    # TipTac 四件套多语言改造（E 类）：源码 + locales + TOC 全量落盘
+    "TipTac": [
+        ("TipTac/locales/locale.lua", "TipTac/locales/locale.lua"),
+        ("TipTac/locales/enUS.lua", "TipTac/locales/enUS.lua"),
+        ("TipTac/locales/zhCN.lua", "TipTac/locales/zhCN.lua"),
+        ("TipTac/ttCore.lua", "TipTac/ttCore.lua"),
+        ("TipTac/TipTac.toc", "TipTac/TipTac.toc"),
+        ("TipTac/TipTac_Forever.toc", "TipTac/TipTac_Forever.toc"),
+        ("TipTac/TipTac_Mists.toc", "TipTac/TipTac_Mists.toc"),
+        ("TipTac/TipTac_TBC.toc", "TipTac/TipTac_TBC.toc"),
+        ("TipTac/TipTac_Vanilla.toc", "TipTac/TipTac_Vanilla.toc"),
+    ],
+    "TipTacItemRef": [
+        ("TipTacItemRef/locales/locale.lua", "TipTacItemRef/locales/locale.lua"),
+        ("TipTacItemRef/locales/enUS.lua", "TipTacItemRef/locales/enUS.lua"),
+        ("TipTacItemRef/locales/zhCN.lua", "TipTacItemRef/locales/zhCN.lua"),
+        ("TipTacItemRef/ttItemRef.lua", "TipTacItemRef/ttItemRef.lua"),
+        ("TipTacItemRef/TipTacItemRef.toc", "TipTacItemRef/TipTacItemRef.toc"),
+        ("TipTacItemRef/TipTacItemRef_Forever.toc", "TipTacItemRef/TipTacItemRef_Forever.toc"),
+        ("TipTacItemRef/TipTacItemRef_Mists.toc", "TipTacItemRef/TipTacItemRef_Mists.toc"),
+        ("TipTacItemRef/TipTacItemRef_TBC.toc", "TipTacItemRef/TipTacItemRef_TBC.toc"),
+        ("TipTacItemRef/TipTacItemRef_Vanilla.toc", "TipTacItemRef/TipTacItemRef_Vanilla.toc"),
+    ],
+    "TipTacOptions": [
+        ("TipTacOptions/locales/locale.lua", "TipTacOptions/locales/locale.lua"),
+        ("TipTacOptions/locales/enUS.lua", "TipTacOptions/locales/enUS.lua"),
+        ("TipTacOptions/locales/zhCN.lua", "TipTacOptions/locales/zhCN.lua"),
+        ("TipTacOptions/ttOptions.lua", "TipTacOptions/ttOptions.lua"),
+        ("TipTacOptions/ttLayouts.lua", "TipTacOptions/ttLayouts.lua"),
+        ("TipTacOptions/TipTacOptions.toc", "TipTacOptions/TipTacOptions.toc"),
+        ("TipTacOptions/TipTacOptions_Forever.toc", "TipTacOptions/TipTacOptions_Forever.toc"),
+        ("TipTacOptions/TipTacOptions_Mists.toc", "TipTacOptions/TipTacOptions_Mists.toc"),
+        ("TipTacOptions/TipTacOptions_TBC.toc", "TipTacOptions/TipTacOptions_TBC.toc"),
+        ("TipTacOptions/TipTacOptions_Vanilla.toc", "TipTacOptions/TipTacOptions_Vanilla.toc"),
     ],
     "MouseoverActionSettings": [
         ("MouseoverActionSettings_zhCN.lua", "MouseoverActionSettings/Locales/zhCN.lua"),

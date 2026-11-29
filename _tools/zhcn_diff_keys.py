@@ -62,6 +62,18 @@ ADDONS = {
         "zhcn": "BetterBlizzQueue/locales/zhCN.lua",
         "dotted": r"L\.\w+",
     },
+    "TipTac": {
+        "enus": "TipTac/locales/enUS.lua",
+        "zhcn": "TipTac/locales/zhCN.lua",
+    },
+    "TipTacItemRef": {
+        "enus": "TipTacItemRef/locales/enUS.lua",
+        "zhcn": "TipTacItemRef/locales/zhCN.lua",
+    },
+    "TipTacOptions": {
+        "enus": "TipTacOptions/locales/enUS.lua",
+        "zhcn": "TipTacOptions/locales/zhCN.lua",
+    },
     "MouseoverActionSettings": {
         "enus": "MouseoverActionSettings/Locales/enUS.lua",
         "zhcn": "MouseoverActionSettings_zhCN.lua",
@@ -96,6 +108,11 @@ ADDONS = {
     "RCT": {
         "enus": "RCT/Locale/enUS.lua",
         "zhcn": "RCT_zhCN.lua",
+    },
+    # AceLocale：enUS 默认表 + 已有 zhCN 覆盖层；资料片名键被 Utils.lua 直接引用。
+    "ItemEra": {
+        "enus": "ItemEra/Locales/enUS.lua",
+        "zhcn": "ItemEra_zhCN.lua",
     },
     # QuestPrism_L 全局共享表 + 点号赋值（L.KEY = "value"）；BINDING_* 为 _G 全局。
     # L.HELP_LINES 表值非字符串，extract 的值过滤会跳过，两侧一致不影响齐平。
