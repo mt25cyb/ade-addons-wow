@@ -1,0 +1,68 @@
+## Interface: 120105
+## Title: ADE TrackList
+## Title-zhCN: ADE 清单追踪
+## Title-zhTW: ADE 清單追蹤
+## Notes: Framework for displaying checklist-style information. First module: event tracking.
+## Notes-zhCN: 清单类信息显示框架，首个模块为事件追踪
+## Notes-zhTW: 清單類資訊顯示框架，首個模組為事件追蹤
+## Category: -|cff00D9FF ade |r-
+## Author: ADE 阿德
+## Version: v6-r001-b046
+## IconAtlas: poi-workorders
+## SavedVariables: ADEDB_TRACKLIST
+
+Locales\enUS.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+InitDB.lua
+Core.lua
+Modules\Media.lua
+UIKit\Core\Namespace.lua
+UIKit\Function\Callbacks.lua
+UIKit\Locales\enUS.lua
+UIKit\Locales\zhCN.lua
+UIKit\Locales\zhTW.lua
+UIKit\Core\Config.lua
+UIKit\Function\API.lua
+UIKit\Function\Util.lua
+UIKit\Function\FramePosition.lua
+UIKit\Function\Format.lua
+UIKit\Function\Icon.lua
+UIKit\Function\Meta.lua
+UIKit\Function\ShareString.lua
+UIKit\Function\OptionsStub.lua
+UIKit\Widget\Kinds.lua
+UIKit\Widget\Parts.lua
+UIKit\Widget\KeyButton.lua
+UIKit\Widget\StaticText.lua
+UIKit\Widget\OptionRow.lua
+UIKit\Widget\CheckGrid.lua
+UIKit\Widget\TabOrder.lua
+UIKit\Widget\Links.lua
+UIKit\Widget\Cards.lua
+UIKit\Widget\ListRow.lua
+UIKit\Widget\WindowFrame.lua
+UIKit\Widget\WindowLayout.lua
+UIKit\Widget\WindowMixin.lua
+UIKit\Widget\WindowTabs.lua
+UIKit\Widget\WindowPage.lua
+UIKit\Widget\WindowFooter.lua
+UIKit\Widget\WindowSearch.lua
+UIKit\Widget\ScrollTabs.lua
+UIKit\Widget\Search.lua
+UIKit\Widget\Tooltip.lua
+UIKit\Widget\MinimapButton.lua
+UIKit\Widget\ContextMenu.lua
+Modules\ProfKnowledge_Env.lua
+Modules\ProfKnowledge_Utils.lua
+Modules\ProfKnowledge_Item.lua
+Modules\ProfKnowledge_Profession.lua
+Modules\ProfKnowledge_Currency.lua
+Modules\ProfKnowledge_Requirement.lua
+Modules\ProfKnowledge_Data.lua
+Modules\EventTracker.lua
+Modules\ProfKnowledge.lua
+UI\RightClickMenu.lua
+UI\Panel.lua
+UI\WorldMapOverlay.lua
+UI\Settings.lua
