@@ -3,9 +3,9 @@
 ## Title-zhCN: |cff00AAFF[ADE]|r 计时面板
 ## Title-zhTW: |cff00AAFF[ADE]|r 計時面板
 ## Category: -|cff00D9FF ade |r-
-## Notes: Single-panel clock HUD with native Time Manager alarm.
+## Notes: Clock HUD with faction icon, stopwatch/countdown/dungeon/combat bars, records and flight auto-timing.
 ## Author: ADE 阿德
-## Version: v6.5-r032
+## Version: v6.5-r072
 ## IconAtlas: islands-queue-prop-compass
 ## Dependencies: ade_UIKit
 ## SavedVariables: ADEDB_TIMERHUD
@@ -16,7 +16,20 @@ Locales\zhTW.lua
 InitDB.lua
 Modules\Media.lua
 Modules\TimeFormat.lua
-Modules\AlarmClock.lua
+Modules\DurationFormat.lua
+Modules\Stopwatch.lua
+Modules\Countdown.lua
+Modules\FlightWatch.lua
+Modules\FramePosition.lua
 Modules\Clock.lua
+UI\UICommon.lua
+UI\FactionIcon.lua
+UI\StopwatchPanel.lua
+UI\CountdownPanel.lua
+UI\DungeonPanel.lua
+UI\CombatPanel.lua
+UI\RecordsPanel.lua
+UI\FlightBar.lua
+Modules\TimerUI.lua
 Options.lua
 Core.lua

@@ -16,6 +16,11 @@ local function GetLSM()
     return LibStub and LibStub("LibSharedMedia-3.0", true) or nil
 end
 
+-- r044：插件自带等宽字体（RobotoMono-Regular.ttf，108916B，2026-11-25 引入）。
+-- 不依赖 ade_FontPack/LSM（其 RobotoMono 是 Medium 且本插件未依赖 FontPack）。
+local CUSTOM_FONT_NAME = "Roboto Mono Regular"
+local CUSTOM_FONT_PATH = "Interface\\AddOns\\adeTimerHUD\\assets\\fonts\\RobotoMono-Regular.ttf"
+
 -- 内置字体：逐项转录 LSM-3.0 默认注册表（路径实证 adeStatPlus/Modules/Media.lua:81-100）
 local CJK_LOCALES = { zhCN = true, zhTW = true, koKR = true }
 local fontCJK = {
@@ -27,6 +32,7 @@ local fontCJK = {
     ["Morpheus"] = "Fonts\\MORPHEUS_CYR.TTF",
     ["Nimrod MT"] = "Fonts\\NIM_____.ttf",
     ["Skurri"] = "Fonts\\SKURRI_CYR.TTF",
+    [CUSTOM_FONT_NAME] = CUSTOM_FONT_PATH,  -- r044
 }
 local fontWest = {
     ["AR ZhongkaiGBK Medium (Combat)"] = "Fonts\\ARKai_C.TTF",
@@ -37,13 +43,14 @@ local fontWest = {
     ["Morpheus"] = "Fonts\\MORPHEUS_CYR.TTF",
     ["Nimrod MT"] = "Fonts\\NIM_____.ttf",
     ["Skurri"] = "Fonts\\SKURRI_CYR.TTF",
+    [CUSTOM_FONT_NAME] = CUSTOM_FONT_PATH,  -- r044
 }
 local FONT_TABLE = CJK_LOCALES[GetLocale()] and fontCJK or fontWest
 local DEFAULT_FONT_PATH = GameFontNormal and GameFontNormal:GetFont() or "Fonts\\FRIZQT__.TTF"
 
 Media.GAME_DEFAULT = "Game Default"
 
---- 字体下拉数据源：游戏默认置顶 + 内置 8 款 + LSM font 去重合并，按显示名排序。
+--- 字体下拉数据源：游戏默认置顶 + 内置 9 款（含 r044 自带 Roboto Mono Regular）+ LSM font 去重合并，按显示名排序。
 function Media.FontItems()
     local out = {}
     out[#out + 1] = { value = Media.GAME_DEFAULT, text = (ns.L and ns.L["FONT_GAME_DEFAULT"]) or Media.GAME_DEFAULT }

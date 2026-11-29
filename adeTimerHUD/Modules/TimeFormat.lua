@@ -4,7 +4,8 @@
     · INTERNATIONAL（默认）：hour>=12 → "PM"，否则 "AM"
     · CHINESE：按本地日期分三套季节边界（见 SEASON_BOUNDS），左闭右开、分钟级；
                minute 参数自 r009 起参与判断（05:30 / 06:30 / 18:30 边界）。
-    · ANCIENT：子时[0,2) / 丑时[2,4) / … / 亥时[22,24)，floor(hour/2)+1（整点）
+    · r036 删除 ANCIENT 样式；中国传统计时（时辰:刻）改由 TraditionalParts/Traditional
+      独立函数提供，与 AM/PM 格式下拉彻底解耦，见下方 §中国传统计时法。
   ns.TimeFormat.ChineseSeason() → "MID"|"SUMMER"|"WINTER"（本地日期，便于 /dump 验证）
   ns.TimeFormat.IsCJKLocale() → bool（zhCN/zhTW/koKR）
   ns.TimeFormat.CanUseChinese(force) → bool（CJK 端恒 true；非 CJK 端需 force）
@@ -59,12 +60,12 @@ function TimeFormat.IsCJKLocale()
     return CJK_LOCALES[GetLocale()] == true
 end
 
---- 非 CJK 端只有玩家显式开启「强制使用中文格式」后才允许中文/古代标签
+--- 非 CJK 端只有玩家显式开启「强制使用中文格式」后才允许中文时段标签
 function TimeFormat.CanUseChinese(force)
     return TimeFormat.IsCJKLocale() or force == true
 end
 
---- 渲染前的样式钳制：未获允许时即使存档里存着中文/古代也回落国际通用
+--- 渲染前的样式钳制：未获允许时即使存档里存着中文也回落国际通用
 function TimeFormat.EffectiveStyle(style, force)
     if TimeFormat.CanUseChinese(force) then return style end
     return "INTERNATIONAL"
@@ -81,21 +82,51 @@ function TimeFormat.Format(hour, minute, style)
             if mins < b then return labels[i] or "" end
         end
         return labels[#labels] or ""
-    elseif style == "ANCIENT" then
-        local labels = Labels(L.ANCIENT_HOUR_LABELS)
-        local i = math.floor(h / 2) + 1
-        if i < 1 then i = 1 elseif i > #labels then i = #labels end
-        return labels[i] or ""
     end
+    -- r036：ANCIENT 样式已删除；传统时辰:刻走 TraditionalParts，不在此处回落
     return (h >= 12) and "PM" or "AM"
 end
 
 function TimeFormat.Styles()
+    -- r036：删除「中国古代计时」项——传统时辰改由 useTraditionalTime 独立开关控制
     return {
         { value = "INTERNATIONAL", text = L.MERIDIEM_INTERNATIONAL or "AM/PM" },
         { value = "CHINESE", text = L.MERIDIEM_CHINESE or "Chinese" },
-        { value = "ANCIENT", text = L.MERIDIEM_ANCIENT or "Ancient" },
     }
+end
+
+--[==[ 中国传统计时法（r036 用户规格，独立函数）
+  · 十二时辰：子时 23:00–01:00、丑 01–03、寅 03–05、卯 05–07、辰 07–09、巳 09–11、
+    午 11–13、未 13–15、申 15–17、酉 17–19、戌 19–21、亥 21–23。
+  · 八刻制：每时辰 8 刻、每刻 15 分钟；刻数 = ceil(时辰内已过分钟 / 15)。
+  · 例：子时一刻 = 23:15；未时三刻 = 13:45；20:41 = 戌时七刻（101/15≈6.73 → 上取整 7）。
+  · 整点（已过 0 分钟）用「初刻」，避免零刻歧义。
+]==]
+local SHICHEN_LABELS = { "子时", "丑时", "寅时", "卯时", "辰时", "巳时",
+    "午时", "未时", "申时", "酉时", "戌时", "亥时" }
+local KE_LABELS = { "初刻", "一刻", "二刻", "三刻", "四刻", "五刻", "六刻", "七刻", "八刻" }
+
+--- 返回时辰标签、刻标签两段（供 Clock HH/:/MM 三段 FS 复用）
+---@param hour number 0–23
+---@param minute number 0–59
+---@return string shichen, string ke
+function TimeFormat.TraditionalParts(hour, minute)
+    local h = tonumber(hour) or 0
+    local m = tonumber(minute) or 0
+    local total = h * 60 + m
+    -- 子时以 23:00 为起点：整体 +60 分钟后按 120 分钟分档（0..1439 → 1..12）
+    local shifted = (total + 60) % 1440
+    local idx = math.floor(shifted / 120) + 1
+    local elapsed = shifted % 120
+    local ke = math.ceil(elapsed / 15)
+    if ke < 0 then ke = 0 elseif ke > 8 then ke = 8 end
+    return SHICHEN_LABELS[idx] or "子时", KE_LABELS[ke + 1] or "初刻"
+end
+
+--- 合并文本：戌时:七刻
+function TimeFormat.Traditional(hour, minute)
+    local a, b = TimeFormat.TraditionalParts(hour, minute)
+    return a .. ":" .. b
 end
 
 --[==[ 统一格式化（r021，规划 §十八）：时钟/日期/星期全部收拢到本模块，
