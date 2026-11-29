@@ -2,7 +2,7 @@
 
 按职业自动生成 7 类宏（净化 / 驱散 / 打断 / 战复 / 疾跑 / 嘲讽）并调整宏界面尺寸。由旧 ADE v5 体系**原生重写**为 ADE v6.5。
 
-- 版本：`v6.5-r001`
+- 版本：`v6.5-r004`
 - 客户端：12.1.5（`## Interface: 120105`）
 - 依赖：`ade_UIKit`（强依赖：`DB.MergeDefaults` + `RegisterTab` + b019 `ShareString` / 可滚动 `multiline`）
 - 存档：`ADEMA_DB`，沿用旧 `profile` 结构（不迁移旧数据，缺失键自动补默认）

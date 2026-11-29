@@ -248,28 +248,33 @@ local function EnsureUI()
     optionBtn:SetSize(18, 18)
     optionBtn:SetPoint("RIGHT", container, "RIGHT", -12, -1)
     optionBtn:SetFrameLevel(searchBox:GetFrameLevel() + 2)
-    optionBtn:SetupMenu(function(_, rootDescription)
-        rootDescription:CreateCheckbox(
-            L("SEARCH_BODY"),
-            function() local c = GetCfg() return c and c.includeBody end,
-            function()
-                -- 菜单 Checkbox 的 setChecked 是否回传新值因版本/接口而异；
-                -- 显式翻转当前值，确保「勾选 / 取消」双向都生效（不再依赖回调参数）。
-                local c = GetCfg()
-                if c then
-                    c.includeBody = not c.includeBody
-                    ApplyFilter()
-                    SyncSettingsPanel()
-                end
-            end)
-        -- 切换布局：垂直时显示「切换到水平布局」，水平时显示「切换到垂直布局」
-        local mode = (ns.MacroUIResize and ns.MacroUIResize.GetMode()) or "vertical"
-        if mode == "vertical" then
-            rootDescription:CreateButton(L("SWITCH_TO_HORIZONTAL"), function() SetLayoutMode("horizontal") end)
-        else
-            rootDescription:CreateButton(L("SWITCH_TO_VERTICAL"), function() SetLayoutMode("vertical") end)
-        end
-        rootDescription:CreateButton(L("OPEN_SETTINGS"), function() OpenResizeSettings() end)
+    -- ADE v6.5 统一右键菜单（UIKit b052，一比一复刻 MyusKPT 原生下拉）；
+    -- 挂到按钮的 OnClick，替代原 DropdownButton:SetupMenu（MenuUtil）
+    optionBtn:SetScript("OnClick", function(self)
+        local kit = ns.UIKit or (GetBlizzOptionsFrame and GetBlizzOptionsFrame("ade_UIKit", true))
+        if not (kit and kit.ShowContextMenu) then return end
+        kit.ShowContextMenu(self, function(rows)
+            rows:Checkbox(L("SEARCH_BODY"), function()
+                local c = GetCfg() return c and c.includeBody end,
+                function()
+                    -- 显式翻转当前值，确保「勾选 / 取消」双向都生效（不依赖回调参数）
+                    local c = GetCfg()
+                    if c then
+                        c.includeBody = not c.includeBody
+                        ApplyFilter()
+                        SyncSettingsPanel()
+                    end
+                end)
+            -- 切换布局：垂直时显示「切换到水平布局」，水平时显示「切换到垂直布局」
+            local mode = (ns.MacroUIResize and ns.MacroUIResize.GetMode()) or "vertical"
+            if mode == "vertical" then
+                rows:Action(L("SWITCH_TO_HORIZONTAL"), function() SetLayoutMode("horizontal") end)
+            else
+                rows:Action(L("SWITCH_TO_VERTICAL"), function() SetLayoutMode("vertical") end)
+            end
+            rows:Action(L("OPEN_SETTINGS"), function() OpenResizeSettings() end, { disabledInCombat = true })
+            rows:Close()
+        end)
     end)
 
     emptyText = container:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")

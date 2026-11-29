@@ -1,5 +1,9 @@
 # adeMacroAssistant 变更记录
 
+## v6.5-r004 - 2026-11-24
+
+**宏搜索栏设置按钮弹出菜单改走 `ade_UIKit.ShowContextMenu`（b052，一比一复刻 MyusKPT 暴雪原生下拉：搜索正文勾选 / 布局切换 / 打开设置 / 关闭，设置行战斗中禁用），移除原 `DropdownButton:SetupMenu`（MenuUtil）实现；TOC bump v6.5-r004。**
+
 ## v6.5-r003 - 2026-11-18
 
 **名称/版本/图标统一改走 UIKit `GetAddonMeta`（b024；图标两态识别，本插件 TOC 已为 IconAtlas）。**
