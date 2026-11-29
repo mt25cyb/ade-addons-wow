@@ -621,33 +621,26 @@ local function openSettings()
 end
 
 local function showContextMenu(owner)
-	if not MenuUtil or not MenuUtil.CreateContextMenu then return end
+	-- ADE v6.5 统一右键菜单（UIKit b052，一比一复刻 MyusKPT 原生下拉）
+	local kit = GetBlizzOptionsFrame and GetBlizzOptionsFrame("ade_UIKit", true)
+	if not (kit and kit.ShowContextMenu) then return end
+	kit.ShowContextMenu(owner, function(rows)
+		rows:Title(L.PhaseMonitor)
+		rows:Divider()
 
-	MenuUtil.CreateContextMenu(owner, function(_, rootDescription)
-		rootDescription:CreateTitle(L.PhaseMonitor)
-		rootDescription:CreateDivider()
+		rows:Checkbox(L.Hexadecimal, function() return db().gwUseHexadecimal end,
+			function() toggleFormat() end)
+		rows:Checkbox(L.Lock, function() return db().gwIsLocked end,
+			function() toggleLock() end)
+		rows:Checkbox(L.DetailedTooltip, function() return db().gwShowTooltip end,
+			function() db().gwShowTooltip = not db().gwShowTooltip end)
 
-		rootDescription:CreateCheckbox(
-			L.Hexadecimal,
-			function() return db().gwUseHexadecimal end,
-			function() toggleFormat() end
-		)
-		rootDescription:CreateCheckbox(
-			L.Lock,
-			function() return db().gwIsLocked end,
-			function() toggleLock() end
-		)
-		rootDescription:CreateCheckbox(
-			L.DetailedTooltip,
-			function() return db().gwShowTooltip end,
-			function() db().gwShowTooltip = not db().gwShowTooltip end
-		)
+		rows:Divider()
 
-		rootDescription:CreateDivider()
-
-		rootDescription:CreateButton(L.ButtonClearCache, function() clearCache() end)
-		rootDescription:CreateButton(L.ButtonResetPosition, function() resetPosition() end)
-		rootDescription:CreateButton(L.ButtonOpenSettings, function() openSettings() end)
+		rows:Action(L.ButtonClearCache, function() clearCache() end)
+		rows:Action(L.ButtonResetPosition, function() resetPosition() end)
+		rows:Action(L.ButtonOpenSettings, function() openSettings() end, { disabledInCombat = true })
+		rows:Close()
 	end)
 end
 
