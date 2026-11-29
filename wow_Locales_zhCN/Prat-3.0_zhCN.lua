@@ -1,4 +1,4 @@
--- Prat-3.0 3.9.117 · zhCN 本地化（基准 enUS 3.9.117）
+-- Prat-3.0 3.9.118 · zhCN 本地化（基准 enUS 3.9.118）
 if GetLocale() ~= "zhCN" then return end
 
 local L = PRAT_L
@@ -402,6 +402,8 @@ L["Editbox/Edge Size"] = "边缘尺寸"
 L["Editbox/Editbox"] = "输入框"
 L["Editbox/Editbox options."] = "输入框选项"
 L["Editbox/Font"] = "字体"
+L["Editbox/Font Size"] = "字体大小"
+L["Editbox/Set the edit box font size"] = "设置输入框的字体大小"
 L["Editbox/Free-floating"] = "自由浮动"
 L["Editbox/Free-floating, Locked"] = "自由浮动，锁定"
 L["Editbox/Requires the Alt key to be held down to move the cursor in chat"] = "需要在聊天中按住Alt键移动光标"
@@ -675,6 +677,8 @@ L["PopupMessage/Clear Nickname"] = "清除昵称"
 L["PopupMessage/Clears alternate name to show in popups."] = "弹出显示清除候补名称"
 L["PopupMessage/framealpha_desc"] = "设置完全消失时弹出框体透明度值"
 L["PopupMessage/framealpha_name"] = "弹出框体透明度"
+L["PopupMessage/Match both names"] = "同时匹配两个名字"
+L["PopupMessage/Match messages that contain both your first and last name."] = "匹配同时包含你的名字和姓氏的消息。"
 L["PopupMessage/Popup"] = "弹出"
 L["PopupMessage/PopupMessage"] = "弹出信息"
 L["PopupMessage/Remove Nickname"] = "移除昵称"
@@ -767,7 +771,7 @@ L["Substitutions/A module to provide basic chat substitutions."] = "提供基础
 L["Substitutions/Are you sure - this will delete all user defined substitutions and reset defaults?"] = "您确定? - 这样将删除全部用户定义的替换并恢复默认"
 L["Substitutions/Are you sure?"] = "您确定？"
 L["Substitutions/can't find substitution index for a substitution named '%s'"] = "无法为置换名称 '%s' 找到置换索引"
-L["Substitutions/current-prompt"] = "当前值: '%s'Click to paste into the chat."
+L["Substitutions/current-prompt"] = "当前值：'%s' 点击以粘贴到聊天框。"
 L["Substitutions/defined %s: expands to => %s"] = "定义 %s: 扩展到 => %s"
 L["Substitutions/Delete all"] = "删除全部"
 L["Substitutions/Delete substitution"] = "删除置换"

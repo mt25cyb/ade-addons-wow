@@ -1,0 +1,12 @@
+## Interface: 120105
+## Title: Recipe Recorder
+## Author: Morizo
+## Notes: Show who among the alts learned in the tooltip of the recipe.
+## Version: 1.1.17
+## IconTexture: Interface\AddOns\RecipeRecorder\icon.blp
+## DefaultState: Enabled
+## LoadOnDemand: 0
+## SavedVariables: RecipeRecorder
+## X-Curse-Project-ID: 906856
+
+RecipeRecorder.xml

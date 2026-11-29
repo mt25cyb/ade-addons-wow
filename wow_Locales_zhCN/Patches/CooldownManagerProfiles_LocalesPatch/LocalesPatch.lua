@@ -79,22 +79,30 @@ local function GetTranslation(str)
 end
 
 -- 判断是否属于本插件的框架（只操作框架对象，不碰字符串）
+-- 防御式：GetName/GetParent 的返回值一律先验证类型再使用——
+-- 实测某些 Blizzard 框架（如 Blizzard_DamageMeter 的 FontString）父链上
+-- GetName 可能返回 Region 对象而非字符串，未检查会直接 attempt to call nil。
 local function IsCMFrame(frame)
-    if not frame then return false end
+    -- WoW UI 对象（Region/FontString）是 userdata；table 用于兼容 mock/测试环境
+    if type(frame) ~= "table" and type(frame) ~= "userdata" then return false end
     local ok, name = pcall(frame.GetName, frame)
-    if not ok then return false end
-    name = name or ""
+    if not ok or type(name) ~= "string" then
+        name = ""
+    end
     -- 命名规律：CooldownManagerProfiles* / "Cooldown Manager Profiles"* / ^CM / ^CMP_
-    if name:find("CooldownManager") or name:find("Cooldown Manager Profiles")
+    if name:find("CooldownManager", 1, true) or name:find("Cooldown Manager Profiles", 1, true)
         or name:find("^CM") or name:find("^CMP_") then
         return true
     end
-    -- 向上遍历父级
+    -- 向上遍历父级（类型防御 + 深度上限防异常死循环）
     local ok2, parent = pcall(frame.GetParent, frame)
-    while ok2 and parent do
+    for _ = 1, 10 do
+        if not ok2 or (type(parent) ~= "table" and type(parent) ~= "userdata") then break end
         local ok3, pname = pcall(parent.GetName, parent)
-        if ok3 and pname and (pname:find("CooldownManager")
-                or pname:find("Cooldown Manager Profiles") or pname:find("^CM")) then
+        if ok3 and type(pname) == "string"
+            and (pname:find("CooldownManager", 1, true)
+                or pname:find("Cooldown Manager Profiles", 1, true)
+                or pname:find("^CM")) then
             return true
         end
         ok2, parent = pcall(parent.GetParent, parent)
@@ -149,11 +157,10 @@ local function InstallHooks()
         -- 第一道防护：保密值直接跳过
         if issecretvalue and issecretvalue(text) then return end
         if type(text) ~= "string" or text == "" then return end
-        -- 第二道防护：非本插件框架跳过
-        if not IsCMFrame(self) then return end
-
+        -- 先查字典（便宜的纯字符串操作），命中才验框架（父链遍历较贵，
+        -- Blizzard_DamageMeter 等高频 SetText 场景避免每个文本都遍历）
         local trans = GetTranslation(text)
-        if trans then
+        if trans and IsCMFrame(self) then
             inFSHook = true
             pcall(self.SetText, self, trans)
             inFSHook = false
@@ -168,10 +175,9 @@ local function InstallHooks()
         if inBtnHook then return end
         if issecretvalue and issecretvalue(text) then return end
         if type(text) ~= "string" or text == "" then return end
-        if not IsCMFrame(self) then return end
 
         local trans = GetTranslation(text)
-        if trans then
+        if trans and IsCMFrame(self) then
             inBtnHook = true
             pcall(self.SetText, self, trans)
             inBtnHook = false
@@ -185,16 +191,16 @@ local function InstallHooks()
         if inTipHook then return end
         if issecretvalue and issecretvalue(text) then return end
         if type(text) ~= "string" or text == "" then return end
+
+        local trans = GetTranslation(text)
+        if not trans then return end
         local ok, owner = pcall(self.GetOwner, self)
         if not ok or not owner then return end
         if not IsCMFrame(owner) then return end
 
-        local trans = GetTranslation(text)
-        if trans then
-            inTipHook = true
-            pcall(self.SetText, self, trans)
-            inTipHook = false
-        end
+        inTipHook = true
+        pcall(self.SetText, self, trans)
+        inTipHook = false
     end)
 end
 

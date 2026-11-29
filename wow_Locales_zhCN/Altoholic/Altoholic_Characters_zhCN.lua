@@ -39,7 +39,7 @@ L["COLOR_GREY"] = "灰色"
 L["COLOR_ORANGE"] = "橙色"
 L["COLOR_RED"] = "红色"
 L["COLOR_YELLOW"] = "黄色"
-L["Invalid tradeskill link"] = "无效的技能连结"
+L["Invalid tradeskill link"] = "无效的专业技能连结"
 L["Cannot link another account's tradeskill"] = "不能使用其它帐户的专业技能连结"
 L["Cannot link another realm's tradeskill"] = "不能使用其它服务器的专业技能连结"
 

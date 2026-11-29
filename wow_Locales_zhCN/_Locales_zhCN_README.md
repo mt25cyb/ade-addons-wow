@@ -17,7 +17,7 @@
 | **A · 每语言独立文件** | 每种语言一个文件（如 `Locales/xxXX.lua`），由 `.toc` 或 `locale.xml` 显式加载 | ① 完全没有 `zhCN.lua`；② 已有 `zhCN.lua` 但部分 key 缺失 / 大量 value 仍为英文 | ① 新建并登记清单；② 对照英文基准补全并覆盖原文件 |
 | **B · 单文件集中多语言** | 所有语言写在**同一个文件**里（含 AceLocale 同文件多语种分段），zhCN 往往靠回退显示英文 | zhCN 表 / zhCN 段不存在或严重残缺 | 在该文件内补全 zhCN 表 / zhCN 段，整体覆盖同步该文件 |
 | **D · 外挂劫持补丁** | 插件硬编码英文、无任何多语言机制，且不愿改源文件 | 全部英文 | 做独立外挂插件运行时劫持 `SetText` 整串替换，见 [`_Locales_zhCN_External-Locale-Patch-Handbook.md`](_Locales_zhCN_External-Locale-Patch-Handbook.md)；已落地实例：`Patches/Retrace_LocalesPatch/`、`Patches/CooldownManagerProfiles_LocalesPatch/` |
-| **E · 源码级自建多语言改造** | 插件硬编码英文，且外挂补丁覆盖不全（如 AceGUI 组件内文本），改走源码：硬编码包 `L["<英文原文>"]` + 全局语言表缺键回退 | 全部英文 | 按插件改造文档在**源码内**包裹文本并新建语言文件；产物含源码改动，**不适用 zhcn_sync 同步流程**，插件重装后须按文档重新应用。已落地实例：`CompassHUD`（文档在子项目根，成果目录 `CompassHUD/`，脚本在 `_tools`，见下文条目） |
+| **E · 源码级自建多语言改造** | 插件硬编码英文，且外挂补丁覆盖不全（如 AceGUI 组件内文本），改走源码：硬编码包 `L["<英文原文>"]` + 全局语言表缺键回退 | 全部英文 | 按插件改造文档在**源码内**包裹文本并新建语言文件；产物含源码改动，**不适用 zhcn_sync 同步流程**，插件重装后须按文档重新应用。已落地实例：`CompassHUD`、`BattlePetBreedID`、`RecipeRecorder`（文档在子项目根，成果目录同名，脚本在 `_tools`，见下文条目） |
 | *（预留）C · 框架式 locale* | 使用 Ace3 / LibStub / 注册式 locale 表等 | 取决于具体框架 | 按框架约定写入对应 locale 表，必要时注册 |
 
 > 判断属于哪类，只需看插件目录：有 `Locales/` 且里面是 `enUS.lua`/`deDE.lua`… 的多半是 A 类；
@@ -199,7 +199,7 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
 - 工具登记：sync / check_versions（版本头规范格式——⚠ 首行括号内不得加后缀，
   HEADER_RE 要求 `（基准 enUS <版本>）` 严格收尾）；版本基线 2.3.5 MATCH。
 
-### Prat-3.0（A-②：PRAT_L 全局共享表补齐，2026-11-17）
+### Prat-3.0（A-②：PRAT_L 全局共享表补齐，2026-11-17；2026-11-26 升级 3.9.118）
 
 - 机制：与 QuestPrism 同族但已有社区覆盖层——`locales/enUS.lua` 建 `local L = {}` 并挂
   `PRAT_L` 全局表，其余语言文件 GetLocale 守卫 + 同表覆盖，`locales/includes.xml` 分发。
@@ -209,9 +209,13 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
   History 存储位置与回卷时长、LinkInfoIcons 链接信息、Mentions @提及、NewcomersChat 导师/新人、
   PlayerNames 战网客户端图标、Search、ServerNames、SideTabs 侧边标签整块、Timestamps 日期格式）、
   删除 1 条死条目（`AltNames/No arg string given to :addAlt()`——全源码无调用点）。
-- 现 **enUS 981 / zhCN 982，缺失 0**。多余 1 条 `Substitutions/current-prompt` 为**活翻译**
-  （Substitutions.lua:94 直接 `PL["current-prompt"]:format(...)`，enUS 基线不完备——踩坑 #2
-  同款情形，diff 的「多余」是预期状态）。
+- 现 **enUS 985 / zhCN 986，缺失 0**。多余 1 条 `Substitutions/current-prompt` 为**活翻译**
+  （Substitutions.lua:94 直接 `PL["current-prompt"]:format(...)`，enUS 跨行取值导致 diff 误判——
+  踩坑 #2 同款情形，diff 的「多余」是预期状态）。
+- **2026-11-26 升级 3.9.118**：镜像重装后补 4 条新增键（`Editbox/Font Size` /
+  `Editbox/Set the edit box font size` / `PopupMessage/Match both names` /
+  `PopupMessage/Match messages that contain both your first and last name.`），
+  并补完 `Substitutions/current-prompt` 尾部未译的 `Click to paste into the chat.`。
 - 刻意保留（值相同 5 条）：`prat`、`AltNames/.*[Aa]lts?$`（正则模式）、
   `AltNames/.*[Tt]wink.*$`（正则模式）、`CustomFilters/<string>`、`TellTarget//tt`（命令字面量）。
 - 译名惯例沿用社区版：alt=马甲、main=本尊、Scrollback=回卷、module_name 译中文
@@ -220,7 +224,7 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
   已核对 Timestamps.lua:42-48 确认翻译安全）。
 - 新人频道官方词：Guide=导师、Newcomer=新人。
 - 工具登记：diff_keys / sync / check_versions 三处，落点 `Prat-3.0/locales/zhCN.lua`，
-  版本基线 3.9.117 MATCH。
+  版本基线 3.9.118 MATCH。
 
 ### QuestPrism（A-①：全局共享表点号赋值，2026-11-15）
 
@@ -351,6 +355,62 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
 - 节日名取官方日历用词：新年节 / 爱就在空中 / 贵族花园节 / 儿童周 / 仲夏火焰节 / 美酒节 /
   万圣节 / 亡者节 / 朝圣者的恩赐 / 冬幕节 / 暗月马戏团 / 魔兽世界周年庆。
 
+### TipTac / TipTacItemRef / TipTacOptions（新类型：语言机制注入改造，v26.11.11，2026-11-26）
+
+- 判定：TipTac 四件套（Frozn45，**无任何本地化机制**，纯英文硬编码；`_temp/_CN` 社区汉化版
+  基于旧版 **26.09.03** 且为**硬编码直接替换**——官方已更新至 26.11.11 并新增 `_Forever.toc`）。
+  TipTacTalents 无任何用户可见文本（CN 版零改动），不处理。
+- **改造方案（英文原文作 key）**：源码显示文本 `"English"` → `L["English"]` 引用；locale.lua
+  加载器按 `GetLocale()` 选 zhCN 表、否则 enUS 表（值=原文），缺键回退 key 原文——英文用户
+  零感知。三插件独立全局表 `TTL`/`TTIRL`/`TTOL`。
+- **改造规模**：ttCore 26 处（21 键）、ttItemRef 68 处（42 键）、ttOptions 845 处 + ttLayouts
+  53 处（719 键）；18 个 TOC 各插 `locales\{enUS,zhCN,locale}.lua` 三行（enUS/zhCN 先于
+  locale.lua 加载）。
+- **译文来源与裁决**：
+  - CN 版 diff 自动提取映射 780 条（贪心串对齐）→ 人工审阅修正：**CN 系统性错译**
+    reaction→「默认」全部改为「反应」（14+ 条）；颜色项贪心错位按 CN 原文对回（Tapped
+    Color 修正为「已攻击颜色」——CN「点击颜色」错译）。
+  - **26.09.03→26.11.11 新增文本自译**（CN 版没有）：if_ 区段约 60 条（任务/货币/成就/
+    战斗宠物/幻化外观幻象套装/导灵器/精华/符文之力/法术书弹出/宠物动作的 ID 显示与
+    品质色边框选项）、ID 行 28 条（ItemID/SpellID/QuestID 等）、低血量血条颜色 4 条、
+    Tooltip Scale 等。`{caption:`/`{error:`/`{highlight:` 标记语法**保留英文只译文本**
+    （CN 版 ttLayouts 曾把标记改中文——错误，不采纳）。
+  - 刻意保留：`----- {highlight:...} -----` 技术分隔行（纯占位参数）、cfg 内部键、
+    `MOD_NAME .. " - Xxx"` 框架注册名、Shift/Ctrl/Alt 键名、TacoTip/TipTac 产品名。
+- **工具链**：sync 登记全部 28 文件（3 locales×3 + 源码 4 + TOC 15——**源码与 TOC 均为
+  成果，上游更新后全量重放**）；check_versions（TipTac/locales/zhCN.lua 子路径，基准
+  26.11.11）；diff_keys enus=locales/enUS.lua（key=原文的参考基准文件，生成物）。
+- **校验**：782 键全齐平（缺失/多余 0）、7 文件 Lua OK、sync 幂等 EQUAL、check_versions
+  全 MATCH、剩余英文枚举仅 1 条合理保留项。
+- **经验教训**（提取管线三坑，后续同类改造直接复用 _tt_* 脚本）：
+  1. 字面量替换必须**整串消费**（含两侧引号）——只换引号内文本会留下 `label = "L["..."]"`
+     嵌套错乱；
+  2. 行级白名单判定 prefix 取 `m.start(0)`（开引号之前）——取 `m.start(1)` 会含开引号导致
+     闭合段模式永不匹配；
+  3. 枚举「剩余英文」的排除规则（cfg[/_G[/`L[` 引用内串）必须放在 **list key 分支之前**——
+     `TTOL.L["key"]` 的 `[` 会被 `\[\s*$` 误判为 list key 位置。
+- **线上加载顺序报错修复（2026-11-26 当日）**：`enUS.lua:2/zhCN.lua:4 attempt to index global
+  'TTL'` + `ttOptions.lua:897 attempt to index global 'TipTacLayouts'` + `/tip` 打不开。
+  根因：① 语言文件在 `locale.lua` 之前加载却依赖它初始化全局表；② `TipTacOptions.toc`
+  中 `ttLayouts.lua`（顶部用 `TTOL.L`）排在 locales 之前。修复：enUS/zhCN 各自幂等
+  `<VAR> = <VAR> or {};` 自初始化；5 个 TipTacOptions TOC 的 locales 块前移至 ttLayouts
+  之前。
+- **二次修复（同日）**：仅初始化全局表不够——`TTL.enUS[...]`/`TTL.zhCN[...]` 仍需子表，
+  否则 `attempt to perform indexed assignment on field 'enUS' (nil)`，语言表全空 →
+  **设置界面显示英文**（L 元表缺键回退 key 原文）。六个语言文件均补
+  `<VAR>.enUS/<VAR>.zhCN = <VAR>.enUS/<VAR>.zhCN or {};`。
+  **经验：注入 locale 时每个使用它的文件必须幂等初始化「全局表 + 子表」全链路；TOC 中
+  locale.lua 必须先于所有引用 `L` 的源码；判据不能只看 Lua 语法，须做加载序静态验证
+  （_tt_verify.py 式：初始化顺序 / 选表 / TOC 顺序 / 源码首行 L 引用四联检）。
+- **三次修复：内部名/标记被误译（同日）**：`StripTextures(obj=nil)` 报错——改造时白名单
+  `.. $`（拼接右段）规则把 `_G[...]` 内部全局名拼接也当成显示文本，4 处 L 引用回退
+  字面量：`_G[tipName.."Backdrop"]`、`_G[ownerName.."Icon"]`、
+  `_G[PARENT_MOD_NAME .. "Talents"/"ItemRef"]`（zhCN 下曾变成 `背景/图标/天赋/物品信息`
+  → 找不到帧/插件）。另发现 CN 版把 `{caption:` 标记改成 `{模块:` 的错误被提取管线
+  吸收，zhCN 表该键已恢复原文（否则 AddMessageToChatFrame 色码解析失效）。
+  **经验：`..` 拼接白名单必须排除 `_G[...]` 内部名上下文；标记语法（`{xxx:`/`|c` 色码）
+  要单独校验译文不得改变标记本体。**
+
 ### AuctionMaster（A-①：语言文件缺失新建，自研 Locale 注册表，2026-11-24）
 
 - 判定：`AuctionMaster` v11.8.4（Udorn，`X-Localizations: enUS, deDE`）有自研 locale
@@ -369,19 +429,20 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
 - 工具链：sync `SYNC_FILES`、check_versions `HEADER_FILES`、diff_keys `ADDONS` 三处登记
   （routine 维护全可用）。
 
-### BetterBlizzFrames / BetterBlizzPlates（A-②：官方收录 zhCN + 社区修正版对比裁决，2026-11-24）
+### BetterBlizzFrames / BetterBlizzPlates（A-②：官方收录 zhCN + 社区修正版对比裁决，2026-11-24；BBF 2026-11-26 升级 v2.2.4）
 
-- 判定：官方已自带**全量覆盖**的 zhCN（BBF 1921 键、BBP 2161 键，与 enUS 键集合完全一致）；
-  `_temp/_CN` 下有社区修正包（同版本 v2.2.3c/v2.2.5c，仅改 zhCN.lua + 源码注入）。
+- 判定：官方已自带**全量覆盖**的 zhCN（现 BBF v2.2.4 1944 键、BBP v2.2.5c 2161 键，
+  均与 enUS 键集合完全一致）；`_temp/_CN` 下有社区修正包（旧版本 v2.2.3c/v2.2.5c，
+  仅改 zhCN.lua + 源码注入）。
 - **对比裁决**（键级 diff：BBF 928 译值不同 = 纯标点 394 + 实质 534；BBP 519 = 47 + 472）：
   实质差异绝大多数是排版风格（CN 版半角标点紧贴 vs 官方全角规范），少数真实译法差异中
   **官方版整体占优**（术语保守、姓名板 340 处统一）。CN 版贡献的是方向提示：
   `Retail`→「正式服」（官方版错译「零售」，BBF 2 键）、`Pandemic` 应译出（官方版保留英文，
-  CN 版译「恶疾」错，正确官译为术士机制「瘟疫肆虐」，共 21 处值内替换）、
-  `Forever`→官方译名「无限」（CN 版「无限服」方向正确，见下条更正）。
+  CN 版译「恶疾」方向正确；共 21 处值内替换，2026-11-26 用户以 Forever 服技能
+  spellID=427712 确认官译即「恶疾」）、`Forever`→官方译名「无限」（CN 版「无限服」方向正确，见下条更正）。
 - 修正落地（主档＝官方 zhCN 全文 + 受控修正，脚本生成）：
-  `BetterBlizzFrames_zhCN.lua`（零售→正式服 2 键 + 值内 Pandemic→瘟疫肆虐 + Forever 16 键）、
-  `BetterBlizzPlates_zhCN.lua`（值内 Pandemic→瘟疫肆虐 11 键 + Forever 6 键）。
+  `BetterBlizzFrames_zhCN.lua`（零售→正式服 2 键 + 值内 Pandemic→恶疾 + Forever 16 键）、
+  `BetterBlizzPlates_zhCN.lua`（值内 Pandemic→恶疾 11 键 + Forever 6 键）。
   键集合/键序/键名不动。
 - **Forever 官方译名更正**（2026-11-24，用户提供启动器截图证实：暴雪官方译名为
   《魔兽世界》："无限"，"冒险永无止境"）：初版误判「无限」为 CN 版自创而保留英文 Forever，
@@ -391,13 +452,25 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
 - **刻意不改**：`%1$s`/`%2$s` 位置参数（BBF `Tooltip_Icon_Tweaks_Move` 语序调换需要，
   koKR/deDE/zhTW 官方翻译同写法，客户端支持）；CN 版的源码注入（968 行中文更新公告）与
   去 Patreon 改动——超出翻译范畴，不采纳。
-- 校验：键数 1921/2161 双 0 缺失、值内 Pandemic/零售/Forever 残留均 0、双 Lua OK、
+- 校验：现键数 1944/2161 双 0 缺失、值内 Pandemic/零售/Forever 残留均 0、双 Lua OK、
   sync EQUAL 幂等、check_versions MATCH、diff_keys untranslated 5/2 条均合理（A/B 单字母、
   Icon_Pvp、Name_Bg_SharedMedia、Snowfall_Keypress、Toggle_PvE/PvP 等技术名/缩写）。
 - 工具链：sync/check_versions/diff_keys 三处登记。⚠ 此类「官方收录 zhCN + 修正」插件
   上游更新后会整体覆盖镜像 zhCN.lua——例行体检时 diff_keys 对照后**直接把修正重放**。
   版本头首行必须保持规范格式（`（基准 enUS <版本>）` 后直接闭括号），附加说明放次行，
   否则 check_versions 正则不识别。
+- **2026-11-26 升级 v2.2.4**：以镜像官方 zhCN 全文为底重放修正——补齐 **27 条新增键**
+  （Test Castbars / Dispel Glow / Humanoids only / Show out of combat / Hide Calendar 等，
+  新增文案中的 Forever 按既有口径改「无限」），删除 **4 条上游已移除死键**
+  （`Beta_Warning_Text`、`Msg_Midnight_Early_Beta`、`Tooltip_Castbar_Test`、`Tooltip_Need_Pet`），
+  采纳 **7 条上游新译值**（`Icon_Tweaks`、`Move_Names`、Player/Focus/Target 三条 clickthrough
+  提示、`Tooltip_Hide_Prestige_Badge_Desc`、`Tooltip_Filter_System_Messages`——后者补回新增
+  警告 Atlas 图标），继续保留此前 28 条官译修正；现 **1944/1944，缺失 0 / 多余 0**，
+  版本 v2.2.4 MATCH。
+- **Pandemic 官译更正**（2026-11-26，用户确认）：Forever 服技能 **spellID=427712** 官方中文为「恶疾」，
+  此前按社区判断写入的「瘟疫肆虐」全部作废。BBF/BBP 共 21 处值内替换统一改为「恶疾」，
+  `CooldownManagerCentered` 的 `Hide Pandemic Glow` 也由「隐藏刷新窗口发光」改为「隐藏恶疾发光」；
+  已入 `wow_dict` 的 `spell` 分类（Pandemic / 恶疾 / 427712）。
 
 ### BetterBlizzQueue（新类型：语言机制注入改造，v1.1.5，2026-11-24）
 
@@ -485,6 +558,8 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
   （`Hide in Form`/`Hide out of Form`/`Hide in %s`——`%s` 为形态名，`druidForms.lua`）。
   `Slug` 仍保留；现已 **527 键齐平**，版本头 bump 至 6.0.0。
 - 已完成文件：`CooldownManagerCentered_zhCN.lua`（同步至镜像 `locales/zhCN.lua`）。
+- **2026-11-26 术语同步**：`Hide Pandemic Glow` 由「隐藏刷新窗口发光」改为「隐藏恶疾发光」——
+  Pandemic 官译为「恶疾」（Forever 服技能 spellID=427712，见 BBF/BBP 条目）。
 
 ### Questwise（已停止支持，2026-11-13）
 
@@ -529,6 +604,24 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
   - `_tools/_bpbid_build.py`（重新应用构建，逐条断言锚点命中数）+ `_bpbid_verify.py`（校验）。
 - 已应用镜像（z-ref 覆盖），5 个 Lua 语法 OK、调用点残留字面串 0。
 
+### RecipeRecorder（E 类：源码级自建多语言改造，2026-11-28）
+
+- 判定：v1.1.17 无 `Locales/`、无 `GetLocale`/`LibStub`，6 条用户文本全硬编码；
+  核心说明行走 `tooltip:AddLine`，D 类外挂补丁不便劫持（手册 `:22,414`），改走 E 类。
+- 机制：`RecipeRecorderLocale.lua` 在 `RecipeRecorder.xml` 中先于 `modules\main.lua` 加载；
+  `local _, ns = ...` 后挂 `ns.L`，zhCN 用 6 条中文表，其他语言空表，均缺键回退英文原文。
+  不污染 `_G`；`GetLocale()` 依据见 `z-ref_wow-dev-doc/wow_API_wiki.gg/_1-1_Main.md:5549`。
+- 6 条词条：3 条 `print` 状态、` none`、`%s and %d more`、`|cff00ccffKnown alts:|r`；
+  占位符 `%s`/`%d`、青色颜色码与 `|r` 原样保留。按子项目口径**不追加** `Notes-zhCN`。
+- 产物：主档 [`_Locales_RecipeRecorder_zhCN.lua`](_Locales_RecipeRecorder_zhCN.lua)（唯一权威）、
+  [`_Locales_RecipeRecorder_zhCN_Development-Notes.md`](_Locales_RecipeRecorder_zhCN_Development-Notes.md)
+  （改造说明/重应用步骤/实机清单）、`RecipeRecorder/`（改造后完整插件）、
+  `_tools/_recipe_recorder_build.py`（幂等构建 + `--apply-mirror`）、`_tools/_recipe_recorder_verify.py`（校验）。
+- 工具链：E 类产物**不登记** sync / check_versions / diff_keys；重装后按开发说明先覆盖源码，
+  更新主档，再运行 `python _tools/_recipe_recorder_build.py --apply-mirror`。
+- 校验：主档 6 条；成果目录与镜像 Lua 语法 OK、6 处包裹、占位符/颜色码/加载顺序 OK、
+  5 个文件一致；英文残留 0。
+
 ### CompassHUD（E 类：源码级自建多语言改造，2026-11-19）
 
 - 判定：全部界面文案硬编码英文、无任何多语言机制。曾按 D 类做过外挂劫持补丁，
@@ -559,6 +652,19 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
 - 改造后完整插件备份：`_temp\CompassHUD_zhCN\`（2.1.1 多语言版；Libs 与原版一致）。
 - 不译清单：内部存档键、poiTypeEnum / Enum 值、纹理查找键、LSM 媒体名、方向字母、
   AddToBlizOptions 路径键（详见修改位置文档）。
+
+### ItemEra（A-②：AceLocale 已有 zhCN 补齐 + 术语统一，3.1.0，2026-11-26）
+
+- 机制：标准 **AceLocale-3.0**——`Locales/enUS.lua` 为默认表（`NewLocale(..., "enUS", true, true)`），
+  `locales.xml:2-10` 逐语言加载，`zhCN.lua` 已在第 8 行登记；功能代码用 `GetLocale(addonName)` 取表。
+- 落地：主档 `ItemEra_zhCN.lua` 基于社区译文补全 **95 键**（原 82 → 95，缺 13），版本头 3.1.0；
+  术语统一为「资料片」（原「扩展」），资料片名采用项目词典官方译名；`Forever` 按既有口径统一为「无限」。
+- 缺键影响：`Utils.lua:21-34` 用 12 个资料片名键生成工具提示文字；`Settings.lua:89-94` 显示单资料片
+  客户端提示，均因缺键回退英文，现已补齐。
+- 刻意保留：插件名 `ItemEra`、第三方名 `Baganator` / `Bagnon` / `Discord`、API 名
+  `C_Item.GetItemInfo`、命令 `/reload`、颜色码与多行文本结构。
+- 工具登记：sync（落点 `ItemEra/Locales/zhCN.lua`）/ check_versions / diff_keys；版本 3.1.0 MATCH；
+  95/95，缺失 0 / 多余 0。
 
 ## 踩坑记录
 

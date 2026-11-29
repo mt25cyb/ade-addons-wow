@@ -1,0 +1,24 @@
+-- TipTac 26.11.11 · enUS 参考基准（多语言改造：key=英文原文，值=原文；运行时缺键回退原文）
+TTL = TTL or {};
+TTL.enUS = TTL.enUS or {};
+TTL.enUS["  {highlight:anchor} = Shows the anchor where the tooltip appears"] = "  {highlight:anchor} = Shows the anchor where the tooltip appears";
+TTL.enUS["  {highlight:reset} = Resets all settings back to their default values"] = "  {highlight:reset} = Resets all settings back to their default values";
+TTL.enUS[" Options: [{highlight:"] = " Options: [{highlight:";
+TTL.enUS["%s|r (Boss)"] = "%s|r (Boss)";
+TTL.enUS["%s|r (Rare)"] = "%s|r (Rare)";
+TTL.enUS["+%s|r (Rare)"] = "+%s|r (Rare)";
+TTL.enUS[": \nWoW: "] = ": \nWoW: ";
+TTL.enUS["<<YOU>>"] = "<<YOU>>";
+TTL.enUS["Anchor"] = "Anchor";
+TTL.enUS["Backdrop"] = "Backdrop";
+TTL.enUS["Click to toggle options"] = "Click to toggle options";
+TTL.enUS["Slash commands"] = "Slash commands";
+TTL.enUS["The following {highlight:parameters} are valid for this addon:"] = "The following {highlight:parameters} are valid for this addon:";
+TTL.enUS["{caption:"] = "{caption:";
+TTL.enUS["} settings has been reset to their default values."] = "} settings has been reset to their default values.";
+TTL.enUS["}: All {highlight:"] = "}: All {highlight:";
+TTL.enUS["}: {error:Couldn't open "] = "}: {error:Couldn't open ";
+TTL.enUS["}: {error:No valid Background Texture set in option tab {highlight:Backdrop}. Switching to default background texture.}"] = "}: {error:No valid Background Texture set in option tab {highlight:Backdrop}. Switching to default background texture.}";
+TTL.enUS["}: {error:No valid Border Texture set in option tab {highlight:Backdrop}. Switching to default border texture.}"] = "}: {error:No valid Border Texture set in option tab {highlight:Backdrop}. Switching to default border texture.}";
+TTL.enUS["}: {error:No valid Font Face set in option tab {highlight:Font}. Switching to default font face.}"] = "}: {error:No valid Font Face set in option tab {highlight:Font}. Switching to default font face.}";
+TTL.enUS["}]. Please make sure the addon is enabled in the character selection screen.}"] = "}]. Please make sure the addon is enabled in the character selection screen.}";
