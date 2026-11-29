@@ -56,7 +56,8 @@ ns.L.StyleDouble = "兩段式顯示"
 ns.L.PrefixColor = "前綴顏色"
 ns.L.ShowCaster = "顯示施法者"
 ns.L.CasterClassColor = "施法者名稱依職業著色"
-ns.L.PrefixClassColor = "前綴依職業著色"
+ns.L.PrefixClassColor = "前綴顯示職業顏色"
+ns.L.ValueColor = "資訊顏色"
 
 ns.L.Sections = {
 	Items = "物品裝備",
@@ -70,7 +71,19 @@ ns.L.Tooltips = {
 	questOverlay = "在任務日誌詳情面板與 NPC 任務對話框上疊加顯示任務ID",
 	cooldown = "在冷卻管理器（Cooldown Manager）條目的提示框上顯示冷卻ID",
 	style = "兩段式顯示：前綴居左、值居右（AddDoubleLine）；單段式顯示：每個 ID 一行靠左對齊（AddLine）",
-	prefixColor = "ID 前綴標籤的顏色",
+	prefixClassColor = "啟用後前綴依單位職業顏色顯示，同行「前綴顏色」色板停用不可點",
+	prefixColor = "ID 前綴標籤的顏色（前綴顯示職業顏色關閉時生效）",
+	valueColor = "ID 資訊中值的顏色（不含前綴）",
+}
+
+-- 資料片圖示與名稱（Core.lua）文案
+ns.L.Expansion = {
+	ExpansionIcon = "資料片圖示",
+	ExpansionName = "資料片名稱",
+	ExpansionIconTip = "在物品提示框的資料片行顯示資料片圖示",
+	ExpansionNameTip = "在物品提示框的資料片行顯示資料片名稱",
+	ItemEraConflictTip = "ItemEra 已載入且開啟「資料片標誌」或「資料片名稱」時停用",
+	Prefix = "資料片:",
 }
 
 -- 坐騎資訊子模組（MountInfo.lua）文案
@@ -78,11 +91,39 @@ ns.L.MountInfo = {
 	ShowMountInfo = "顯示坐騎資訊",
 	ShowCollected = "顯示收藏狀態",
 	ShowSource = "顯示坐騎來源",
-	ShowLore = "顯示坐騎故事",
-	BlankLine = "坐騎資訊前加一空行",
+	SourceNone = "不顯示來源",
+	SourceAlways = "總是顯示來源",
+	SourceUncollected = "未收集時顯示來源",
+	SourceModeTip = "選擇坐騎來源的顯示方式；「未收集時顯示來源」僅在收藏狀態為未擁有時顯示",
+	ShowLore = "顯示坐騎背景故事",
+	ShowSpeed = "顯示坐騎速度",
+	BlankLine = "坐騎資訊前加空行",
+	BlankLineAfter = "坐騎資訊後加空行",
+	MountPrefix = "坐騎:",
+	SpeedPrefix = "速度:",
 	CollectedPrefix = "收藏狀態:",
 	Collected = "已收藏",
 	NotOwned = "未擁有",
 	SourcePrefix = "來源:",
-	LorePrefix = "故事:",
+	LorePrefix = "故事背景:",
+}
+
+-- NPC 資訊子模組（NPCInfo.lua）文案
+ns.L.NPCInfo = {
+	ShowNpcInfo = "顯示 NPC 資訊",
+	NpcId = "NPC ID",
+	ShowAliveTime = "顯示存活時間",
+	AliveTimeTip = "根據 GUID 中的刷新時間顯示 NPC 已存活時長，可協助追蹤刷新與區域重置",
+	NpcIdPrefix = "NPC ID:",
+	AlivePrefix = "存活時間:",
+	AliveDateTime = "存活行附刷新時刻",
+	CurrentTime = "顯示當前時間",
+	Layer = "顯示分層 ID",
+	Object = "物體提示框顯示資訊",
+	ObjectTip = "在物體提示框顯示刷新資訊（需啟用 soft interact）",
+	Modifier = "僅按住 CTRL/ALT/SHIFT 時顯示",
+	Phase = "相位切換提示",
+	CurrentTimePrefix = "當前時間:",
+	LayerPrefix = "分層:",
+	IndexPrefix = "索引:",
 }

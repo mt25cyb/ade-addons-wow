@@ -7,6 +7,7 @@ local addonName = ...
 local ns = _G[addonName]
 
 local function add(tooltip, id, kind, opts)
+	if ns.diagOff("base") then return end -- 临时诊断开关
 	return ns.add(tooltip, id, kind, opts)
 end
 
@@ -20,37 +21,39 @@ local function addItemInfo(tooltip, link)
 end
 
 ----------------------------------------------------------------------------
--- TooltipDataProcessor：逐类型注册，排除单位类
--- 单位/尸体/宠物类的 TDP 处理链与暴雪血条同链执行且无隔离，插件回调
--- 一旦运行即污染整链（"secret number tainted by ..." → 专业面板 ADDON_ACTION_BLOCKED）。
--- 这些类型的 ID 由下方 OnTooltipSetUnit 脚本钩子负责。
+-- TooltipDataProcessor：逐类型注册 ID 写入，单位类排除在通用 postCall 之外
+-- 单位/尸体/宠物类的 TDP 链与暴雪血条同链，通用回调不读其 secret 数值；
+-- 单位 ID 由下方单独的 Unit postCall 写入（只读 guid，与参考实现同款）。
 ----------------------------------------------------------------------------
 
-if TooltipDataProcessor then
-	local kindsByID = {
-		[0]  = "item",        -- Item
-		[1]  = "spell",       -- Spell
-		[2]  = "unit",        -- Unit（不注册，走 OnTooltipSetUnit）
-		[3]  = "unit",        -- Corpse（不注册）
-		[4]  = "object",      -- Object
-		[5]  = "currency",    -- Currency
-		[7]  = "spell",       -- UnitAura
-		[8]  = "spell",       -- AzeriteEssence
-		[9]  = "species",     -- CompanionPet（不注册，SetCompanionPet 钩子负责）
-		[10] = "mount",       -- Mount
-		[11] = "spell",       -- PetAction
-		[12] = "achievement", -- Achievement
-		[13] = "spell",       -- EnhancedConduit
-		[14] = "set",         -- EquipmentSet
-		[17] = "spell",       -- RecipeRankInfo
-		[18] = "spell",       -- Totem
-		[19] = "item",        -- Toy
-		[23] = "quest",       -- Quest
-		[24] = "quest",       -- QuestPartyProgress
-		[25] = "macro",       -- Macro
-	}
+-- TDP 数据类型 → 本插件类型标签
+-- 提到文件级：法术书钩子需要判断「全局 postCall 是否已按该提示框的数据类型写过法术 ID」
+local kindsByID = {
+	[0]  = "item",        -- Item
+	[1]  = "spell",       -- Spell
+	[2]  = "unit",        -- Unit（不注册，走下方 Unit postCall）
+	[3]  = "unit",        -- Corpse（不注册）
+	[4]  = "object",      -- Object
+	[5]  = "currency",    -- Currency
+	[7]  = "spell",       -- UnitAura
+	[8]  = "spell",       -- AzeriteEssence
+	[9]  = "species",     -- CompanionPet（不注册，SetCompanionPet 钩子负责）
+	[10] = "mount",       -- Mount
+	[11] = "spell",       -- PetAction
+	[12] = "achievement", -- Achievement
+	[13] = "spell",       -- EnhancedConduit
+	[14] = "set",         -- EquipmentSet
+	[17] = "spell",       -- RecipeRankInfo
+	[18] = "spell",       -- Totem
+	[19] = "item",        -- Toy
+	[23] = "quest",       -- Quest
+	[24] = "quest",       -- QuestPartyProgress
+	[25] = "macro",       -- Macro
+}
 
+if TooltipDataProcessor then
 	local function postCall(tooltip, data)
+		if ns.diagOff("base") then return end -- 临时诊断开关
 		if not data or not data.type then return end
 		if ns.isSecret(data.type) or ns.isSecret(data.guid) then return end -- 索引 secret 会报错
 		local kind = kindsByID[tonumber(data.type)]
@@ -87,18 +90,8 @@ if TooltipDataProcessor then
 end
 
 ----------------------------------------------------------------------------
--- OnTooltipSetUnit：NPC ID + 野生宠物物种 ID
--- 经典脚本钩子用 UnitGUID 解析最可靠
+-- 单位提示框的 NPC ID / 存活时间 / 物种 ID 统一由 NPCInfo.lua 注册与写入
 ----------------------------------------------------------------------------
-
-ns.hookScript(GameTooltip, "OnTooltipSetUnit", function(tooltip)
-	local unit = select(2, tooltip:GetUnit())
-	if unit and UnitGUID then
-		local guid = UnitGUID(unit)
-		if ns.addNpc(tooltip, guid) then tooltip:Show() end
-		if ns.collect(tooltip, ns.wildPetSpecies(guid), "species") then tooltip:Show() end
-	end
-end)
 
 ----------------------------------------------------------------------------
 -- SetX 钩子（12.x 修正版）
@@ -170,6 +163,7 @@ hookIdSetter(GameTooltip, "SetSpellByID", "spell")
 -- （依据：Gethe/wow-ui-source:Interface/AddOns/Blizzard_FrameXMLUtil/AuraUtil.lua:129、Gethe/wow-ui-source:Interface/AddOns/Blizzard_UnitFrame/Shared/TargetFrameAuraContainer.lua:395）
 if C_UnitAuras and C_UnitAuras.GetAuraDataByIndex then
 	local function addCaster(tooltip, unit, index, filter)
+		if ns.diagOff("base") then return end -- 临时诊断开关
 		if not ns.isEnabled("unittoken") then return end
 		local ok, aura = pcall(C_UnitAuras.GetAuraDataByIndex, unit, index, filter)
 		if not ok or type(aura) ~= "table" then return end
@@ -178,7 +172,7 @@ if C_UnitAuras and C_UnitAuras.GetAuraDataByIndex then
 		local okName, name = pcall(UnitName, source)
 		if not okName or type(name) ~= "string" or name == "" then name = source end
 		if type(name) == "string" and not ns.isSecret(name) then
-			-- 前缀按职业着色时，施法者行用施法者自身职业；值色由独立开关控制
+			-- 前缀显示职业颜色时，施法者行用施法者自身职业；值色由独立开关控制
 			local opts = { unit = source }
 			if idTipExtDB.casterClassColorEnabled then
 				local r, g, b, hex = ns.classColor(source)
@@ -201,23 +195,53 @@ if C_UnitAuras and C_UnitAuras.GetAuraDataByIndex then
 	hookCaster("SetUnitDebuff")
 end
 
-if GetSpellBookItemInfo then
-	ns.hook(GameTooltip, "SetSpellBookItem", function(tooltip, slot, bookType)
-		local spellType, spellID = GetSpellBookItemInfo(slot, bookType)
-		if spellID and spellType ~= "FUTURESPELL" then
-			add(tooltip, spellID, "spell")
+-- 法术书：12.x 条目信息取自 C_SpellBook.GetSpellBookItemInfo
+--
+-- 旧实现依赖两个在 12.x 已不存在的全局：
+--   ① GetSpellBookItemInfo —— Patch 11.0.0（2024-07-23）移除，官方标注
+--      「Removed, replaced by C_SpellBook.GetSpellBookItemInfo」
+--      （warcraft.wiki.gg/wiki/API:GetSpellBookItemInfo「Patch changes」段；
+--      客户端侧仅见迁移说明 Gethe/wow-ui-source:Interface/AddOns/Blizzard_Deprecated/
+--      11_0_0_SpellBookAPITransitionGuide.lua:92-94，无函数定义）
+--   ② SpellBook_GetSpellBookSlot —— 12.x 客户端源码零命中
+--   因此旧代码两分支恒不成立，法术书提示框拿不到法术 ID。
+--
+-- 12.x 依据：
+--   ③ C_SpellBook.GetSpellBookItemInfo(spellBookItemSlotIndex, spellBookItemSpellBank)
+--      返回 SpellBookItemInfo{ actionID, spellID, itemType, name, ... }
+--      （Gethe/wow-ui-source:Interface/AddOns/Blizzard_APIDocumentationGenerated/
+--      SpellBookDocumentation.lua:270-285、947-961）
+--      Enum.SpellBookItemType：None=0 / Spell=1 / FutureSpell=2 / PetAction=3 / Flyout=4
+--      （同目录 SpellBookConstantsDocumentation.lua:20-33）
+--   ④ 暴雪法术书按钮显示提示框时调用 tooltip:SetSpellBookItem(slotIndex, spellBank)
+--      且用同一对参数取条目信息
+--      （Gethe/wow-ui-source:Interface/AddOns/Blizzard_PlayerSpells/SpellBook/
+--      Blizzard_SpellBookItem.lua:88、507）
+if C_SpellBook and C_SpellBook.GetSpellBookItemInfo and Enum and Enum.SpellBookItemType then
+	local SBItemType = Enum.SpellBookItemType
+	-- 旧 API 返回 (spellType, id)，id 语义：SPELL/FUTURESPELL → 法术 ID，
+	-- PETACTION → 动作 ID，FLYOUT → 弹出按钮 ID；12.x 对应 itemType + spellID/actionID
+	local function spellBookItemID(itemInfo)
+		if type(itemInfo) ~= "table" then return nil end
+		local itemType = itemInfo.itemType
+		if itemType == SBItemType.FutureSpell then return nil end -- 旧逻辑跳过未学会的未来法术
+		if itemType == SBItemType.Spell then
+			return itemInfo.spellID or itemInfo.actionID
 		end
-	end)
-end
+		return itemInfo.actionID -- 宠物动作 / 弹出按钮：对应旧 API 的 ActionID / FlyoutID
+	end
 
-if SpellBook_GetSpellBookSlot then
-	ns.hook(_G, "SpellButton_OnEnter", function(btn)
-		local slot = SpellBook_GetSpellBookSlot(btn)
-		if not slot then return end
-		local spellType, spellID = GetSpellBookItemInfo and GetSpellBookItemInfo(slot, SpellBookFrame.bookType)
-		if spellID and spellType ~= "FUTURESPELL" then
-			add(GameTooltip, spellID, "spell")
-		end
+	ns.hook(GameTooltip, "SetSpellBookItem", function(tooltip, slotIndex, spellBank)
+		-- 提示框数据若已被全局 postCall 按「法术」类型处理过（Spell / PetAction 等），
+		-- 说明法术 ID 已由上方 postCall 写入，不重复写
+		local data = tooltip.GetPrimaryTooltipData and tooltip:GetPrimaryTooltipData()
+		if data and not ns.isSecret(data.type) and kindsByID[tonumber(data.type)] == "spell" then return end
+
+		local ok, itemInfo = pcall(C_SpellBook.GetSpellBookItemInfo, slotIndex, spellBank)
+		if not ok then return end
+		local id = spellBookItemID(itemInfo)
+		if not id then return end
+		add(tooltip, id, "spell")
 	end)
 end
 
@@ -352,7 +376,7 @@ if C_PetBattles then
 		if not (ns.isStringOrNumber(id) and ns.isEnabled("ability")) then return end
 		local description = PetBattlePrimaryAbilityTooltip and PetBattlePrimaryAbilityTooltip.Description
 		if not description then return end
-		description:SetText((description:GetText() or "") .. "\r\r" .. ns.kinds.ability .. ns.colorize(" " .. id, 1, 1, 1))
+		description:SetText((description:GetText() or "") .. "\r\r" .. ns.kinds.ability .. ns.colorize(" " .. id, ns.valueColor()))
 	end
 
 	if C_PetBattles.GetAbilityInfo and C_PetBattles.GetActivePet then
@@ -463,55 +487,26 @@ ns.RegisterOnAddonLoaded(function(addon)
 end)
 
 ----------------------------------------------------------------------------
--- 附加提示框扫描：兼容插件自建的 GameTooltip
+-- 第三方提示框：12.x 由全局 TooltipDataProcessor 统一覆盖，不再逐框扫描
+--
+-- 旧实现在每次 ADDON_LOADED 时用 EnumerateFrames() 遍历全客户端所有帧，
+-- 逐个 IsObjectType("GameTooltip") 后再挂 SetSpellByID / SetSpellBookItem /
+-- OnTooltipSetItem / OnTooltipSetSpell 四个钩子。该实现是 11.x 时期的做法，
+-- 在 12.x 既是冗余也是性能隐患（帧数随插件数量增长，遍历耗时可触发
+-- "script ran too long" 看门狗）。
+--
+-- 12.x 的依据：
+--   ① SetSpellByID / SetSpellBookItem 都是 TDP accessor delegate
+--      （Gethe/wow-ui-source:Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:560、587），
+--      走 ProcessInfo → ProcessTooltipPostCalls，与上方全局 postCall 同一条链；
+--   ② OnTooltipSetItem / OnTooltipSetSpell 在 12.x 客户端源码中已无调用点
+--      （Gethe/wow-ui-source:Interface/AddOns/Blizzard_SharedXML/SharedTooltipTemplates.xml:95-102 只剩
+--      OnTooltipSetDefaultAnchor 与 OnTooltipCleared），逐框挂这两个脚本无效；
+--   ③ GameTooltipTemplate 混入 GameTooltipDataMixin（即 TooltipDataHandlerMixin，
+--      Gethe/wow-ui-source:Interface/AddOns/Blizzard_GameTooltip/Mainline/GameTooltip.lua:951），
+--      第三方自建的 GameTooltip 同样走 TDP 链；
+--   ④ 参考实现 LibFroznFunctions-1.0.lua 只用 AddTooltipPostCall，不做帧遍历。
 ----------------------------------------------------------------------------
-
-local hookedTooltips = { [GameTooltip] = true }
-
-local function hookAddonTooltip(tooltip)
-	if not tooltip or hookedTooltips[tooltip] then return end
-	hookedTooltips[tooltip] = true
-	ns.hook(tooltip, "SetSpellBookItem", function(tt, slot, bookType)
-		if GetSpellBookItemInfo then
-			local spellType, spellID = GetSpellBookItemInfo(slot, bookType)
-			if spellID and spellType ~= "FUTURESPELL" then add(tt, spellID, "spell") end
-		end
-	end)
-	hookIdSetter(tooltip, "SetSpellByID", "spell")
-	ns.hookScript(tooltip, "OnTooltipSetItem", function(tip)
-		if tip.GetItem then addItemInfo(tip, select(2, tip:GetItem())) end
-	end)
-	ns.hookScript(tooltip, "OnTooltipSetSpell", function(tip)
-		if tip.GetSpell then add(tip, select(2, tip:GetSpell()), "spell") end
-	end)
-	ns.hookScript(tooltip, "OnTooltipSetUnit", function(tip)
-		if ns.inPetBattle() then return end
-		local unit = select(2, tip:GetUnit())
-		if unit and UnitGUID then ns.addNpc(tip, UnitGUID(unit)) end
-	end)
-end
-
-local function scanAddonTooltips()
-	local f = EnumerateFrames()
-	while f do
-		-- 受保护帧在安全代码路径下调 IsObjectType 会污染，pcall 失败即跳过该帧
-		local ok, isTip = pcall(f.IsObjectType, f, "GameTooltip")
-		if ok and isTip and not hookedTooltips[f] then
-			hookAddonTooltip(f)
-		end
-		f = EnumerateFrames(f)
-	end
-end
-
-local loggedIn = false
-ns.RegisterOnAddonLoaded(function(addon)
-	if addon == addonName then
-		loggedIn = true
-		scanAddonTooltips()
-	elseif loggedIn then
-		scanAddonTooltips()
-	end
-end)
 
 ----------------------------------------------------------------------------
 -- 声望面板直显（12.x 新版滚动列表）

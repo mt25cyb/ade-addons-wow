@@ -15,6 +15,7 @@ local function hookCooldownViewer()
 	if hooked or not CooldownViewerItemDataMixin then return end
 	hooked = true
 	ns.hook(CooldownViewerItemDataMixin, "RefreshTooltip", function(self)
+		if ns.diagOff("cooldown") then return end -- 临时诊断开关
 		if not ns.isEnabled("cooldown") then return end
 		local cooldownID = self.GetCooldownID and self:GetCooldownID()
 		if cooldownID and type(cooldownID) == "number" then

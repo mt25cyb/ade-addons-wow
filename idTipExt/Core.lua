@@ -30,7 +30,7 @@ local GetPetInfoByItemID = C_PetJournal and C_PetJournal.GetPetInfoByItemID
 
 -- 文案表骨架：Locales/enUS.lua 填充英文默认值，zhCN / zhTW 按 GetLocale() 覆盖
 -- 子表先建空表，确保 locale 文件未加载时各模块取到的引用不为 nil
-ns.L = { Sections = {}, Tooltips = {}, MountInfo = {} }
+ns.L = { Sections = {}, Tooltips = {}, MountInfo = {}, Expansion = {} }
 
 
 ----------------------------------------------------------------------------
@@ -127,6 +127,13 @@ local isSecret = issecretvalue and issecrettable and function(value)
 	return issecretvalue(value) or (type(value) == "table" and issecrettable(value))
 end or function() return false end
 ns.isSecret = isSecret
+
+-- 临时诊断设施：仅用于定位 secret 值污染来源，定位完成后整块移除
+-- 纯内存表，不进 idTipExtDB、不新增 SavedVariables；由 /idtipdiag 实时切换
+ns.TAINT_DIAG = {}
+function ns.diagOff(name)
+	return ns.TAINT_DIAG[name] == true
+end
 
 local function isValidId(id)
 	if type(id) == "table" then return #id > 0 end
@@ -256,10 +263,17 @@ function ns.prefixColor(opts)
 	return color.r, color.g, color.b
 end
 
+-- 信息颜色：ID 值的默认色（不含前缀），施法者职业色等由 opts 单独覆盖
+function ns.valueColor()
+	local fallback = ns.parseHexColor(ns.DB_DEFAULTS.valueColor, 1, 1, 1)
+	local color = ns.parseHexColor(idTipExtDB.valueColor, fallback.r, fallback.g, fallback.b)
+	return color.r, color.g, color.b
+end
+
 -- 值着色：两段式用右列独立色；单段式用 |c 色码包裹（AddLine 只能整行一色），
--- 单段式值色默认白色（与两段式右列一致），确保值不与前缀同色
+-- 默认取「信息颜色」，确保值不与前缀同色
 local function valueText(value, opts, style)
-	local vr, vg, vb = 1, 1, 1
+	local vr, vg, vb = ns.valueColor()
 	if opts and opts.valueRGB then
 		vr, vg, vb = opts.valueRGB[1], opts.valueRGB[2], opts.valueRGB[3]
 	end
@@ -415,22 +429,71 @@ function ns.add(tooltip, id, kind, opts)
 end
 
 ----------------------------------------------------------------------------
--- GUID 解析（源自 idTip 12.1.10）
--- NPC GUID 七段：Creature-0-<server>-<instance>-<zoneUID>-<npcID>-<spawnUID>
+-- NPC ID / 存活时间已抽出到 NPCInfo.lua；此处仅保留物种 ID 的 GUID 查询
 ----------------------------------------------------------------------------
-function ns.npcIdFromGUID(guid)
-	return tonumber(guid:match("^%a+%-%d+%-%d+%-%d+%-%d+%-(%d+)%-%x+$"))
-end
-
--- 只有生物形态携带 npc id；Player/BattlePet 的 guid 另有所指
-function ns.addNpc(tooltip, guid, fallbackId)
-	return not inPetBattle() and ns.collect(tooltip, ns.npcIdFromGUID(guid or "") or fallbackId, "unit")
-end
-
 function ns.wildPetSpecies(guid)
 	local unit = guid and UnitTokenFromGUID and UnitBattlePetSpeciesID and UnitTokenFromGUID(guid)
 	local speciesId = unit and UnitBattlePetSpeciesID(unit)
 	if speciesId and not isSecret(speciesId) and speciesId > 0 then return speciesId end
+end
+
+----------------------------------------------------------------------------
+-- 资料片图标与名称：固定单段式「资料片: <图标><名称>」，编号与 ItemEra 材质一致
+-- 依据：TipTacItemRef/ttItemRef.lua:2618-2619,2749-2751；ItemEra/Utils.lua:6-19,97-110,197-200,216-227
+-- CreateTextureMarkup 的裁剪参数是 0~1 比例（TextureUtil.lua:263-276），4/64、60/64 等价于 ItemEra 的 4:60
+----------------------------------------------------------------------------
+local EXPANSION_ICON_PATH = "Interface\\AddOns\\" .. addonName .. "\\assets\\textures\\Exp_Logo_"
+
+-- ItemEra 资料片标志/名称任一启用时，本插件完全不写资料片行（选项同步禁用）
+local function itemEraExpansionActive()
+	local isLoaded = C_AddOns and C_AddOns.IsAddOnLoaded
+	if not isLoaded then return false end
+	local _, loaded = isLoaded("ItemEra")
+	if not loaded then return false end
+	local era = _G.ItemEra
+	local settings = era and era.DB_SETTINGS and era.DB_SETTINGS.global and era.DB_SETTINGS.global.settings
+	if not settings then return false end
+	return settings.showExpansionLogo == true or settings.showExpansionName == true
+end
+ns.itemEraExpansionActive = itemEraExpansionActive
+
+-- 与 ItemEra/Utils.lua:97-110 的 ExpansionColorsHex 完全一致（AARRGGBB）
+local EXPANSION_NAME_COLORS = {
+	[0] = "fff4bf2a", [1] = "ffcbd86c", [2] = "ff9dc6e5", [3] = "ff8e3c14",
+	[4] = "ff5fb177", [5] = "ffd77500", [6] = "ffd9e342", [7] = "ffc4c6c5",
+	[8] = "fff9f8f6", [9] = "ffb6b6ba", [10] = "ffea551f", [11] = "ff5c1fea",
+}
+
+local function expansionIconMarkup(expansionId)
+	if type(expansionId) ~= "number" or expansionId < 0 or expansionId > 11 then return end
+	return CreateTextureMarkup(EXPANSION_ICON_PATH .. expansionId .. ".tga", 64, 64, 14, 14,
+		4 / 64, 60 / 64, 4 / 64, 60 / 64)
+end
+
+local function expansionName(expansionId)
+	if type(expansionId) ~= "number" then return end
+	local name = _G["EXPANSION_NAME" .. expansionId]
+	if type(name) == "string" and name ~= "" then return name end
+end
+
+local function addExpansionInfo(tooltip, expansionId)
+	if type(expansionId) ~= "number" or expansionId < 0 or expansionId > 11 then return false end
+	local settings = idTipExtDB
+	if not settings or not settings.enabled then return false end
+	if itemEraExpansionActive() then return false end
+
+	local icon = settings.expansionIconEnabled and " " .. expansionIconMarkup(expansionId) or ""
+	local name = settings.expansionNameEnabled and " " .. expansionName(expansionId) or ""
+	if icon == "" and name == "" then return false end
+
+	local coloredName = name ~= "" and ns.colorizeHex(name, EXPANSION_NAME_COLORS[expansionId]) or ""
+	local text = ns.L.Expansion.Prefix .. icon .. coloredName
+	local ok, tooltipName = pcall(function() return tooltip:GetName() end)
+	if not ok or not tooltipName or ns.hasTooltipText(tooltip, tooltipName, text) then return false end
+
+	local pr, pg, pb = ns.prefixColor()
+	tooltip:AddLine(text, pr, pg, pb)
+	return true
 end
 
 ----------------------------------------------------------------------------
@@ -482,6 +545,7 @@ function ns.addItemInfo(tooltip, link)
 		local expansionId, setId = select(15, GetItemInfo(itemId))
 		if expansionId and expansionId ~= 254 then -- 经典端恒为 254，无意义（12.x 保留防御）
 			changed = ns.collect(tooltip, expansionId, "expansion") or changed
+			changed = addExpansionInfo(tooltip, expansionId) or changed
 		end
 		if setId then changed = ns.collect(tooltip, setId, "set") or changed end
 	end

@@ -6,7 +6,7 @@
 ## Notes-zhCN: 在鼠标提示框中显示各种ID（法术/物品/NPC/任务等），含声望面板直显、任务面板叠加、坐骑信息
 ## Notes-zhTW: 在滑鼠提示框中顯示各種ID（法術/物品/NPC/任務等），含聲望面板直顯、任務面板疊加、坐騎資訊
 ## Author: ADE 阿德
-## Version: 1.4.1
+## Version: 1.4.21
 ## IconAtlas: perks-maintenance
 ## SavedVariables: idTipExtDB
 
@@ -17,6 +17,8 @@ Locales\zhTW.lua
 InitDB.lua
 Base.lua
 Cooldown.lua
+MountSpellLookup.lua
 MountInfo.lua
+NPCInfo.lua
 Options.lua
 Slash.lua
