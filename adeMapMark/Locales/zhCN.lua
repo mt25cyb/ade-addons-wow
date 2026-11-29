@@ -96,6 +96,11 @@ L.IO_NO_NEW = "导入完成，但没有发现新的点位或图标（已跳过�
 -- 图标选择器
 L.ICON_LABEL = "图标"
 L.ICON_SELECTOR_TITLE = "图标选择器"
+L.ICON_CAT_SERVICE = "服务"
+L.ICON_CAT_PROFESSION = "专业"
+L.ICON_CAT_OTHER = "其它"
+L.ICON_CAT_GAME = "游戏内提取"
+L.ICON_CAT_CUSTOM = "自定义制作"
 L.ICON_SELECTOR_HELP = "\n【左键】弹出下拉列表\n【右键】取消当前的图标选择\n\n【红色小把手】旋转图标。右击把手回正\n【滚轮】缩放以裁切显示区域\n\n【双击】手动输入 ID 添加提取图标\n【拖拽】将物品/法术拖到此处直接添加\n\n <游戏内提取>  列表里的图标可右键删除"
 L.ICON_EXTRACT_HINT = "输入【ID】/【ATLAS 定义名】或【值 自定名】(空格隔开)"
 L.ICON_EXTRACT_BTN = "提取"

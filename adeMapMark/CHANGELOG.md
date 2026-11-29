@@ -1,5 +1,9 @@
 # adeMapMark 更新日志
 
+## v6.5-r043 - 2026-11-24
+
+**图标选择器弹出菜单改走 `ade_UIKit.ShowContextMenu`（b052，一比一复刻 MyusKPT 暴雪原生下拉）：删除自绘主菜单 + 二级悬停面板 + C_Timer 延迟隐藏，改为标题/基础图标/分隔线/五个原生子菜单/关闭行；图标行左键选择、可删除分类右键删除（原生 `registerForRightClick`），分类名与提示走三语键。设置页内嵌下拉由 `SetupMenu`（MenuUtil）一并迁移为统一单选菜单。TOC 新增 `## Dependencies: ade_UIKit` 并 bump v6.5-r043。**
+
 ## v6.5-r042 - 2026-11-23
 
 **图标默认 22px（用户实测最合适）；修复首次打开地图时缩放层未就绪导致图标偏小的问题，显示稳定后自动补刷一次。**

@@ -1,6 +1,6 @@
 # adeMapMark
 
-ADE 系列地图标记插件。保留 BDmap 的全部标点能力，新增外挂坐标数据包（Provider）支持。
+ADE 系列地图标记插件。保留 BDmap 的全部标点能力，新增外挂坐标数据包（Provider）支持。当前版本 v6.5-r043（依赖 `ade_UIKit`，图标选择器使用其统一右键菜单）。
 
 开发计划：[`_docs/plans/adeMapMark-dev-plan.md`](../_docs/plans/adeMapMark-dev-plan.md)
 

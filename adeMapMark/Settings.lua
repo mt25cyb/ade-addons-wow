@@ -153,15 +153,20 @@ function DropdownMixin:UpdateState()
     end
     -- WowStyle1DropdownTemplate 的主文本由 SetDefaultText 提供；Button:SetText 对它无效
     if self.Dropdown.SetDefaultText then self.Dropdown:SetDefaultText(text) end
-    if self.Dropdown.SetupMenu then
-        self.Dropdown:SetupMenu(function(_, rootDescription)
+    -- ADE v6.5 统一弹出菜单（UIKit b052）：替换原 SetupMenu（MenuUtil）
+    self.Dropdown:SetScript("OnClick", function(button)
+        local kit = GetBlizzOptionsFrame and GetBlizzOptionsFrame("ade_UIKit", true)
+        if not (kit and kit.ShowContextMenu) then return end
+        kit.ShowContextMenu(button, function(rows)
             for _, item in ipairs(row.data.items or {}) do
-                rootDescription:CreateRadio(item.text, function() return item.value == current end, function()
+                rows:Radio(item.text, function() return item.value == current end, function()
                     row:OnValueChanged(item.value, true)
+                    if button.SetDefaultText then button:SetDefaultText(item.text) end
                 end)
             end
+            rows:Close()
         end)
-    end
+    end)
     self.Dropdown:SetEnabled(not self:IsDisabled())
 end
 

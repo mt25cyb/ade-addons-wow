@@ -359,182 +359,54 @@ function ns.Plus.SetupIconSelector(panel, titleBg)
     panel.SetIconBtnIcon  = SetIconBtnIcon
     panel.iconCrop = 1.0
     
-    -- ===== 子面板（二级悬停菜单）=====
+    -- ===== 统一右键菜单（ADE v6.5 / UIKit b052：MyusKPT 原生下拉一比一）=====
+    -- 原自绘双帧（customMenuFrame + subPanel）与 C_Timer 延迟隐藏已移除；
+    -- 菜单改由 ade_UIKit.ShowContextMenu 构建，子分类走原生 Submenu 行。
 
-    local subPanel = CreateFrame("Frame", "adeMapMark_IconSubPanel", UIParent, "BackdropTemplate")
-    subPanel:SetSize(140, 160)
-    subPanel:SetFrameStrata("TOOLTIP")
-    subPanel:SetBackdrop({
-        bgFile   = "Interface\\ChatFrame\\ChatFrameBackground",
-        edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
-        tile = true, tileSize = 16, edgeSize = 12,
-        insets = { left = 4, right = 4, top = 4, bottom = 4 },
-    })
-    subPanel:SetBackdropColor(0.05, 0.05, 0.05, 0.95)
-    subPanel:SetBackdropBorderColor(0.6, 0.6, 0.6, 1)
-    subPanel:Hide()
-    subPanel.rows = {}
-
-    -- ===== 主下拉菜单 =====
-
-    local customMenuFrame = CreateFrame("Frame", "adeMapMark_CustomIconMenu", UIParent, "BackdropTemplate")
-    customMenuFrame:SetSize(130, 10)
-    customMenuFrame:SetFrameStrata("DIALOG")
-    customMenuFrame:SetBackdrop({
-        bgFile   = "Interface\\ChatFrame\\ChatFrameBackground",
-        edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
-        tile = true, tileSize = 16, edgeSize = 12,
-        insets = { left = 4, right = 4, top = 4, bottom = 4 },
-    })
-    customMenuFrame:SetBackdropColor(0.05, 0.05, 0.05, 0.95)
-    customMenuFrame:SetBackdropBorderColor(0.6, 0.6, 0.6, 1)
-    customMenuFrame:Hide()
-    customMenuFrame.widgets = {}
-
-    -- ===== 离开延迟隐藏 =====
-
-    local hideTimer = nil
-    local function CancelHideTimer()
-        if hideTimer then hideTimer:Cancel(); hideTimer = nil end
+    local function GetMenuKit()
+        return GetBlizzOptionsFrame and GetBlizzOptionsFrame("ade_UIKit", true)
+            or (BOF_LIBS and BOF_LIBS["ade_UIKit"])
     end
-    local function StartHideTimer()
-        CancelHideTimer()
-        hideTimer = C_Timer.NewTimer(0.1, function()
-            hideTimer    = nil
-            local inBtn  = iconSelectorBtn:IsMouseOver()
-            local inMenu = customMenuFrame:IsShown() and customMenuFrame:IsMouseOver()
-            local inSub  = subPanel:IsShown() and subPanel:IsMouseOver()
-            if not inBtn and not inMenu and not inSub then
-                customMenuFrame:Hide(); subPanel:Hide()
-            elseif not inSub then
-                subPanel:Hide()
-            end
-        end)
+    local function HideIconMenu()
+        local kit = GetMenuKit()
+        if kit and kit.HideContextMenu then kit.HideContextMenu() end
     end
-    customMenuFrame:SetScript("OnLeave", StartHideTimer)
-    subPanel:SetScript("OnLeave",        StartHideTimer)
-    customMenuFrame:SetScript("OnEnter", CancelHideTimer)
-    subPanel:SetScript("OnEnter",        CancelHideTimer)
 
-    -- ===== 填充子面板 =====
-
-    local SUBPANEL_MAX_ROWS_PER_COL = 15
-    local SUBPANEL_COL_WIDTH        = 120
-
-    local function PopulateSubPanel(iconList, cat, anchorFrame)
-        local rowH     = 22
-        local padding  = 6
-
-        -- 获取有序 Key 数组（动态分类在每次弹出时重建顺序，确保与字典同步）
-        local orderList = MAP_ICONS_ORDER_TABLES[cat]
-        if cat == "GAME" then
-            -- 游戏内提取：按 tex 路径排序保持稳定
-            wipe(MAP_ICONS_GAMEINICON_ORDER)
-            for key in pairs(iconList) do
-                tinsert(MAP_ICONS_GAMEINICON_ORDER, key)
+    --- item.tex → UIKit 行的图标 opts（atlas 走 file+tCoord，普通路径直传）
+    local function IconOpts(tex)
+        if not tex then return nil end
+        if type(tex) == "number" then return { texture = { tex, 0, 1, 0, 1 } } end
+        local atlas = tex:match("^ATLAS:(.+)$")
+        if atlas then
+            local info = C_Texture.GetAtlasInfo(atlas)
+            if info then
+                return { texture = { info.file, info.leftTexCoord, info.rightTexCoord,
+                    info.topTexCoord, info.bottomTexCoord } }
             end
-            table.sort(MAP_ICONS_GAMEINICON_ORDER)
-        elseif cat == "CUSTOM" then
-            -- 自定义制作：按 tex 路径排序保持稳定
-            wipe(MAP_ICONS_CUSTOMICON_ORDER)
-            for key in pairs(iconList) do
-                tinsert(MAP_ICONS_CUSTOMICON_ORDER, key)
-            end
-            table.sort(MAP_ICONS_CUSTOMICON_ORDER)
         end
-        -- 静态分类直接使用预定义的 _ORDER 数组（orderList 已在上面获取）
+        return { texture = { tex, 0, 1, 0, 1 } }
+    end
 
-        local totalItems = #orderList
-        local colCount = math.ceil(totalItems / SUBPANEL_MAX_ROWS_PER_COL)
-
-        -- 先把所有行隐藏
-        for _, row in ipairs(subPanel.rows) do row:Hide() end
-
-        local i = 0  -- 行索引计数器（用于布局和对象池）
-        if orderList then
-            for _, key in ipairs(orderList) do
-                local item = iconList[key]
-                -- 防御：_ORDER 与字典不同步时跳过（Lua 5.1 无 goto，用 if 包裹）
-                if item then
-                    i = i + 1
-                    local row = subPanel.rows[i]  -- 优先复用
-                    if not row then
-                        -- 池里不够用时才新建
-                        row = CreateFrame("Button", nil, subPanel)
-                        row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-                        row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestLogTitleHighlight", "ADD")
-                        row:GetHighlightTexture():SetAlpha(0.15)
-                        row.ico = row:CreateTexture(nil, "ARTWORK")
-                        row.ico:SetSize(16, 16)
-                        row.ico:SetPoint("LEFT", 2, 0)
-                        row.lbl = row:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-                        row.lbl:SetPoint("LEFT", row.ico, "RIGHT", 4, 0)
-                        row.lbl:SetTextColor(1, 1, 1)
-                        row.lbl:SetJustifyH("LEFT")
-                        row:SetScript("OnLeave", StartHideTimer)
-                        subPanel.rows[i] = row
+    --- 删除「游戏内提取 / 自定义制作」图标（原菜单行右键行为）
+    local function DeleteExtractedIcon(iconList, cat, key, item)
+        if iconList == MAP_ICONS_GAMEINICON then
+            MAP_ICONS_GAMEINICON[key] = nil
+            local dbNow = _G["adeMapMarkDB"]
+            if dbNow and dbNow.gameInIcons then
+                for k, v in ipairs(dbNow.gameInIcons) do
+                    if v.tex == item.tex and v.name == item.name then
+                        table.remove(dbNow.gameInIcons, k)
+                        break
                     end
-
-                    local colIdx = math.floor((i-1) / SUBPANEL_MAX_ROWS_PER_COL)
-                    local rowIdx = (i-1) % SUBPANEL_MAX_ROWS_PER_COL
-                    row:ClearAllPoints()
-                    row:SetPoint("TOPLEFT", padding + colIdx * SUBPANEL_COL_WIDTH, -padding - rowIdx * rowH)
-                    row:SetWidth(SUBPANEL_COL_WIDTH - padding)
-                    row:SetHeight(rowH)
-                    ns.ApplyIconTexture(row.ico, item.tex, 1)
-                    row.lbl:SetText(item.name)
-                    -- 限制文字宽度，超出部分自动显示省略号
-                    row.lbl:SetWidth(SUBPANEL_COL_WIDTH - 30)
-                    row.lbl:SetWordWrap(false)
-
-                    -- 构建 ref：CAT:KEY（用于存档和渲染）
-                    local ref = cat .. ":" .. key
-                    -- 左键选择，右键删除（仅限"游戏内提取"和"自定义制作"列表）
-                    row:SetScript("OnClick", function(self, button)
-                        if button == "RightButton" then
-                            if iconList == MAP_ICONS_GAMEINICON then
-                                -- 1. 从内存字典中删除（KEY = tex 路径）
-                                MAP_ICONS_GAMEINICON[key] = nil
-                                -- 2. 从数据库彻底抹除，防止重载后复活
-                                local dbNow = _G["adeMapMarkDB"]
-                                if dbNow and dbNow.gameInIcons then
-                                    for k, v in ipairs(dbNow.gameInIcons) do
-                                        if v.tex == item.tex and v.name == item.name then
-                                            table.remove(dbNow.gameInIcons, k)
-                                            break
-                                        end
-                                    end
-                                end
-                                -- 3. 实时刷新悬浮面板
-                                PopulateSubPanel(iconList, cat, anchorFrame)
-                            elseif iconList == MAP_ICONS_CUSTOMICON then
-                                -- 从自定义字典中删除
-                                MAP_ICONS_CUSTOMICON[key] = nil
-                                PopulateSubPanel(iconList, cat, anchorFrame)
-                            else
-                                print("|cffffff00[adeMapMark]|r " .. L.ICON_DELETE_FORBID)
-                            end
-                        else
-                            -- 左键：正常选择图标，存 ref 字符串
-                            SetIconBtnIcon(ref)
-                            panel.selectedIcon = ref
-                            subPanel:Hide()
-                            customMenuFrame:Hide()
-                        end
-                    end)
-
-                    row:Show()
                 end
             end
+        elseif iconList == MAP_ICONS_CUSTOMICON then
+            MAP_ICONS_CUSTOMICON[key] = nil
+        else
+            print("|cffffff00[adeMapMark]|r " .. L.ICON_DELETE_FORBID)
         end
-
-        subPanel:SetWidth(colCount * SUBPANEL_COL_WIDTH + padding * 2)
-        local rowsInTallestCol = math.min(totalItems, SUBPANEL_MAX_ROWS_PER_COL)
-        subPanel:SetHeight(math.max(rowsInTallestCol * rowH + padding * 2, 40))
-        subPanel:ClearAllPoints()
-        subPanel:SetPoint("TOPLEFT", anchorFrame, "TOPRIGHT", 2, 0)
-        subPanel:Show()
     end
+
 
     -- 从数据库加载"游戏内提取"图标库（字典格式，KEY = tex 路径）
     local db = _G["adeMapMarkDB"]
@@ -546,9 +418,7 @@ function ns.Plus.SetupIconSelector(panel, titleBg)
         end
     end
 
-    local BuildCustomMenu  -- 提前声明
-
-    -- 暴露给 BDmap.lua 的全局刷新接口
+    -- 暴露给 BDmap.lua 的全局刷新接口（菜单每次弹出时动态构建，这里只需同步内存字典）
     ns.Plus.RefreshCustomMenu = function()
         local dbNow = _G["adeMapMarkDB"]
         if dbNow then
@@ -557,115 +427,86 @@ function ns.Plus.SetupIconSelector(panel, titleBg)
                 MAP_ICONS_GAMEINICON[item.tex] = { name = item.name, tex = item.tex }
             end
         end
-        if BuildCustomMenu then BuildCustomMenu() end
     end
 
-    -- ===== 构建主菜单 =====
+    -- ===== 构建统一菜单（UIKit b052 / MyusKPT 原生下拉）=====
 
-    BuildCustomMenu = function()
-        for _, row in ipairs(customMenuFrame.widgets) do row:Hide() end
-        wipe(customMenuFrame.widgets)
-        local rowH   = 22
-        local padding = 4
-        local yOff   = -padding
-        local menuW  = 130
-
-        local function AddNormalRow(key, item, cat)
-            local row = CreateFrame("Button", nil, customMenuFrame)
-            row:SetPoint("TOPLEFT", padding, yOff)
-            row:SetSize(menuW - padding*2, rowH)
-            row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestLogTitleHighlight", "ADD")
-            row:GetHighlightTexture():SetAlpha(0.15)
-            local ico = row:CreateTexture(nil, "ARTWORK")
-            ico:SetSize(16, 16)
-            ico:SetPoint("LEFT", 2, 0)
-            ns.ApplyIconTexture(ico, item.tex, 1)
-            local lbl = row:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-            lbl:SetPoint("LEFT", ico, "RIGHT", 4, 0)
-            lbl:SetText(item.name)
-            lbl:SetTextColor(1, 1, 1)
-            lbl:SetJustifyH("LEFT")
-            lbl:SetWidth(menuW - 40)   -- 限制主菜单文字宽度，超出变...
-            lbl:SetWordWrap(false)
-            local ref = cat .. ":" .. key
-            row:SetScript("OnClick", function()
-                SetIconBtnIcon(ref)
-                panel.selectedIcon = ref
-                customMenuFrame:Hide()
-                subPanel:Hide()
-            end)
-            row:SetScript("OnEnter", function() CancelHideTimer(); subPanel:Hide() end)
-            row:SetScript("OnLeave", StartHideTimer)
-            tinsert(customMenuFrame.widgets, row)
-            yOff = yOff - rowH
+    local function AddIconRows(rows, iconList, cat, orderList)
+        for _, key in ipairs(orderList or {}) do
+            local item = iconList[key]
+            if item then
+                local ref = cat .. ":" .. key
+                local couldDelete = (cat == "GAME" or cat == "CUSTOM")
+                local iconOpts = IconOpts(item.tex)
+                rows:Action(item.name, function(_, _, _, _, mouseButton)
+                    if mouseButton == "RightButton" then
+                        DeleteExtractedIcon(iconList, cat, key, item)
+                    else
+                        SetIconBtnIcon(ref)
+                        panel.selectedIcon = ref
+                    end
+                end, {
+                    texture = iconOpts and iconOpts.texture,
+                    registerForRightClick = couldDelete,
+                    keepShown = couldDelete,   -- 右键删除后可继续在同一菜单操作
+                })
+            end
         end
-
-        -- BASE 分类主菜单条目（按有序数组遍历，保证渲染顺序稳定）
-        for _, key in ipairs(MAP_ICONS_ORDER) do
-            local item = MAP_ICONS[key]
-            if item then AddNormalRow(key, item, "BASE") end
-        end
-
-        -- 分隔线
-        local sep = customMenuFrame:CreateTexture(nil, "ARTWORK")
-        sep:SetAtlas("Options_HorizontalDivider", true)
-        sep:SetPoint("TOPLEFT", padding, yOff - 8)
-        sep:SetPoint("RIGHT", customMenuFrame, "RIGHT", -padding, 0)
-        sep:SetAlpha(0.85)
-        yOff = yOff - 12
-        tinsert(customMenuFrame.widgets, sep)
-
-        -- 二级子菜单入口（每项加 cat 短名）
-        local subMenuDefs = {
-            { name = "服务 >",       list = MAP_ICONS_SERVICE,    cat = "SERVICE" },
-            { name = "专业 >",       list = MAP_ICONS_PROFESSION, cat = "PROFESSION" },
-            { name = "其它 >",       list = MAP_ICONS_OTHER,      cat = "OTHER" },
-            { name = "游戏内提取 >", list = MAP_ICONS_GAMEINICON, cat = "GAME" },
-            { name = "自定义制作 >", list = MAP_ICONS_CUSTOMICON, cat = "CUSTOM" },
-        }
-        for _, def in ipairs(subMenuDefs) do
-            local row = CreateFrame("Button", nil, customMenuFrame)
-            row:SetPoint("TOPLEFT", padding, yOff)
-            row:SetSize(menuW - padding*2, rowH)
-            row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestLogTitleHighlight", "ADD")
-            row:GetHighlightTexture():SetAlpha(0.2)
-            local lbl = row:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-            lbl:SetPoint("LEFT", 6, 0)
-            lbl:SetText(def.name)
-            lbl:SetTextColor(0.9, 0.85, 0.6)
-            local listRef = def.list
-            local catRef  = def.cat
-            row:SetScript("OnEnter", function(self) CancelHideTimer(); PopulateSubPanel(listRef, catRef, self) end)
-            row:SetScript("OnLeave", StartHideTimer)
-            row:SetScript("OnClick", function() end)
-            tinsert(customMenuFrame.widgets, row)
-            yOff = yOff - rowH
-        end
-        customMenuFrame:SetHeight(math.max(math.abs(yOff) + padding, 40))
     end
 
-    BuildCustomMenu()
+    --- 动态分类（GAME/CUSTOM）按 tex 路径排序，保证与字典同步
+    local function DynamicOrder(iconList, orderTable)
+        wipe(orderTable)
+        for key in pairs(iconList) do tinsert(orderTable, key) end
+        table.sort(orderTable)
+        return orderTable
+    end
+
+    local function ShowIconMenu(owner)
+        local kit = GetMenuKit()
+        if not (kit and kit.ShowContextMenu) then return end
+        kit.ShowContextMenu(owner, function(rows)
+            rows:Title(L.ICON_SELECTOR_TITLE)
+            rows:Divider()
+            -- BASE 基础图标
+            AddIconRows(rows, MAP_ICONS, "BASE", MAP_ICONS_ORDER)
+            rows:Divider()
+            -- 五个子分类（原生 Submenu 行，含 16px 图标）
+            local defs = {
+                { name = L.ICON_CAT_SERVICE, list = MAP_ICONS_SERVICE, cat = "SERVICE", order = MAP_ICONS_ORDER_TABLES.SERVICE },
+                { name = L.ICON_CAT_PROFESSION, list = MAP_ICONS_PROFESSION, cat = "PROFESSION", order = MAP_ICONS_ORDER_TABLES.PROFESSION },
+                { name = L.ICON_CAT_OTHER, list = MAP_ICONS_OTHER, cat = "OTHER", order = MAP_ICONS_ORDER_TABLES.OTHER },
+                { name = L.ICON_CAT_GAME, list = MAP_ICONS_GAMEINICON, cat = "GAME" },
+                { name = L.ICON_CAT_CUSTOM, list = MAP_ICONS_CUSTOMICON, cat = "CUSTOM" },
+            }
+            for _, def in ipairs(defs) do
+                rows:Submenu(def.name, function(subRows)
+                    local order = def.order
+                    if def.cat == "GAME" then order = DynamicOrder(def.list, MAP_ICONS_GAMEINICON_ORDER)
+                    elseif def.cat == "CUSTOM" then order = DynamicOrder(def.list, MAP_ICONS_CUSTOMICON_ORDER) end
+                    AddIconRows(subRows, def.list, def.cat, order)
+                    subRows:Divider()
+                    subRows:Close()
+                end)
+            end
+            rows:Divider()
+            rows:Close()
+        end)
+    end
 
     -- ===== 图标选择器事件 =====
 
-    -- 1. 单击：左键打开/关闭菜单，右键清除当前选中图标
+    -- 1. 单击：左键打开统一菜单，右键清除当前选中图标
     iconSelectorBtn:SetScript("OnClick", function(self, button)
         if button == "RightButton" then
             SetIconBtnIcon(nil)
             panel.selectedIcon = nil
-            customMenuFrame:Hide()
-            subPanel:Hide()
+            HideIconMenu()
             if self:IsMouseOver() then
                 self:GetScript("OnEnter")(self)
             end
         else
-            if customMenuFrame:IsShown() then
-                customMenuFrame:Hide(); subPanel:Hide()
-            else
-                customMenuFrame:ClearAllPoints()
-                customMenuFrame:SetPoint("TOPLEFT", self, "BOTTOMLEFT", 0, -2)
-                customMenuFrame:Show()
-            end
+            ShowIconMenu(self)
         end
     end)
     
@@ -691,13 +532,12 @@ function ns.Plus.SetupIconSelector(panel, titleBg)
     iconSelectorBtn:SetScript("OnDoubleClick", function(self, button)
         if button == "LeftButton" then
             StaticPopup_Show("BDMAP_ADD_CUSTOM_ICON")
-            customMenuFrame:Hide(); subPanel:Hide()
+            HideIconMenu()
         end
     end)
 
-    -- 4. 悬停提示：仅在未选择图标时显示
+    -- 4. 悬停提示：仅在未选择图标时显示（原生下拉自带点外关闭，无需延迟隐藏计时器）
     iconSelectorBtn:SetScript("OnEnter", function(self)
-        CancelHideTimer()
         if panel.selectedIcon then return end  -- 已选图标时不弹提示
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText(L.ICON_SELECTOR_TITLE, 1, 0.85, 0)
@@ -706,7 +546,6 @@ function ns.Plus.SetupIconSelector(panel, titleBg)
     end)
     iconSelectorBtn:SetScript("OnLeave", function()
         GameTooltip:Hide()
-        StartHideTimer()  -- 鼠标离开按钮时启动倒计时，否则菜单不会自动关闭
     end)
 
     -- 5. 拖拽获取
@@ -737,7 +576,7 @@ function ns.Plus.SetupIconSelector(panel, titleBg)
                 dbNow.gameInIcons = dbNow.gameInIcons or {}
                 tinsert(dbNow.gameInIcons, { name = name, tex = tex })
             end
-            if BuildCustomMenu then BuildCustomMenu() end
+            -- 菜单每次弹出时从字典动态构建，无需重建（原 BuildCustomMenu 随自绘菜单移除）
             print("|cff88ff88[adeMapMark]|r " .. string.format(L.ICON_EXTRACT_OK, name))
         end
     end)
@@ -788,7 +627,7 @@ function ns.Plus.SetupIconSelector(panel, titleBg)
                     dbNow.gameInIcons = dbNow.gameInIcons or {}
                     tinsert(dbNow.gameInIcons, { name = finalName, tex = tex })
                 end
-                if BuildCustomMenu then BuildCustomMenu() end
+                -- 菜单每次弹出时从字典动态构建，无需重建
                 print("|cff88ff88[adeMapMark]|r " .. string.format(L.ICON_EXTRACT_OK, finalName))
             elseif input and input ~= "" then
                 print("|cffff4444[adeMapMark]|r " .. L.ICON_EXTRACT_FAIL)
@@ -926,21 +765,17 @@ function ns.Plus.SetupIconSelector(panel, titleBg)
     end
     panel.SetIconBtnIcon = SetIconBtnIcon
 
-    -- 地图关闭时收起所有菜单
+    -- 地图关闭时收起统一菜单
     WorldMapFrame:HookScript("OnHide", function()
-        customMenuFrame:Hide()
-        subPanel:Hide()
-        CancelHideTimer()
+        HideIconMenu()
     end)
 
     -- ===== 重置函数：供 BDmap.lua 在"结束编辑/新建完成"时显式调用 =====
     -- isFullReset = true  → 彻底清空图标数据
     -- isFullReset = false → 仅同步旋转器 UI（用于切换标签页）
     function ns.Plus.ResetIconAndRotator(isFullReset)
-        -- 无论如何都关闭 UI 菜单
-        if customMenuFrame then customMenuFrame:Hide() end
-        if subPanel        then subPanel:Hide()        end
-        CancelHideTimer()
+        -- 无论如何都关闭统一菜单
+        HideIconMenu()
 
         if isFullReset then
             SetIconBtnIcon(nil)
