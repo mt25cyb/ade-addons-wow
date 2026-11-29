@@ -2,7 +2,7 @@
 ## Title: |cff00AAFF[ADE]|r UIKit
 ## Notes: ADE 系列插件共享控件库 + 样式库 + 公共函数库（原生选项窗口 / 两栏布局 / 多插件 Tab / 原生控件优先）
 ## Author: ADE 阿德
-## Version: v6.5-r001-b051
+## Version: v6.5-r001-b053
 ## Category: -|cff00D9FF ade |r-
 ## Globe-Main: ADE
 ## IconTexture: Interface\AddOns\ade_UIKit\assets\ade_128
@@ -17,6 +17,7 @@ Locales/zhTW.lua
 Core/Config.lua
 Function/API.lua
 Function/Util.lua
+Function/FramePosition.lua
 Function/Format.lua
 Function/Icon.lua
 Function/Meta.lua
@@ -43,3 +44,4 @@ Widget/ScrollTabs.lua
 Widget/Search.lua
 Widget/Tooltip.lua
 Widget/MinimapButton.lua
+Widget/ContextMenu.lua

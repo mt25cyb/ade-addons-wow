@@ -3,7 +3,7 @@
 ADE 系列插件共享的**控件库 + 样式库 + 公共函数库**；当前实现从 KAF `Krowi_AchievementFilter` 的 `Krowi_Options` 2.0 逐模块复刻选项窗口。主窗为「左选项树 + 中内容区」两栏（去掉 KAF 的右侧描述区），顶部多插件 Tab 与搜索栏，选项说明优先走暴雪原生 `SettingsTooltip`（自建 `GameTooltip` 仅兜底）。零第三方依赖、零 `ade_AddonFramework` 依赖，自带简版回调注册表。
 
 - 代际定义：**ADE v6.5**（用户 2026-11-17 指定；版本串已同步为 `v6.5-r001-b023`）
-- 版本：`v6.5-r001-b023`
+- 版本：`v6.5-r001-b053`
 - 客户端：12.1.5（`## Interface: 120105`）
 - 唯一开发计划（含复刻依据与历史 v6 线）：[`_docs/plans/ade_UIKit-dev-plan.md`](../_docs/plans/ade_UIKit-dev-plan.md)
 - 双形态同步契约：[`SYNC.md`](SYNC.md)
@@ -38,6 +38,8 @@ tab:Open("general")
 - 通用：`OF.GetPath/SetPath`、`OF.Clamp/Clamp01/Round/SnapValue/Reindex/SortByOrder/IndexOf`、`OF.ColorUtil.*`、`OF.ColorHex(r,g,b)`、`OF.DB.DeepCopy/MergeDefaults`。
 - 图标（b017）：`OF.ResolveIcon(icon)` / `OF.ApplyIcon(texture, icon, opts)` / `OF.IconEscape(icon, size)` / `OF.SetButtonIcon(button, icon, opts)`，支持 FilePath / FileID / Atlas 三态。
 - 小地图（b017）：`OF.CreateMinimapButton(opts)` / `OF.ApplyMinimapPosition(btn, angle, radius)` / `OF.SetMinimapButtonShown(btn, shown)` / `OF.AngleFromCursor(frame)`；零依赖自绘，显隐由宿主的 `getShown/setShown` 委托。
+- 右键菜单（b052）：`OF.ShowContextMenu(owner, builder, opts)` / `OF.IsContextMenuShowing()` / `OF.HideContextMenu()`；一比一复刻 MyusKPT 的暴雪原生下拉风格（光标处弹出、标题/分隔线/勾选/单选/动作/子菜单/关闭），`builder(rows)` 用 `rows:Title/Divider/Action/Checkbox/Radio/Submenu/Close` 填充，图标走 16px atlas、文字可传 8 位 hex 色彩，支持战斗禁用。全 ADE v6.5 插件的右键菜单统一走此入口。
+- 拖动定位（b053）：`OF.FramePosition.Ratio/ScreenSize/Clamp/Apply/Save/Current/ClampToScreen/BeginDrag/FinishDrag`；存档统一 UIParent 坐标（x=中心、y=顶边），`GetLeft/GetTop` 乘 ratio 写回、`Apply` 除回 frame 本地 offset，Clamp 只在 Save 端。`BeginDrag/FinishDrag` 为全系列唯一拖动起止入口（传 `pos` 走 Save+Clamp，不传则无存档面板原地钳回）。`ADE_TimePanel` 以零依赖内置副本复用同一实现。
 - 行类型（b018/b019）：在 `RegisterTab` 的 `elements` 中使用 `{ kind = "multiline", label, get, set, default, disabled }`，就地渲染**可滚动**多行 EditBox（label 贴顶且与 NameLeft 同缩进、Enter 换行、失焦提交、`disabled` 只读，行高 118），适合宏体 / 导入导出等长文本。b019 增加 `onTextChanged(edit, userChanged)` 与 `onEditBox(edit)` 回调（后者把实际 EditBox 交给宿主），`disabled` 支持函数形式。
 - 颜色选项 spec（b051）：`lib.ColorOption(spec)` 建单纯颜色行；`lib.ToggleColorOption(toggleSpec, colorSpec)` 建「开关 + 同行色块」行（截图「显示职业颜色」结构），勾选时色块自动禁用，取消勾选走自定义色，宿主自有的 `disabled` 与勾选禁用取「或」。底层 `OptionRow` 的 `with.Type=="color"` 全链路已支持；`RegisterTab` 的 `elements` 中 `with` 仅在主 option 为 toggle 时构造。
 - 配置分享字符串（b019）：`lib.ShareString.Encode(prefix, payload)` / `Decode(text, prefix, validate)` / `Sanitize(profile, defaults, nestedKey)`；`C_EncodingUtil` CBOR→压缩→Base64，前缀识别来源，每步 pcall，错误返回本地化 key。宿主自行构造 payload（`{schemaVersion, profile}`）与校验回调，本 API 不碰存档、不 ReloadUI。
@@ -77,6 +79,8 @@ tab:Open("general")
 | `Widget/ScrollTabs.lua` | 可滚动标签条独立 API `lib.CreateScrollableTabStrip` |
 | `Widget/Search.lua` | 搜索匹配算法（仅名称） |
 | `Widget/Tooltip.lua` | 原生 GameTooltip 说明 |
+| `Widget/MinimapButton.lua` | 自绘小地图按钮工厂 |
+| `Widget/ContextMenu.lua` | 统一右键菜单（b052，MyusKPT 原生下拉一比一） |
 | `Locales/` | enUS / zhCN / zhTW |
 
 ## 进游戏验证清单

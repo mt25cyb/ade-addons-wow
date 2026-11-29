@@ -1,5 +1,13 @@
 # ade_UIKit CHANGELOG
 
+## b053 - 2026-11-26（新增公共拖动定位 FramePosition：全 ADE 系列共用一套入口）
+
+**新增 `Function/FramePosition.lua`，导出 `OF.FramePosition.Ratio/ScreenSize/Clamp/Apply/Save/Current/ClampToScreen/BeginDrag/FinishDrag`（`OF` 即 `GetBlizzOptionsFrame("ade_UIKit", true)`）。从 adeTimerHUD r061~r071 提取：存档统一 UIParent 坐标（x=中心、y=顶边），`GetLeft/GetTop` 乘 ratio 转存、`Apply` 除回 frame 本地 offset、Clamp 只在 Save 端；`BeginDrag/FinishDrag` 为唯一拖动起止入口（有存档走 Save、无存档原地钳回）。依据 `z-ref_wow-dev-doc/.../_2-1_Widget_API.md:77-83` 与 `CompassHUD.lua:519-520,545,566-567`。MINOR 15→16，TOC bump v6.5-r001-b053。**
+
+## b052 - 2026-11-24（新增统一右键菜单 ContextMenu：一比一复刻 MyusKPT 原生下拉）
+
+**新增 `Widget/ContextMenu.lua`：以 `UIDropDownMenuTemplate` + `UIDropDownMenu_CreateInfo/AddButton/AddSeparator` + `UIDropDownMenu_Initialize(...,"MENU")` + `ToggleDropDownMenu(...,"cursor",0,0)` 一比一复刻 MyusKPT 右键菜单（依据 `z-ref_retail_Interface_AddOns/MyusKnowledgePointsTracker/MKPT_RightClickMenu.lua:6,12-195` 与客户端 `UIDropDownMenu.lua:77/338/367/414/1049`）。导出 `lib.ShowContextMenu(owner, builder, opts)`（builder 用 `rows:Title/Divider/Action/Checkbox/Radio/Submenu/Close` 逐行填充；16px atlas 图标 + 8 位 hex 彩色文字；复选框 `keepShownOnClick`；战斗禁用选项）与 `lib.IsContextMenuShowing/HideContextMenu`。单例菜单帧避免多插件重复建帧。TOC bump v6.5-r001-b052，MINOR 14→15。**
+
 ## b051 - 2026-11-20（OptionRow：色块可作 toggle 的 with 副控件 + 两种颜色 spec 工厂）
 
 **OptionRow 的 `WithControl`/Color OnClick/Init/Refresh 全链路支持 `with.Type=="color"`：勾选框右侧直接显示色块（暴雪「显示职业颜色」同款结构），点击走官方 ColorPickerFrame、写回 with 的颜色值。新增导出 `lib.ColorOption(spec)`（单纯颜色行）与 `lib.ToggleColorOption(toggleSpec, colorSpec)`（开关+同行色块，勾选时色块自动禁用、与宿主自有 disabled 取「或」）。`RegisterTab` elements 的 `with` 仅在主 option 为 toggle 时构造（Kinds.Normalize）。MINOR 13→14、TOC bump b051。**
