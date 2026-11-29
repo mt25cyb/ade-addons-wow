@@ -93,57 +93,26 @@ end
 -- 右键菜单：adeBagPack 目标 + 转移方向 + 设置
 -------------------------------------------------------------------------------
 
-local commandMenuFrame
-
-local function addMenuTitle(level, text)
-    local info = UIDropDownMenu_CreateInfo()
-    info.text = text
-    info.isTitle = true
-    info.notCheckable = true
-    UIDropDownMenu_AddButton(info, level)
-end
-
-local function menuSeparator(level)
-    local info = UIDropDownMenu_CreateInfo()
-    info.text = ""
-    info.isTitle = true
-    info.notCheckable = true
-    info.disabled = true
-    UIDropDownMenu_AddButton(info, level)
-end
-
-local function addMenuCommand(level, label, fn)
-    local info = UIDropDownMenu_CreateInfo()
-    info.text = label
-    info.notCheckable = true
-    info.func = fn
-    UIDropDownMenu_AddButton(info, level)
-end
-
-local function initializeCommandMenu(_, level)
-    if level ~= 1 then return end
-    addMenuTitle(level, L["BAGANATOR_LABEL"])
-    addMenuCommand(level, L["BAGANATOR_BTN_BAG"], function() DoSort("bag") end)
-    addMenuCommand(level, L["BAGANATOR_BTN_BANK"], function() DoSort("bank") end)
-    addMenuCommand(level, L["BAGANATOR_BTN_WARBAND"], function() DoSort("accountbank") end)
-    addMenuCommand(level, L["Reagent"], function() DoSort("reagent") end)
-    menuSeparator(level)
-    addMenuCommand(level, L["TRANSFER_BAG2BANK"], function() DoSort(nil, "bag2bank") end)
-    addMenuCommand(level, L["TRANSFER_BANK2BAG"], function() DoSort(nil, "bank2bag") end)
-    addMenuCommand(level, L["TRANSFER_ABANK2BAG"], function() DoSort(nil, "abank2bag") end)
-    menuSeparator(level)
-    addMenuCommand(level, L["MENU_SETTINGS"], function()
-        if ABP.OpenSettings then ABP.OpenSettings() end
-    end)
-end
-
 local function showCommandMenu(anchorButton)
-    if not UIDropDownMenu_Initialize or not ToggleDropDownMenu then return end
-    if not commandMenuFrame then
-        commandMenuFrame = CreateFrame("Frame", nil, UIParent, "UIDropDownMenuTemplate")
-    end
-    UIDropDownMenu_Initialize(commandMenuFrame, initializeCommandMenu, "MENU")
-    ToggleDropDownMenu(1, nil, commandMenuFrame, "cursor", 0, 0)
+    -- ADE v6.5 统一右键菜单（UIKit b052）：标题/分隔线/动作/关闭行统一由 UIKit 构造
+    local kit = ABP.UIKit or (GetBlizzOptionsFrame and GetBlizzOptionsFrame("ade_UIKit", true))
+    if not (kit and kit.ShowContextMenu) then return end
+    kit.ShowContextMenu(anchorButton, function(rows)
+        rows:Title(L["BAGANATOR_LABEL"])
+        rows:Action(L["BAGANATOR_BTN_BAG"], function() DoSort("bag") end)
+        rows:Action(L["BAGANATOR_BTN_BANK"], function() DoSort("bank") end)
+        rows:Action(L["BAGANATOR_BTN_WARBAND"], function() DoSort("accountbank") end)
+        rows:Action(L["Reagent"], function() DoSort("reagent") end)
+        rows:Divider()
+        rows:Action(L["TRANSFER_BAG2BANK"], function() DoSort(nil, "bag2bank") end)
+        rows:Action(L["TRANSFER_BANK2BAG"], function() DoSort(nil, "bank2bag") end)
+        rows:Action(L["TRANSFER_ABANK2BAG"], function() DoSort(nil, "abank2bag") end)
+        rows:Divider()
+        rows:Action(L["MENU_SETTINGS"], function()
+            if ABP.OpenSettings then ABP.OpenSettings() end
+        end, { disabledInCombat = true })
+        rows:Close()
+    end)
 end
 
 -------------------------------------------------------------------------------

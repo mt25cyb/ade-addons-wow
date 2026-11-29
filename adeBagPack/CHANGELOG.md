@@ -1,5 +1,9 @@
 # adeBagPack CHANGELOG
 
+## v6.5-r001-a21 - 2026-11-24（右键菜单统一接入 UIKit + 修复 enUS 既有语法错误）
+
+**小地图菜单 / 规则对话框下拉 / Bagnon 右键菜单三处统一改走 `ade_UIKit.ShowContextMenu`（一比一复刻 MyusKPT 的暴雪原生下拉：标题/分隔线/动作/单选/关闭行，光标处弹出，设置行战斗中禁用），移除原 `MenuUtil.CreateContextMenu` 与 Bagnon 自拼 `UIDropDownMenu_*` 行构造。三语各加 `MENU_TITLE`；顺带修复 `Locales/` 三语中 `DESC_NEED_BAGANATOR` 与 `SRC_BUILTIN` 两行赋值粘连（HEAD 既有语法错误，会导致插件无法加载）。TOC bump v6.5-r001-a21。**
+
 ## v6.5-r001-a20 - 2026-11-24（Bagnon/Bagnonium 背包与银行整理按钮，并入 Extra）
 
 **按用户要求新增外部背包插件支持，遵循「Extra 子目录下以被支持插件为名」的项目约定（不是独立插件）：新增 `Extra/Bagnon.lua`，参考只读镜像 `BankStack_Button_for_Bagnon_and_Bagnonium` v2.0.1（原作者 Fr0stwing，MIT，原插件零修改）的实现手法——`Frames:New("inventory"/"bank")` 取帧、hook Bagnon `PlaceMenuButtons`（加宽 24px）/`PlaceSearchBar`/`PlaceTitle` 预留标题栏槽位、hook Bagnonium `GetExtraButtons`/`Layout` 插透明 spacer 并重锚按钮链；排序动作改为直接调用本插件 `ABP.Pack:Start(target)` / `SetTransfer(dir)`（不再模拟聊天框 slash 命令），整理中左键点击走 `Pack:Stop()` 中止，右键菜单列出四个整理目标 + 三个转移方向 + 设置；银行帧按激活 tab 选 `bank`/`accountbank`。按 Extra 模块模式接入：`Core.MODULE_KEYS` 加 `Bagnon`、`External:Apply` 委托 `Bagnon:ApplySettings()` 即时挂/卸、`InitDB` 增 `external.bagnonButton`（默认 true）、`Options` 增开关（Bagnon/Bagnonium 任一加载才可用）、三语各增 3 键、`TOC` 在 `External.lua` 前加载。TOC bump v6.5-r001-a20。**

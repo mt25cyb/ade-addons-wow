@@ -13,18 +13,17 @@ ABP.Minimap = Minimap
 local button
 
 function Minimap:OpenMenu(owner)
-    -- 12.x Menu 系统（同仓库 Panel.lua:624-626 先例）：无菜单系统时右键退化为直接整理
-    if not (MenuUtil and MenuUtil.CreateContextMenu) then
+    -- ADE v6.5 统一右键菜单（UIKit b052，一比一复刻 MyusKPT 原生下拉）
+    local kit = UIKit or (GetBlizzOptionsFrame and GetBlizzOptionsFrame("ade_UIKit", true))
+    if not (kit and kit.ShowContextMenu) then
         ABP.Pack:Start("bag")
         return
     end
-    MenuUtil.CreateContextMenu(owner, function(_, rootDescription)
-        rootDescription:CreateButton(L["MENU_SORT_BAGS"], function()
-            ABP.Pack:Start("bag")
-        end)
-        rootDescription:CreateButton(L["MENU_SETTINGS"], function()
-            ABP.OpenSettings()
-        end)
+    kit.ShowContextMenu(owner, function(rows)
+        rows:Title(L["MENU_TITLE"])
+        rows:Action(L["MENU_SORT_BAGS"], function() ABP.Pack:Start("bag") end)
+        rows:Action(L["MENU_SETTINGS"], function() ABP.OpenSettings() end, { disabledInCombat = true })
+        rows:Close()
     end)
 end
 

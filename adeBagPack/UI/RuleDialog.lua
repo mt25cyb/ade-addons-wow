@@ -167,14 +167,17 @@ local function CreateDropdownButton(parent, labelText, width)
 end
 
 local function FillDropdownMenu(button, items, onSelect)
-    if not (MenuUtil and MenuUtil.CreateContextMenu) then return end
-    MenuUtil.CreateContextMenu(button, function(_, rootDescription)
+    -- ADE v6.5 统一右键菜单（UIKit b052）：单选行，选中后关闭
+    local kit = GetBlizzOptionsFrame and GetBlizzOptionsFrame("ade_UIKit", true)
+    if not (kit and kit.ShowContextMenu) then return end
+    kit.ShowContextMenu(button, function(rows)
         for _, item in ipairs(items) do
-            rootDescription:CreateButton(item.text, function()
+            rows:Radio(item.text, function() return button:GetText() == item.text end, function()
                 button:SetText(item.text)
                 onSelect(item.value)
             end)
         end
+        rows:Close()
     end)
 end
 
