@@ -74,3 +74,5 @@ z-ref_*/*
 # 工具运行时产物
 __pycache__/
 _tools/wow_dict/temp/
+
+wow_Locales_zhCN/Kemayo_HandyNotes/_feedback/
