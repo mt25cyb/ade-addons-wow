@@ -198,8 +198,10 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
   `/el` 命令字面量保留英文、`P1/P2` 保留；Welcome 长文本保留 `\n\n` 结构全译。
 - 工具登记：sync / check_versions（版本头规范格式——⚠ 首行括号内不得加后缀，
   HEADER_RE 要求 `（基准 enUS <版本>）` 严格收尾）；版本基线 2.3.5 MATCH。
+- **2026-11-30 镜像删除**：当前镜像已无 `EmberLedger/` 目录，`sync` / `check_versions` 报 `UNINSTALLED`；
+  本次不处理，主档 `EmberLedger/Localization.lua` 保留备查，重装后按既有流程恢复同步。
 
-### Prat-3.0（A-②：PRAT_L 全局共享表补齐，2026-11-17；2026-11-26 升级 3.9.118）
+### Prat-3.0（A-②：PRAT_L 全局共享表补齐，2026-11-17；2026-11-30 升级 3.9.119）
 
 - 机制：与 QuestPrism 同族但已有社区覆盖层——`locales/enUS.lua` 建 `local L = {}` 并挂
   `PRAT_L` 全局表，其余语言文件 GetLocale 守卫 + 同表覆盖，`locales/includes.xml` 分发。
@@ -216,6 +218,8 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
   `Editbox/Set the edit box font size` / `PopupMessage/Match both names` /
   `PopupMessage/Match messages that contain both your first and last name.`），
   并补完 `Substitutions/current-prompt` 尾部未译的 `Click to paste into the chat.`。
+- **2026-11-30 升级 3.9.119**：enUS 键集合未变（985），但镜像 zhCN 重装仅剩 864 键（丢 123 条社区补齐），
+  直接把主档 986 键回同步；版本头 bump 至 3.9.119，diff_keys 仍为已知「多余 1 / 缺失 0」。
 - 刻意保留（值相同 5 条）：`prat`、`AltNames/.*[Aa]lts?$`（正则模式）、
   `AltNames/.*[Tt]wink.*$`（正则模式）、`CustomFilters/<string>`、`TellTarget//tt`（命令字面量）。
 - 译名惯例沿用社区版：alt=马甲、main=本尊、Scrollback=回卷、module_name 译中文
@@ -224,7 +228,7 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
   已核对 Timestamps.lua:42-48 确认翻译安全）。
 - 新人频道官方词：Guide=导师、Newcomer=新人。
 - 工具登记：diff_keys / sync / check_versions 三处，落点 `Prat-3.0/locales/zhCN.lua`，
-  版本基线 3.9.118 MATCH。
+  版本基线 3.9.119 MATCH。
 
 ### QuestPrism（A-①：全局共享表点号赋值，2026-11-15）
 
@@ -245,7 +249,7 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
 ### ReputationGuide（A-②：已有 zhCN 但缺失 / 大量未译，全局变量赋值型）
 
 - 语言文件位置：`ReputationGuide/locales/`（小写 `locales/`；清单 `locales/locale.xml` 已含
-  `<Include file="zhCN.lua"/>`，无需改动）。镜像侧 6 个资料片 TOC 版本一致（`full-1.6.0-release`）。
+  `<Include file="zhCN.lua"/>`，无需改动）。镜像侧 8 个 TOC 版本一致（现 `2.1.0-release`）。
 - 机制：语言文件直接给全局表赋值（`REP_TXT.xxx = "..."` 与少量 `BINDING_*` 全局），
   整个文件包在 `if (GetLocale() == "zhCN") then ... end` 中；英文基准为 `enUS.lua`（含子表 `REP_TXT.Mob = {}` 等）。
 - 官方 zhCN 的已修正问题：**缺失 key 4 个**（`REP_TXT.Mob.BoulderfistOgre`、`REP_TXT.Mob.MoshOgg_Spellcrafter`、
@@ -260,6 +264,9 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
   `manualNpcID`（NPC ID）/`manualPvp`（PvP）同文保留。现已 **330 键齐平**（值相同 2 + 刻意保留 5）。
 - 结果：key 集合 enUS 245 = zhCN 245，缺失 0、多余 0、值相同 5（即上述刻意保留）。
 - 已完成文件：`ReputationGuide_zhCN.lua`（覆盖同步至镜像 `locales/zhCN.lua`）。
+- **2026-11-30 升级 2.0.0-release → 2.1.0-release**：以新版镜像 zhCN 为底重建主档——
+  保留官方新译文，重放旧主档 51 条既有修正，补回缺失键 `REP_TXT.Mob.BoulderfistOgre` 与
+  `REP_TXT.Mob = {}` 子表声明；现 **366/366，缺失 0 / 多余 0**，值相同 2 条为刻意保留。
 
 ### VanasKoS（B-多文件：每个 `*_Locale.lua` 内含全部语种段，AceLocale）
 
@@ -281,14 +288,20 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
 - 校验：`zhcn_diff_keys.py --addon VanasKoS`（同文件切段比对），当前 15 个文件缺失 0。
 - 已完成文件：`VanasKoS/` 下 15 个文件（已覆盖同步至镜像）。
 
-### Krowi_AchievementFilter_Khamuls_ExpMetaAchievementFilter（A-①：AceLocale，机翻精修）
+### Krowi_AchievementFilter_Khamuls_ExpMetaAchievementFilter（A-①：AceLocale，机翻精修；2026-11-30 升级 3.1.0）
 
 - 语言文件位置：`Localization/zhCN.lua`（`Localization/Files.xml` 已登记加载，无需改动）。
 - 机制：A 类 + AceLocale 子 locale（enUS 建基准，缺 key 自动回退）。
 - 原译文为 chatgpt 机翻，其中 **15 个词条值仍为英文**（坐骑收藏设置、RewardPreview 奖励预览、调试设置等
-  分区），已补 14 条；`NPC` 官方中文即「NPC」保留不译。
+  分区），已补 14 条；`NPC` 官方中文即「NPC」保留不译（该键已随 3.1.0 一并移除）。
+- **2026-11-30 升级 2.3.1 → 3.1.0**：enUS 由 52 键缩为 46 键；按用户裁决保留旧主档 7 条被上游改写的共有
+  译文（如 `Khamul 的玩具收藏`、`资料片元坐骑收藏设置`、`Khamul 的坐骑收藏`），不跟随新镜像机翻。
+  补入 5 个分类键：`Coiled Nightmares`、`Abyss Anglers`、`Breaknecking Races`、`Time Rifts`、`Hearthstone`；
+  其中 `Hearthstone` 用于玩具成就分类（`DataSources/ToyAchievements/CrossExpansion.lua:126`），按术语规范
+  译 `炉石`，不采用镜像的 `炉石传说`。删除 11 个 3.1.0 已无 enUS 定义、源码也无 `L[...]` 调用的
+  RewardPreview/Debug 死键。
 - 遗留：部分词条**翻译有误**，待后续单独精修（见踩坑记录第 9 条）。
-- 已完成文件：`Krowi_..._zhCN.lua`（52 键齐平，同步至镜像 `Localization/zhCN.lua`）。
+- 已完成文件：`Krowi_..._zhCN.lua`（46 键齐平，同步至镜像 `Localization/zhCN.lua`）。
 
 ### MinimalArchaeology（A-①：AceLocale，文件存在但译文残缺）
 
@@ -303,10 +316,12 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
 
 - 语言文件位置：`Locales/zhCN.lua`（根目录 `locales.xml` 已登记，无需改动）。
 - 机制：A 类；`local addonName = ...` 取模块名。原 zhCN 为**纯空壳**（0 条译文）。
-- 全量自译 **184 键**；enUS 的 `create_module_info_field` 等值用 `\124cFF..\124r`（`\124`=`|`），
+- 全量自译 **188 键**；enUS 的 `create_module_info_field` 等值用 `\124cFF..\124r`（`\124`=`|`），
   按约定已转为常规 `|cFF..|r`；`HUD` 保留不译；部分 `*_update_desc` 键 enUS 本身就是空串，照留空。
 - 该插件 TOC **没有 `## Version:`**，版本头按上文特殊写法登记。
-- 已完成文件：`MouseoverActionSettings_zhCN.lua`（184 键齐平，同步至镜像 `Locales/zhCN.lua`）。
+- 已完成文件：`MouseoverActionSettings_zhCN.lua`（188 键齐平，同步至镜像 `Locales/zhCN.lua`）。
+- **2026-11-30 重装恢复**：镜像 zhCN 被上游重装成 5 行空壳，补译新增 4 键
+  （`DamageMeter`、`weapon_drawn_update_delay_timer_name/name/desc`）后回同步主档；现 188/188 齐平。
 
 ### TLDRMissions（2026-11-13 卸载，2026-11-24 重装恢复维护）
 
@@ -329,6 +344,9 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
   Spells / Stats）上游本就**无本地化机制**（纯数据层、无可翻译字符串），本项目不维护，属正常排除。
 - ⚠ 上游打包痕迹（旧镜像实测）：`DataStore_Talents` 目录内曾混有 `DataStore_Quests.*` 副本、
   两模块 enUS/zhCN 内容完全相同；若上游日后把 Talents 的 enUS 改成真正天赋文本，译文须拆开处理。
+- **2026-11-30 重装恢复**：`Altoholic_Characters` 的 zhCN 被覆盖 1 行
+  （`Invalid tradeskill link` 由「无效的专业技能连结」变为「无效的技能连结」），已回同步主档；
+  其余 17 个套件文件 EQUAL。
 
 ### Fitter（A-②：覆盖层补齐 + 译名修正，2026-11-13）
 
@@ -354,6 +372,8 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
   版本头 `-- Fitter 2.12.2 · zhCN 本地化（基准 enUS 2.12.2）`。
 - 节日名取官方日历用词：新年节 / 爱就在空中 / 贵族花园节 / 儿童周 / 仲夏火焰节 / 美酒节 /
   万圣节 / 亡者节 / 朝圣者的恩赐 / 冬幕节 / 暗月马戏团 / 魔兽世界周年庆。
+- **2026-11-30 镜像删除**：当前镜像已无 `Fitter/` 目录，sync 报 `UNINSTALLED`；本次不处理，
+  主档 `Fitter_zhCN.lua`（403 键）保留备查，重装后按既有流程恢复同步。
 
 ### TipTac / TipTacItemRef / TipTacOptions（新类型：语言机制注入改造，v26.11.11，2026-11-26）
 
@@ -429,9 +449,9 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
 - 工具链：sync `SYNC_FILES`、check_versions `HEADER_FILES`、diff_keys `ADDONS` 三处登记
   （routine 维护全可用）。
 
-### BetterBlizzFrames / BetterBlizzPlates（A-②：官方收录 zhCN + 社区修正版对比裁决，2026-11-24；BBF 2026-11-26 升级 v2.2.4）
+### BetterBlizzFrames / BetterBlizzPlates（A-②：官方收录 zhCN + 社区修正版对比裁决，2026-11-24；2026-11-30 升级 BBF v2.2.4b / BBP v2.2.6c）
 
-- 判定：官方已自带**全量覆盖**的 zhCN（现 BBF v2.2.4 1944 键、BBP v2.2.5c 2161 键，
+- 判定：官方已自带**全量覆盖**的 zhCN（现 BBF v2.2.4b 1948 键、BBP v2.2.6c 2212 键，
   均与 enUS 键集合完全一致）；`_temp/_CN` 下有社区修正包（旧版本 v2.2.3c/v2.2.5c，
   仅改 zhCN.lua + 源码注入）。
 - **对比裁决**（键级 diff：BBF 928 译值不同 = 纯标点 394 + 实质 534；BBP 519 = 47 + 472）：
@@ -452,7 +472,7 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
 - **刻意不改**：`%1$s`/`%2$s` 位置参数（BBF `Tooltip_Icon_Tweaks_Move` 语序调换需要，
   koKR/deDE/zhTW 官方翻译同写法，客户端支持）；CN 版的源码注入（968 行中文更新公告）与
   去 Patreon 改动——超出翻译范畴，不采纳。
-- 校验：现键数 1944/2161 双 0 缺失、值内 Pandemic/零售/Forever 残留均 0、双 Lua OK、
+- 校验：现键数 1948/2212 双 0 缺失、值内 Pandemic/零售/Forever 残留均 0、双 Lua OK、
   sync EQUAL 幂等、check_versions MATCH、diff_keys untranslated 5/2 条均合理（A/B 单字母、
   Icon_Pvp、Name_Bg_SharedMedia、Snowfall_Keypress、Toggle_PvE/PvP 等技术名/缩写）。
 - 工具链：sync/check_versions/diff_keys 三处登记。⚠ 此类「官方收录 zhCN + 修正」插件
@@ -467,6 +487,10 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
   提示、`Tooltip_Hide_Prestige_Badge_Desc`、`Tooltip_Filter_System_Messages`——后者补回新增
   警告 Atlas 图标），继续保留此前 28 条官译修正；现 **1944/1944，缺失 0 / 多余 0**，
   版本 v2.2.4 MATCH。
+- **2026-11-30 升级 BBF v2.2.4b / BBP v2.2.6c**：镜像官方 zhCN 被上游覆盖掉修正词，
+  重新以新版镜像 zhCN 为底重放受控修正（BBF Forever 17 键 / 零售 2 键 / Pandemic 10 键，
+  BBP Forever 8 键 / Pandemic 11 键），并补齐 BBP 两条新增长文本中的「无限」；
+  现 **1948/1948、2212/2212，缺失 0 / 多余 0**，值内 `Forever`/`零售`/`Pandemic` 残留 0，版本 MATCH。
 - **Pandemic 官译更正**（2026-11-26，用户确认）：Forever 服技能 **spellID=427712** 官方中文为「恶疾」，
   此前按社区判断写入的「瘟疫肆虐」全部作废。BBF/BBP 共 21 处值内替换统一改为「恶疾」，
   `CooldownManagerCentered` 的 `Hide Pandemic Glow` 也由「隐藏刷新窗口发光」改为「隐藏恶疾发光」；
@@ -621,6 +645,9 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
   更新主档，再运行 `python _tools/_recipe_recorder_build.py --apply-mirror`。
 - 校验：主档 6 条；成果目录与镜像 Lua 语法 OK、6 处包裹、占位符/颜色码/加载顺序 OK、
   5 个文件一致；英文残留 0。
+- **2026-11-30 镜像删除**：当前镜像已无 `RecipeRecorder/` 目录，本次按用户要求不处理；
+  主档 `_Locales_RecipeRecorder_zhCN.lua` 与成果目录 `RecipeRecorder/` 保留备查，重装后按
+  `_tools/_recipe_recorder_build.py --apply-mirror` 重新应用。
 
 ### CompassHUD（E 类：源码级自建多语言改造，2026-11-19）
 
