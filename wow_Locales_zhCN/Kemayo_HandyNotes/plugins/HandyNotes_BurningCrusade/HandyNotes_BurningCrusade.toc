@@ -1,0 +1,18 @@
+## Interface: 120100, 120007, 50504, 30405, 20506
+## Title: HandyNotes: Burning Crusade
+## Notes: Where are the interesting things in Outland?
+## Author: Kemayo
+## Version: v26
+## DefaultState: enabled
+## X-Category: Map
+## X-eMail: kemayo @ gmail DOT com
+## X-Curse-Project-ID: 706498
+## X-Wago-ID: 7nGvyjKx
+## SavedVariables: HandyNotes_BurningCrusadeDB
+## RequiredDeps: HandyNotes
+
+handler\handler.xml
+locale\zhCN.lua
+locale\zhTW.lua
+
+burningcrusade.lua

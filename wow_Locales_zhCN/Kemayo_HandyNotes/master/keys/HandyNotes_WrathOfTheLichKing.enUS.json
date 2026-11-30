@@ -1,0 +1,26 @@
+{
+  "addon": "HandyNotes_WrathOfTheLichKing",
+  "family": "F3",
+  "notes": [
+    "Books spawn occasionally, and despawn shortly after someone reads them",
+    "By crates in the corner",
+    "Downstairs; bookshelf on the left",
+    "Downstairs; on empty bookshelf by stove",
+    "On balcony, by crates",
+    "On ground between bookshelves",
+    "On ground by bookshelf",
+    "On ground by guild vendor",
+    "Rare-spawn of {npc:32630}",
+    "Upstairs; on empty bookshelf"
+  ],
+  "groups": [],
+  "dynamic": [],
+  "function_candidates": [
+    "wrath.lua:499"
+  ],
+  "interface": [
+    "Group",
+    "Junk",
+    "Skyriding Glyphs"
+  ]
+}

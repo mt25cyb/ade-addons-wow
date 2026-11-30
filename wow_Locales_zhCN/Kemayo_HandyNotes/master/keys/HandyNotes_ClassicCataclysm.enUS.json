@@ -1,0 +1,26 @@
+{
+  "addon": "HandyNotes_ClassicCataclysm",
+  "family": "F2",
+  "notes": [
+    "{map:235}: {map.group:235}",
+    "{map:235}: {map.group:236}",
+    "{map:235}: {map.group:239}",
+    "{npc:43220}, on surface",
+    "{npc:43225}, on boat",
+    "{npc:43290}, on surface",
+    "{npc:43295}, on boat"
+  ],
+  "groups": [],
+  "dynamic": [],
+  "function_candidates": [
+    "classic.lua:415",
+    "classic_cataclysm.lua:562",
+    "glue.lua:19",
+    "mainline.lua:617"
+  ],
+  "interface": [
+    "Group",
+    "Junk",
+    "Skyriding Glyphs"
+  ]
+}

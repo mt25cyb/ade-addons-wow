@@ -1,0 +1,13 @@
+{
+  "addon": "HandyNotes_Directions",
+  "family": "F4",
+  "notes": [],
+  "groups": [],
+  "dynamic": [],
+  "function_candidates": [],
+  "interface": [
+    "Group",
+    "Junk",
+    "Skyriding Glyphs"
+  ]
+}

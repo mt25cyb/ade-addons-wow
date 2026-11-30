@@ -17,7 +17,7 @@
 | **A · 每语言独立文件** | 每种语言一个文件（如 `Locales/xxXX.lua`），由 `.toc` 或 `locale.xml` 显式加载 | ① 完全没有 `zhCN.lua`；② 已有 `zhCN.lua` 但部分 key 缺失 / 大量 value 仍为英文 | ① 新建并登记清单；② 对照英文基准补全并覆盖原文件 |
 | **B · 单文件集中多语言** | 所有语言写在**同一个文件**里（含 AceLocale 同文件多语种分段），zhCN 往往靠回退显示英文 | zhCN 表 / zhCN 段不存在或严重残缺 | 在该文件内补全 zhCN 表 / zhCN 段，整体覆盖同步该文件 |
 | **D · 外挂劫持补丁** | 插件硬编码英文、无任何多语言机制，且不愿改源文件 | 全部英文 | 做独立外挂插件运行时劫持 `SetText` 整串替换，见 [`_Locales_zhCN_External-Locale-Patch-Handbook.md`](_Locales_zhCN_External-Locale-Patch-Handbook.md)；已落地实例：`Patches/Retrace_LocalesPatch/`、`Patches/CooldownManagerProfiles_LocalesPatch/` |
-| **E · 源码级自建多语言改造** | 插件硬编码英文，且外挂补丁覆盖不全（如 AceGUI 组件内文本），改走源码：硬编码包 `L["<英文原文>"]` + 全局语言表缺键回退 | 全部英文 | 按插件改造文档在**源码内**包裹文本并新建语言文件；产物含源码改动，**不适用 zhcn_sync 同步流程**，插件重装后须按文档重新应用。已落地实例：`CompassHUD`、`BattlePetBreedID`、`RecipeRecorder`（文档在子项目根，成果目录同名，脚本在 `_tools`，见下文条目） |
+| **E · 源码级自建多语言改造** | 插件硬编码英文，且外挂补丁覆盖不全（如 AceGUI 组件内文本），改走源码：硬编码包 `L["<英文原文>"]` + 全局语言表缺键回退 | 全部英文 | 按插件改造文档在**源码内**包裹文本并新建语言文件；产物含源码改动，**不适用 zhcn_sync 同步流程**，插件重装后须按文档重新应用。已落地实例：`CompassHUD`、`BattlePetBreedID`、`RecipeRecorder`、`Kemayo_HandyNotes`（12 插件成组，文档在子项目根，成果目录同名，脚本在 `_tools`，见下文条目） |
 | *（预留）C · 框架式 locale* | 使用 Ace3 / LibStub / 注册式 locale 表等 | 取决于具体框架 | 按框架约定写入对应 locale 表，必要时注册 |
 
 > 判断属于哪类，只需看插件目录：有 `Locales/` 且里面是 `enUS.lua`/`deDE.lua`… 的多半是 A 类；
@@ -302,6 +302,16 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
   RewardPreview/Debug 死键。
 - 遗留：部分词条**翻译有误**，待后续单独精修（见踩坑记录第 9 条）。
 - 已完成文件：`Krowi_..._zhCN.lua`（46 键齐平，同步至镜像 `Localization/zhCN.lua`）。
+
+### Kemayo HandyNotes 系列（E 类源码级改造 + 简繁成果目录，2026-11-30）
+
+- 目标：`_temp/_Map_Addons_Kemayo/` 下 12 个 Kemayo HandyNotes 子插件，按官方翻译手册区分「handler 界面文本」与「插件 note/label」两类文本。
+- 机制分四族：BFA/Midnight 已有新 handler 翻译钩子；ClassicCataclysm/Mists/TreasureHunter 为 systems 旧 handler；BurningCrusade 等 6 个为扁平旧 handler；Directions 为独立 AceLocale。按已确认方案走**最小翻译钩子移植**，不整包替换 handler，不做 D 类外挂补丁。
+- 成果目录：`Kemayo_HandyNotes/plugins/<AddonName>/`（12 个完整插件，可手动复制到 AddOns）；主档 `Kemayo_HandyNotes/master/` 为唯一权威，源快照 `_temp/_Map_Addons_Kemayo/` 只读。
+- 规模：2391 条译文（2078 note/label + 127 动态拼接/函数片段 + 54 分组显示名 + 107 界面文本 + 25 Directions AceLocale）。简体参考 Zarillion 命中 227 条；繁体由简体经 OpenCC `s2twp` 转换并优先采用 Zarillion 繁体参考 64 条，术语写入 `wow_dict`（id 94236–94242）。实机反馈后已补含撇号/前导空格的 6 条界面文本、54 条 `ns.groups` 分组名，将裸 `GROUP` 全局文本改为 `L["Group"]`＝分组；Directions 8 条硬编码设置文本已包 `L[...]` 并汉化；`GLYPHS` 全局文本改为 `L["Skyriding Glyphs"]`＝驭空术魔符／天空騎術雕紋；`BAG_FILTER_JUNK` 全局文本改为 `L["Junk"]`＝杂物／雜物；函数返回与字符串拼接的 127 条动态片段已纳入主档并在构建时按 key 包裹，运行时上色与拼接结构保留。
+- 工具链：`_kemayo_extract.py` / `_kemayo_zhTW.py` / `_kemayo_build.py` / `_kemayo_verify.py` 均在 `wow_Locales_zhCN/Kemayo_HandyNotes/_tools/`；详细命令、安装步骤、存疑译文与重装流程见该目录 `_README.md`，开发计划见 `_Locales_Kemayo_HandyNotes-DevPlan.md`。
+- 校验：12 插件简繁主档齐平、567 个成果文件 Lua 语法通过、构建幂等差异 0、源快照哈希 504 条一致。实机报错暴露 F3 `handler.xml` 漏登记 `locale.lua`，已修复并加入校验器。镜像未安装这些插件，未登记 `zhcn_*` 三脚本，也未做游戏内 `/reload` 验证。
+- 上游反馈（不含 Directions）：`Kemayo_HandyNotes/_feedback/` 已生成 F1/F2/F3 三个按 handler 机制分组的「仅改动文件 + diff」zip、英文反馈稿与中文备忘稿；不用 PR，按备忘稿通过 GitHub/CurseForge issue 附件发送。
 
 ### MinimalArchaeology（A-①：AceLocale，文件存在但译文残缺）
 

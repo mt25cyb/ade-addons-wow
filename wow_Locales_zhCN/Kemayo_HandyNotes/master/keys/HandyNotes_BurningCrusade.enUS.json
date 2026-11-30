@@ -1,0 +1,22 @@
+{
+  "addon": "HandyNotes_BurningCrusade",
+  "family": "F3",
+  "notes": [
+    "Many spawn points, around Naga huts",
+    "Patrols counterclockwise",
+    "Underwater",
+    "Up in the trees",
+    "Wanders the Bone Wastes",
+    "Watch for red rocks being thrown up; you can't target it before it leaves the ground"
+  ],
+  "groups": [],
+  "dynamic": [],
+  "function_candidates": [
+    "burningcrusade.lua:488"
+  ],
+  "interface": [
+    "Group",
+    "Junk",
+    "Skyriding Glyphs"
+  ]
+}
