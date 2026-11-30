@@ -1,4 +1,4 @@
--- Prat-3.0 3.9.118 · zhCN 本地化（基准 enUS 3.9.118）
+-- Prat-3.0 3.9.119 · zhCN 本地化（基准 enUS 3.9.119）
 if GetLocale() ~= "zhCN" then return end
 
 local L = PRAT_L
