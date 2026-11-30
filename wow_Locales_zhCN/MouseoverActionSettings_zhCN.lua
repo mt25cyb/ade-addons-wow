@@ -40,6 +40,7 @@ L["BuffFrame"] = "增益效果框体"
 L["DebuffFrame"] = "减益效果框体"
 L["TrackingBarContainer"] = "追踪栏"
 L["ChatFrame"] = "聊天框体"
+L["DamageMeter"] = "伤害统计"
 L["EncounterBar"] = "首领战栏"
 
 --User Modules:
@@ -118,6 +119,7 @@ L["player_moving_update_delay_timer_name"] = "...停止移动后："
 L["player_casting_update_delay_timer_name"] = "..施法后："
 L["player_casting_hurtful_update_delay_timer_name"] = "..施放伤害法术后："
 L["player_casting_empowered_update_delay_timer_name"] = "..施放强化法术后："
+L["weapon_drawn_update_delay_timer_name"] = "...收起武器后："
 L["event_delay_timer_desc"] = "条件不再满足后，框体开始淡出的等待时间。"
 
 --Trigger:
@@ -169,6 +171,8 @@ L["ready_check_update_name"] = "准备检查"
 L["ready_check_update_desc"] = ""
 L["player_not_max_level_update_name"] = "未达满级"
 L["player_not_max_level_update_desc"] = ""
+L["weapon_drawn_update_name"] = "已拔出武器"
+L["weapon_drawn_update_desc"] = "武器拔出时显示。"
 
 --Tweaks:
 L["custom_animation_toggle_name"] = "自定义动画"
