@@ -1,4 +1,4 @@
--- Krowi_AchievementFilter_Khamuls_ExpMetaAchievementFilter 2.3.1 · zhCN 本地化（基准 enUS 2.3.1）
+-- Krowi_AchievementFilter_Khamuls_ExpMetaAchievementFilter 3.1.0 · zhCN 本地化（基准 enUS 3.1.0）
 local ADDON_NAME = ...
 local L = LibStub("AceLocale-3.0"):NewLocale(ADDON_NAME, "zhCN")
 
@@ -19,6 +19,11 @@ L["Cross-Expansion"] = "跨资料片"
 -- Missing category titles
 L["Hard"] = "困难"
 L["Nightmare"] = "梦魇"
+L["Coiled Nightmares"] = "盘卷梦魇"
+L["Abyss Anglers"] = "深渊钓客"
+L["Breaknecking Races"] = "疾飙竞速"
+L["Time Rifts"] = "时光裂隙"
+L["Hearthstone"] = "炉石"
 
 -- Tooltips
 L["Tt_ACM_15035"] = "只需 4 个即可完成该元成就"
@@ -59,16 +64,3 @@ L["Khamul's Mounts Achievement List"] = "Khamul 的坐骑收藏"
 L["Mount Collection Settings"] = "坐骑收藏设置"
 L["Show List for Achievements with mounts as reward"] = "为奖励为坐骑的成就显示列表"
 L["If enabled, a list with all achievements, which have a mount as reward, will be shown"] = "启用后，将显示所有奖励为坐骑的成就的列表"
-
--- RewardPreview
-L["Preview Reward"] = "预览奖励"
-L["No preview available for this reward"] = "此奖励无可用预览"
-L["Reward"] = "奖励"
-L["Item"] = "物品"
-L["Decor"] = "装饰"
-L["Title"] = "头衔"
-L["Spell"] = "法术"
-L["Debug Settings"] = "调试设置"
-L["Enable debug output"] = "启用调试输出"
-L["If enabled, RewardPreview diagnostic messages are shown in chat."] = "启用后，RewardPreview 的诊断信息将显示在聊天中。"
-L["NPC"] = "NPC"
