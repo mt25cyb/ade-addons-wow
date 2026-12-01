@@ -5,7 +5,7 @@ ADE 系列插件共享的**控件库 + 样式库 + 公共函数库**；当前实
 - 代际定义：**ADE v6.5**（用户 2026-11-17 指定；版本串已同步为 `v6.5-r001-b023`）
 - 版本：`v6.5-r001-b053`
 - 客户端：12.1.5（`## Interface: 120105`）
-- 唯一开发计划（含复刻依据与历史 v6 线）：[`_docs/plans/ade_UIKit-dev-plan.md`](../_docs/plans/ade_UIKit-dev-plan.md)
+- 唯一开发计划（含复刻依据与历史 v6 线）：[`_docs/plans/ADEv6.5-ade_UIKit-dev-plan.md`](../_docs/plans/ADEv6.5-ade_UIKit-dev-plan.md)
 - 双形态同步契约：[`SYNC.md`](SYNC.md)
 
 ## 快速取用

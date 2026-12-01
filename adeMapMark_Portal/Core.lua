@@ -2,7 +2,7 @@
 adeMapMark_Portal - Core（业务代码：标记汇总 / Provider 注册）
 体系：ADE v6.5；adeMapMark 的第一个 Provider 数据包
 按资料片拆分的数据：Data_Portal_Legion.lua（7.x）、Data_Portal_WarWithin.lua（11.x）、Data_Portal_Midnight.lua（12.x）
-计划：_docs/plans/adeMapMark-dev-plan.md §九
+计划：_docs/plans/ADEv6.5-adeMapMark-dev-plan.md §九
 ]]
 
 local addonName = ...

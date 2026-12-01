@@ -5,7 +5,7 @@
 - 版本：`v6.5-r001`
 - 客户端：12.1.5（`## Interface: 120105`）
 - 依赖：`ade_UIKit`（强依赖，v6.5-r001-b015 起提供 `FormatDate` 公共 API）
-- 开发计划：[`_docs/plans/adeAchDateFormat-dev-plan.md`](../_docs/plans/adeAchDateFormat-dev-plan.md)
+- 开发计划：[`_docs/plans/ADEv6.5-adeAchDateFormat-dev-plan.md`](../_docs/plans/ADEv6.5-adeAchDateFormat-dev-plan.md)
 
 ## 功能
 

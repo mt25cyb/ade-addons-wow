@@ -2,7 +2,7 @@
 adeMapMark - Panel（世界地图主面板 / 表单 / 收藏 / 大编辑弹窗 / IO）
 定位：ADE v6.5；世界地图内嵌主面板，Tab 由 LibWorldMapTabs 托管（计划 §4.3）
 来源：_temp/_map/old_dev/BDmap_ade/BDmap.lua UI 段，已移除旧 Tab/设置页/命令
-计划：_docs/plans/adeMapMark-dev-plan.md §4.3
+计划：_docs/plans/ADEv6.5-adeMapMark-dev-plan.md §4.3
 --]]
 
 local addonName = ...

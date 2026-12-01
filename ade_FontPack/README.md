@@ -54,7 +54,7 @@ ade_FontPack/
 
 ## 待办
 
-- 大体积 CJK 等宽字库（Noto Sans Mono CJK sc/tc/kr，单个约 16MB）目前登录全量加载；后续评估 `## LoadOnDemand` 子插件拆分（见 `_docs/plans/ade_FontPack-dev-plan.md` 待办节）。
+- 大体积 CJK 等宽字库（Noto Sans Mono CJK sc/tc/kr，单个约 16MB）目前登录全量加载；后续评估 `## LoadOnDemand` 子插件拆分（见 `_docs/plans/ADEv6-ade_FontPack-dev-plan.md` 待办节）。
 - 新建 FontString 的持续接管（全量 metatable 钩子 / `SweepExisting`）未启用，属高风险且非当前需求；当前仅接管登录时可发现的对象。
 
 ## 验证清单（进游戏）

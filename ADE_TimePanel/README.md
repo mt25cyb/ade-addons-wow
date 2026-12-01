@@ -22,7 +22,7 @@
 
 ## 计划与来源
 
-迁移口径与 API 依据见 `_docs/plans/ADE_TimePanel-dev-plan.md`。源插件 `adeTimerHUD` 未做任何改动。
+迁移口径与 API 依据见 `_docs/plans/ADEv6-ADE_TimePanel-dev-plan.md`。源插件 `adeTimerHUD` 未做任何改动。
 
 ## 版本
 

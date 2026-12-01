@@ -3,7 +3,7 @@ adeMapMark - Settings（地图 Tab 与内嵌设置窗口）
 定位：LibWorldMapTabs 托管 Tab；主面板/设置面板双 panel + 齿轮切换；行契约数据驱动
 体系：ADE v6.5
 来源：WorldQuestTab Settings.lua/.xml（行契约 + 滚动列表）+ LibWorldMapTabs API
-计划：_docs/plans/adeMapMark-dev-plan.md §4.3/§4.4
+计划：_docs/plans/ADEv6.5-adeMapMark-dev-plan.md §4.3/§4.4
 ]]
 
 local addonName = ...

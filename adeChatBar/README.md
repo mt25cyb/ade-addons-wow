@@ -5,7 +5,7 @@
 - 版本：`v6.5-r001`
 - 客户端：12.1.5（`## Interface: 120105`）
 - 依赖：`ade_UIKit`（强依赖；零 `ade_AddonFramework` 依赖）
-- 开发计划：[`_docs/plans/adeChatBar-dev-plan.md`](../_docs/plans/adeChatBar-dev-plan.md)
+- 开发计划：[`_docs/plans/ADEv6.5-adeChatBar-dev-plan.md`](../_docs/plans/ADEv6.5-adeChatBar-dev-plan.md)
 
 ## 功能
 

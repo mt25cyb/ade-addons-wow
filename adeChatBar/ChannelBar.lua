@@ -1,7 +1,7 @@
 -- adeChatBar — 聊天频道快捷条（业务逻辑来自 ChannelBar，未改写行为）。
 -- 相对原插件的改动：配置改由 ACB:Get 提供（只读代理，b013 起路由到当前配置档）、废弃 API 迁移、
 -- 新增 ACB.RefreshBar / SetBarShown / ToggleBar 供设置界面与小地图按钮调用。
--- 见《_docs/plans/ADE-v6-settings-sys-dev-plan.md》§3.1（版本/InitDB 规范）；adeChatBar 专属见《_docs/plans/adeChatBar-dev-plan.md》§3（数据层）/ §5（小地图）。
+-- 见《_docs/plans/ADEv6-settings-sys-dev-plan.md》§3.1（版本/InitDB 规范）；adeChatBar 专属见《_docs/plans/ADEv6.5-adeChatBar-dev-plan.md》§3（数据层）/ §5（小地图）。
 local ACB = _G.adeChatBar
 local addonName = ACB.name
 

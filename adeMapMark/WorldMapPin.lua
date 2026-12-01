@@ -3,7 +3,7 @@ adeMapMark - WorldMapPin（世界地图 Pin 与 DataProvider）
 定位：官方 MapCanvas 体系的标记渲染、交互、缩放自适应
 体系：ADE v6.5
 来源：_temp/_map/old_dev/BDmap_ade/BDmap.lua:718-1035（Pin/Provider/高亮）
-计划：_docs/plans/adeMapMark-dev-plan.md §2.5、§3 踩坑
+计划：_docs/plans/ADEv6.5-adeMapMark-dev-plan.md §2.5、§3 踩坑
 ]]
 
 local addonName = ...

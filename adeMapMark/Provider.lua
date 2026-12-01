@@ -3,7 +3,7 @@ adeMapMark - Provider（外挂坐标数据包 API）
 定位：自建 Provider 注册表、标记归一化、子插件 DB、汇总与刷新链路
 体系：ADE v6.5
 来源：_temp/_map/old_dev/BDmap_ade/BDmap.lua:154-281（已验证的旧版实现）
-计划：_docs/plans/adeMapMark-dev-plan.md §2、§八
+计划：_docs/plans/ADEv6.5-adeMapMark-dev-plan.md §2、§八
 ]]
 
 local addonName = ...

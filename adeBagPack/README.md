@@ -59,5 +59,5 @@ adeBagPack/
 
 ## 开发
 
-- 计划与阶段进度：`_docs/plans/adeBagPack-dev-plan.md`；变更记录见 `CHANGELOG.md`。
+- 计划与阶段进度：`_docs/plans/ADEv6.5-adeBagPack-dev-plan.md`；变更记录见 `CHANGELOG.md`。
 - API 契约遵循 ade_UIKit b0xx 编号注释体系；外部插件选项统一口径见 `_docs/External-Addon-Support-Convention.md`。

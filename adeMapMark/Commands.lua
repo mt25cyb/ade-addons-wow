@@ -2,7 +2,7 @@
 adeMapMark - Commands（/amm 总入口）
 定位：唯一斜杠命令，子命令 io / debug / config；无参为快捷标记
 体系：ADE v6.5
-计划：_docs/plans/adeMapMark-dev-plan.md §4.5
+计划：_docs/plans/ADEv6.5-adeMapMark-dev-plan.md §4.5
 ]]
 
 local ns = _G.adeMapMark

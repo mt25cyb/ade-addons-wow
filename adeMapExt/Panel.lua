@@ -1,6 +1,6 @@
 ----------------------------------------------------------------------------
 -- adeMapExt 地理监视面板子模块（Panel.lua）
--- 自 idTipExt 1.3.0 GeoWatcher.lua 整文件迁入（零功能损失，_docs/plans/adeMapExt-dev-plan.md）。
+-- 自 idTipExt 1.3.0 GeoWatcher.lua 整文件迁入（零功能损失，_docs/plans/ADEv6.5-adeMapExt-dev-plan.md）。
 -- 位面ID 检测，以及地图/副本/区域ID、世界地图ID（世界地图打开时）、世界地图信息面板。
 -- 面板选项只对本面板生效；行显示风格跟随本插件的单段式/两段式（style 键自带），
 -- 前缀与值颜色跟随面板前缀色规则（gwPrefix*，值白色，单段式 |c 色码分色），

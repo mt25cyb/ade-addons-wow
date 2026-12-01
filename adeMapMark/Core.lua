@@ -3,7 +3,7 @@ adeMapMark - Core（命名空间 / 存档 / 工具层）
 定位：ADE v6.5 地图标记插件的公共底座，对外 Provider API 挂在 _G.adeMapMark
 体系：ADE v6.5（不依赖 ade_UIKit / Ace；仅 LibStub、HBD、LibWorldMapTabs）
 来源：_temp/_map/old_dev/BDmap_ade v1.64.0 的 DB 与工具段
-计划：_docs/plans/adeMapMark-dev-plan.md §4.6
+计划：_docs/plans/ADEv6.5-adeMapMark-dev-plan.md §4.6
 ]]
 
 local addonName = ...

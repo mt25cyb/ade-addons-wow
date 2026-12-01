@@ -20,4 +20,4 @@
 
 条目左键点击反馈由各模块的 `onClick(data)` 契约提供（事件模块 = DFCN 世界地图同款追踪+定位；ProfKnowledge 条目切换知识点追踪，训练师行切换训练师追踪，货币行不响应点击；vignette 超级追踪由 `VIGNETTES_UPDATED` 自动处理）；专业分组点击可展开/收起并即时写入存档。面板右键打开 ProfKnowledge 原版式菜单：内容更新单选（至暗之夜 / 地心之战 / 巨龙时代）、显示/隐藏带图标与分类颜色的勾选项、设置、关闭。主面板定位使用内置 UIKit 的统一坐标（UIParent 中心 X / 顶边 Y），缩放以顶部中央为锚点。
 
-当前版本 `v6-r001-b046`。开发依据与完整变更记录见 `_docs/plans/ADE_TrackList-dev-plan.md`。
+当前版本 `v6-r001-b046`。开发依据与完整变更记录见 `_docs/plans/ADEv6-ADE_TrackList-dev-plan.md`。

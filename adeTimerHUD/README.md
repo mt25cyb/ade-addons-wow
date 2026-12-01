@@ -85,4 +85,4 @@ adeTimerHUD/
 
 ## 开发
 
-计划与进度：`_docs/plans/adeTimerHUD-dev-plan.md`（v14 见 §三十一）；变更记录见 `CHANGELOG.md`。
+计划与进度：`_docs/plans/ADEv6.5-adeTimerHUD-dev-plan.md`（v14 见 §三十一）；变更记录见 `CHANGELOG.md`。

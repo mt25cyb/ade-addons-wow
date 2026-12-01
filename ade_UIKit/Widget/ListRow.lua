@@ -1,5 +1,5 @@
 ------------------------------------------------------------
--- 列表行 ListRow（kind="list"，单控件文件；计划 _docs/plans/ade_UIKit-ListRow-dev-plan.md）。
+-- 列表行 ListRow（kind="list"，单控件文件；计划 _docs/plans/ADEv6.5-ade_UIKit-ListRow-dev-plan.md）。
 -- 条目可拖动排序、可接收拖入物品/法术、条目 = 图标/文本/尾部按钮组合、
 -- 支持鼠标按键+修饰键赋予功能、斑马纹错行背景、缩进跟随标题层级。
 -- spec 契约：

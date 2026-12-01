@@ -6,7 +6,7 @@
 - 客户端：12.1.5（`## Interface: 120105`）
 - 依赖：`ade_UIKit`（强依赖：`DB.MergeDefaults` + `RegisterTab` + b019 `ShareString` / 可滚动 `multiline`）
 - 存档：`ADEMA_DB`，沿用旧 `profile` 结构（不迁移旧数据，缺失键自动补默认）
-- 迁移计划：[`_docs/plans/ade-v65-migration-dev-plan.md`](../_docs/plans/ade-v65-migration-dev-plan.md) §2.2
+- 迁移计划：[`_docs/plans/ADEv6.5-ade-v65-migration-dev-plan.md`](../_docs/plans/ADEv6.5-ade-v65-migration-dev-plan.md) §2.2
 
 ## 功能
 

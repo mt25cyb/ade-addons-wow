@@ -9,7 +9,7 @@
 - 客户端：12.1.5（`## Interface: 120105`）
 - 依赖：无强依赖（自带 `LibStub` / `LibWorldMapTabs`）；图标三态绘制为 `ade_UIKit` 软依赖，未加载时回退原生写法
 - 零 `ade_BaseFramework`、零 `AceGUI`、零全局 `ADE`
-- 迁移计划：[`_docs/plans/ade-v65-migration-dev-plan.md`](../_docs/plans/ade-v65-migration-dev-plan.md) §2.1
+- 迁移计划：[`_docs/plans/ADEv6.5-ade-v65-migration-dev-plan.md`](../_docs/plans/ADEv6.5-ade-v65-migration-dev-plan.md) §2.1
 
 ## 定位
 
@@ -73,7 +73,7 @@ Core.lua                                   ← 私有表入口，仅校验库就
 ## 文档
 
 - 变更记录：`CHANGELOG.md`
-- v6.5 迁移总计划：`_docs/plans/ade-v65-migration-dev-plan.md`
+- v6.5 迁移总计划：`_docs/plans/ADEv6.5-ade-v65-migration-dev-plan.md`
 - 布局 / 控件构成的设计依据与红线见 `Public/MapTab.lua` 头部注释。
 
 ## 进游戏验证清单

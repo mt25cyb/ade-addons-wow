@@ -2,7 +2,7 @@
 -- adeMapExt 核心
 -- 定位：地图增强宿主插件（后续地图增强功能以新文件挂载，TOC 追加即插）
 -- 当前承载：地理监视面板 + 世界地图信息面板（自 idTipExt 1.3.0 GeoWatcher.lua 迁入，
---   见 _docs/plans/adeMapExt-dev-plan.md）
+--   见 _docs/plans/ADEv6.5-adeMapExt-dev-plan.md）
 -- 体系：ADE v6.5，ade_UIKit 硬依赖（设置窗口），零 Ace 依赖
 ----------------------------------------------------------------------------
 
