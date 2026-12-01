@@ -703,6 +703,59 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
 - 工具登记：sync（落点 `ItemEra/Locales/zhCN.lua`）/ check_versions / diff_keys；版本 3.1.0 MATCH；
   95/95，缺失 0 / 多余 0。
 
+### MarketLens 系列（B 类整文件覆盖：11 插件 / 14 张文案表 / 624 键，1.7.1，2026-12-01）
+
+- 机制：**无统一本地化框架**，各插件分别用 `ns.L` 或文件内 `local L`，且四种写法并存：
+  ① 英文默认表 + `deDE` 覆盖块（MarketLens / Inventory / Scanner）；
+  ② `ns.L = de and {德} or {英}` 三元（Buyer）；
+  ③ 德语默认表 + `非deDE → 英文` 覆盖块（Seller / Watch）；
+  ④ 文案表内联在 Core.lua / UI.lua 的 `isGerman and {德} or {英}`（Auctions / Crafting / Deals /
+  Sales / Analytics 三文件 / Inventory 的 UI.lua）。另有硬编码英文散落在三元条件里。
+- 落地：**B 类整文件模式**——主档 `MarketLens/<插件>/<文件>` 为镜像完整副本（加版本头 + zhCN 分支），
+  sync 逐文件整体覆盖镜像；**源码与 TOC 均为成果**，上游更新后需全量重放。
+  共 17 个源码文件 + 11 个 TOC；TOC 在 `Notes-deDE` / `Category-deDE` 后各插一行
+  `Notes-zhCN` / `Category-zhCN: 拍卖`（分类用词参照 Auctionator 等现网插件）。
+- 规模：14 张文案表 **624 键**（72+58+4+16+44+33+44+12+86+79+37+53+54+32），
+  全部自译，缺失 0 / 多余 0。刻意保留 11 条产品/模块名同文键（TITLE / INFO_TITLE / TAB /
+  TAB_TITLE / COLUMN，值含 MarketLens、Deals、Scanner 等），已在 diff_keys 的 `keep` 登记。
+- 硬编码文案一并处理：MarketLens `Core.lua:170`（Unknown realm）、`Settings.lua:170`（Scan market value）、
+  `Tooltip.lua:169`（Scanner variants）；Analytics `LedgerUI.lua` 5 处（Quest/Character/more items/
+  Gold received/given）；Sales `Core.lua` 2 处（卖家邮件无 ID / MarketLens Sale）；
+  Deals `Core.lua:246-252`（8 个品质名）与 `307`（市场值标签）。均扩为 `isZh/zhCN and 中文 or ...`，
+  enUS / deDE 路径未改。
+- 工具登记：`zhcn_sync.py` ADDONS（11 插件 × 28 文件）、`zhcn_check_versions.py` HEADER_FILES（11 个代表文件）、
+  `zhcn_diff_keys.py` 新增 **`bare` 模式**（裸键 `KEY = "值"` 型，enUS 基准取主档
+  `MarketLens/_verify/*_enUS.lua`，zhCN 对照取 `*_zhCN.lua`）+ `keep` 字段（产品名同文键白名单）。
+- 验证：624/624 齐平；Lua 5.4 `load` 语法 17/17 通过；用 lupa 模拟 enUS/deDE/zhCN 三语言加载，
+  14 张表选表行为正确且 enUS/deDE 零中文污染；sync 复跑全 EQUAL；版本 1.7.1 全 MATCH。
+  详细改造记录见 [`_Locales_MarketLens-DevPlan.md`](_Locales_MarketLens-DevPlan.md)。
+- ⚠ 重装/更新 MarketLens 任一插件后，必须重跑 `zhcn_sync.py --plugin <名>`（源码 + TOC 全量重放），
+  再跑 `check_versions` 确认基线是否升高；若上游改动文案表结构或增删键，需按开发计划合并主档。
+
+### MyCrafting（E 类源码级自建多语言改造，1.3.0，2026-12-01）
+
+- 判定：**无任何本地化机制**（`GetLocale`/`L[`/`LibStub`/语言文件零命中），且文案走四种通道——
+  `SetText`、`GameTooltip:AddLine`/`AddDoubleLine`、`DEFAULT_CHAT_FRAME:AddMessage`、`OPTION_DEFS` 数据表；
+  约 67 条为运行时拼接模板，14 个具名 frame 分散在多个注入函数 → **D 类外挂补丁无法覆盖，走 E 类**（同踩坑 #17）。
+- 机制：新建 `Locale.lua`（TOC 首位）挂 `NS.L`——`GetLocale() == "zhCN"` 选中文表，其余语言缺键回退
+  **英文原文作 key**（英文客户端零感知）；8 个源文件均为 `local ADDON_NAME, NS = ...`、无 setfenv，
+  顶部 `local L = NS.L` 直接取用。`GetLocale` 依据见 `wow_API_wiki.gg/_1-1_Main.md:5549`。
+- 规模：**166 个唯一 key / 183 处包裹**——UI.lua 87、Options.lua 26、Core.lua 26、AuctionDB.lua 19、
+  Queue.lua 17、GatheringDB.lua 6、Compat.lua 2、VendorDB.lua 0（纯数据表）。
+  全程以 enUS 原文为 key，自译，占位符 `%s`/`%d`/`100%%` 与颜色码 `|c..|r` 原样保留；
+  `VendorDB.lua` 物品名数据、`"Vendor"` 逻辑比较值、命令 `/mc`、频道名不译。
+- 产物（`wow_Locales_zhCN/MyCrafting/`）：
+  [`_Locales_MyCrafting_zhCN.lua`](_Locales_MyCrafting_zhCN.lua)（词条主档，唯一权威）、
+  [`_Locales_MyCrafting_zhCN_Development-Notes.md`](_Locales_MyCrafting_zhCN_Development-Notes.md)
+  （改造说明/重应用/实机清单）、`MyCrafting/`（改造后完整插件，9 Lua + TOC，可整目录覆盖）、
+  `_tools/_mc_build.py`（幂等构建，支持 `--apply-mirror`）+ `_mc_verify.py`（校验）+ `_pristine/`（原始快照）。
+- TOC：仅首位插 `Locale.lua`；按用户裁决**不加** `Notes-zhCN`/`Category-zhCN`。
+- 工具登记：E 类产物**不登记** `zhcn_sync`/`check_versions`/`diff_keys`；重装后按开发说明
+  `python wow_Locales_zhCN/MyCrafting/_tools/_mc_build.py --apply-mirror` 重放。
+- 校验：166/166 key 命中、占位符 0 不一致、Lua 9/9 通过、L 声明顺序全通过、
+  用户可见英文残留 0、三语言选表正确、构建幂等（复跑 md5 一致）、镜像 10/10 一致。
+  尚未做游戏内 `/reload` 验证（见开发说明 §六清单）。
+
 ## 踩坑记录
 
 开发过程中实际踩到的坑，按机制归类沉淀于此；新增条目须写清「现象 → 原因 → 对策」。
