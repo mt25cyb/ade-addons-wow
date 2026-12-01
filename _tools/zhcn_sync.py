@@ -43,57 +43,6 @@ ADDONS = {
         ("MapPinEnhanced_zhCN.lua", "MapPinEnhanced/locales/zhCN.lua"),
     ],
 
-    # MarketLens 系列（B 类整文件覆盖：源码 + TOC 均为成果，上游更新需全量重放）
-    "MarketLens": [
-        ("MarketLens/MarketLens/Localization.lua", "MarketLens/Localization.lua"),
-        ("MarketLens/MarketLens/Core.lua", "MarketLens/Core.lua"),
-        ("MarketLens/MarketLens/Settings.lua", "MarketLens/Settings.lua"),
-        ("MarketLens/MarketLens/Tooltip.lua", "MarketLens/Tooltip.lua"),
-        ("MarketLens/MarketLens/MarketLens.toc", "MarketLens/MarketLens.toc"),
-    ],
-    "MarketLens_Buyer": [
-        ("MarketLens/MarketLens_Buyer/Localization.lua", "MarketLens_Buyer/Localization.lua"),
-        ("MarketLens/MarketLens_Buyer/MarketLens_Buyer.toc", "MarketLens_Buyer/MarketLens_Buyer.toc"),
-    ],
-    "MarketLens_Inventory": [
-        ("MarketLens/MarketLens_Inventory/Localization.lua", "MarketLens_Inventory/Localization.lua"),
-        ("MarketLens/MarketLens_Inventory/UI.lua", "MarketLens_Inventory/UI.lua"),
-        ("MarketLens/MarketLens_Inventory/MarketLens_Inventory.toc", "MarketLens_Inventory/MarketLens_Inventory.toc"),
-    ],
-    "MarketLens_Scanner": [
-        ("MarketLens/MarketLens_Scanner/Localization.lua", "MarketLens_Scanner/Localization.lua"),
-        ("MarketLens/MarketLens_Scanner/MarketLens_Scanner.toc", "MarketLens_Scanner/MarketLens_Scanner.toc"),
-    ],
-    "MarketLens_Seller": [
-        ("MarketLens/MarketLens_Seller/Localization.lua", "MarketLens_Seller/Localization.lua"),
-        ("MarketLens/MarketLens_Seller/MarketLens_Seller.toc", "MarketLens_Seller/MarketLens_Seller.toc"),
-    ],
-    "MarketLens_Watch": [
-        ("MarketLens/MarketLens_Watch/Localization.lua", "MarketLens_Watch/Localization.lua"),
-        ("MarketLens/MarketLens_Watch/MarketLens_Watch.toc", "MarketLens_Watch/MarketLens_Watch.toc"),
-    ],
-    "MarketLens_Auctions": [
-        ("MarketLens/MarketLens_Auctions/Core.lua", "MarketLens_Auctions/Core.lua"),
-        ("MarketLens/MarketLens_Auctions/MarketLens_Auctions.toc", "MarketLens_Auctions/MarketLens_Auctions.toc"),
-    ],
-    "MarketLens_Crafting": [
-        ("MarketLens/MarketLens_Crafting/Core.lua", "MarketLens_Crafting/Core.lua"),
-        ("MarketLens/MarketLens_Crafting/MarketLens_Crafting.toc", "MarketLens_Crafting/MarketLens_Crafting.toc"),
-    ],
-    "MarketLens_Deals": [
-        ("MarketLens/MarketLens_Deals/Core.lua", "MarketLens_Deals/Core.lua"),
-        ("MarketLens/MarketLens_Deals/MarketLens_Deals.toc", "MarketLens_Deals/MarketLens_Deals.toc"),
-    ],
-    "MarketLens_Sales": [
-        ("MarketLens/MarketLens_Sales/Core.lua", "MarketLens_Sales/Core.lua"),
-        ("MarketLens/MarketLens_Sales/MarketLens_Sales.toc", "MarketLens_Sales/MarketLens_Sales.toc"),
-    ],
-    "MarketLens_Analytics": [
-        ("MarketLens/MarketLens_Analytics/AnalyticsUI.lua", "MarketLens_Analytics/AnalyticsUI.lua"),
-        ("MarketLens/MarketLens_Analytics/LedgerUI.lua", "MarketLens_Analytics/LedgerUI.lua"),
-        ("MarketLens/MarketLens_Analytics/UI.lua", "MarketLens_Analytics/UI.lua"),
-        ("MarketLens/MarketLens_Analytics/MarketLens_Analytics.toc", "MarketLens_Analytics/MarketLens_Analytics.toc"),
-    ],
     "QuestPrism": [
         ("QuestPrism_zhCN.lua", "QuestPrism/Locales/zhCN.lua"),
     ],

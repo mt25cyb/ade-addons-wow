@@ -8,7 +8,7 @@
      需在 ADDONS 中登记 dotted 前缀）
   3. 多行长括号：L["KEY"] = [[跨行值]]（提取前折叠为单行）
   4. 调用点型：源码里只用 `L["KEY"]`、无集中 key 表 → enus_mode="scan"
-  5. 裸键型  ：KEY = "value"（MarketLens 系列特有）→ enus_mode="bare"
+  5. 裸键型  ：KEY = "value"（无 L 表包装的文案表）→ enus_mode="bare"
 套装内多语种分段文件（如 VanasKoS 的 AceLocale 同文件多段）用 SEGMENT 模式：
 在同一文件内切出 enUS / zhCN 段各自比对。
 
@@ -17,8 +17,8 @@ enUS 基准的四种来源（ADDONS 登记的 enus_mode）：
   * "list"：enUS 文件是字符串清单表（Fitter 的 local strings = { ... }）
   * "scan"：enUS 无 key 表，基准取镜像插件的源码调用点（src_root 下递归 L[...] ，跳过 Libs）
   * "bare"：enUS 基准在主项目 _verify/ 下的对照文件（enus 路径含 wow_Locales_zhCN/ 前缀），
-    双方均为裸键 KEY = "value" 赋值；MarketLens 系列表结构多样（英文默认+deDE 覆盖、
-    三元选表、德语默认+非deDE覆盖、内联表），统一用生成器的对照文件做齐平比对
+    双方均为裸键 KEY = "value" 赋值；当上游文案表结构多样（多语种内联、三元选表等）时，
+    可用生成器的 enUS/zhCN 对照文件做齐平比对
 
 用法:
   python _tools/zhcn_diff_keys.py
@@ -131,83 +131,6 @@ ADDONS = {
         "enus": "MapPinEnhanced/locales/enUS.lua",
         "zhcn": "MapPinEnhanced_zhCN.lua",
     },
-    # MarketLens 系列（B 类整文件覆盖；14 张文案表，bare 裸键型对照）
-    "MarketLens/Localization.lua #3-81": {
-        "enus": "wow_Locales_zhCN/MarketLens/_verify/MarketLens__Localization.lua_3_81_enUS.lua",
-        "zhcn": "MarketLens/_verify/MarketLens__Localization.lua_3_81_zhCN.lua",
-        "enus_mode": "bare",
-    },
-    "MarketLens_Buyer/Localization.lua #65-123": {
-        "keep": ["TITLE"],
-        "enus": "wow_Locales_zhCN/MarketLens/_verify/MarketLens_Buyer__Localization.lua_65_123_enUS.lua",
-        "zhcn": "MarketLens/_verify/MarketLens_Buyer__Localization.lua_65_123_zhCN.lua",
-        "enus_mode": "bare",
-    },
-    "MarketLens_Inventory/Localization.lua #3-8": {
-        "enus": "wow_Locales_zhCN/MarketLens/_verify/MarketLens_Inventory__Localization.lua_3_8_enUS.lua",
-        "zhcn": "MarketLens/_verify/MarketLens_Inventory__Localization.lua_3_8_zhCN.lua",
-        "enus_mode": "bare",
-    },
-    "MarketLens_Inventory/UI.lua #9-14": {
-        "enus": "wow_Locales_zhCN/MarketLens/_verify/MarketLens_Inventory__UI.lua_9_14_enUS.lua",
-        "zhcn": "MarketLens/_verify/MarketLens_Inventory__UI.lua_9_14_zhCN.lua",
-        "enus_mode": "bare",
-    },
-    "MarketLens_Scanner/Localization.lua #3-54": {
-        "keep": ["TAB", "TAB_TITLE", "INFO_TITLE"],
-        "enus": "wow_Locales_zhCN/MarketLens/_verify/MarketLens_Scanner__Localization.lua_3_54_enUS.lua",
-        "zhcn": "MarketLens/_verify/MarketLens_Scanner__Localization.lua_3_54_zhCN.lua",
-        "enus_mode": "bare",
-    },
-    "MarketLens_Seller/Localization.lua #39-75": {
-        "keep": ["TITLE", "INFO_TITLE"],
-        "enus": "wow_Locales_zhCN/MarketLens/_verify/MarketLens_Seller__Localization.lua_39_75_enUS.lua",
-        "zhcn": "MarketLens/_verify/MarketLens_Seller__Localization.lua_39_75_zhCN.lua",
-        "enus_mode": "bare",
-    },
-    "MarketLens_Watch/Localization.lua #50-97": {
-        "enus": "wow_Locales_zhCN/MarketLens/_verify/MarketLens_Watch__Localization.lua_50_97_enUS.lua",
-        "zhcn": "MarketLens/_verify/MarketLens_Watch__Localization.lua_50_97_zhCN.lua",
-        "enus_mode": "bare",
-    },
-    "MarketLens_Auctions/Core.lua #17-30": {
-        "keep": ["COLUMN"],
-        "enus": "wow_Locales_zhCN/MarketLens/_verify/MarketLens_Auctions__Core.lua_17_30_enUS.lua",
-        "zhcn": "MarketLens/_verify/MarketLens_Auctions__Core.lua_17_30_zhCN.lua",
-        "enus_mode": "bare",
-    },
-    "MarketLens_Crafting/Core.lua #30-57": {
-        "keep": ["TITLE", "INFO_TITLE"],
-        "enus": "wow_Locales_zhCN/MarketLens/_verify/MarketLens_Crafting__Core.lua_30_57_enUS.lua",
-        "zhcn": "MarketLens/_verify/MarketLens_Crafting__Core.lua_30_57_zhCN.lua",
-        "enus_mode": "bare",
-    },
-    "MarketLens_Deals/Core.lua #85-165": {
-        "keep": ["TAB", "TITLE", "INFO_TITLE"],
-        "enus": "wow_Locales_zhCN/MarketLens/_verify/MarketLens_Deals__Core.lua_85_165_enUS.lua",
-        "zhcn": "MarketLens/_verify/MarketLens_Deals__Core.lua_85_165_zhCN.lua",
-        "enus_mode": "bare",
-    },
-    "MarketLens_Sales/Core.lua #36-68": {
-        "enus": "wow_Locales_zhCN/MarketLens/_verify/MarketLens_Sales__Core.lua_36_68_enUS.lua",
-        "zhcn": "MarketLens/_verify/MarketLens_Sales__Core.lua_36_68_zhCN.lua",
-        "enus_mode": "bare",
-    },
-    "MarketLens_Analytics/AnalyticsUI.lua #19-34": {
-        "enus": "wow_Locales_zhCN/MarketLens/_verify/MarketLens_Analytics__AnalyticsUI.lua_19_34_enUS.lua",
-        "zhcn": "MarketLens/_verify/MarketLens_Analytics__AnalyticsUI.lua_19_34_zhCN.lua",
-        "enus_mode": "bare",
-    },
-    "MarketLens_Analytics/LedgerUI.lua #16-28": {
-        "enus": "wow_Locales_zhCN/MarketLens/_verify/MarketLens_Analytics__LedgerUI.lua_16_28_enUS.lua",
-        "zhcn": "MarketLens/_verify/MarketLens_Analytics__LedgerUI.lua_16_28_zhCN.lua",
-        "enus_mode": "bare",
-    },
-    "MarketLens_Analytics/UI.lua #14-24": {
-        "enus": "wow_Locales_zhCN/MarketLens/_verify/MarketLens_Analytics__UI.lua_14_24_enUS.lua",
-        "zhcn": "MarketLens/_verify/MarketLens_Analytics__UI.lua_14_24_zhCN.lua",
-        "enus_mode": "bare",
-    },
 }
 
 # Altoholic / DataStore 套件（AddonFactory:SetLocale 注册表型，L["KEY"] 方括号写法）。
@@ -315,7 +238,7 @@ def extract_string_list(text: str) -> dict:
 
 SCAN_RE = re.compile(r'\bL\s*\[\s*("(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\')\s*\]')
 
-# bare 模式：裸键赋值 KEY = "value"（MarketLens 系列），跳过注释行
+# bare 模式：裸键赋值 KEY = "value"，跳过注释行
 BARE_RE = re.compile(
     r'^\s*([A-Z][A-Z0-9_]*)\s*=\s*("(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\')\s*,?\s*$')
 
