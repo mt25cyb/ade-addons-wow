@@ -1,0 +1,17 @@
+## Interface: 120105
+## Title: |cff2bbcffMarketLens|r - Deals
+## Notes: Finds current Auction House prices below the selected market value.
+## Notes-deDE: Findet aktuelle Auktionshauspreise unter dem gewählten Marktwert.
+## Notes-zhCN: 查找当前拍卖行价格低于所选市场价值的物品。
+## Author: WoW Codex
+## Version: 1.7.1
+## IconTexture: Interface\AddOns\MarketLens\Media\MarketLensIcon.tga
+## Category: Auction & Economy
+## Category-deDE: Auktionen
+## Category-zhCN: 拍卖
+## Group: MarketLens
+## RequiredDeps: MarketLens
+## OptionalDeps: MarketLens_Buyer, MarketLens_Scanner, EllesmereUI
+## SavedVariables: MarketLensDealsDB
+
+Core.lua

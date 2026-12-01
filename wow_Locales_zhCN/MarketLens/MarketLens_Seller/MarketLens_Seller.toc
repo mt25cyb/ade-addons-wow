@@ -1,0 +1,20 @@
+## Interface: 120105
+## Title: |cff2bbcffMarketLens|r - Seller
+## Notes: Smart Auction House selling powered by MarketLens.
+## Notes-deDE: Intelligentes Verkaufen im Auktionshaus mit MarketLens.
+## Notes-zhCN: 基于 MarketLens 的智能拍卖行出售助手。
+## Author: WoW Codex
+## Version: 1.7.1
+## IconTexture: Interface\AddOns\MarketLens\Media\MarketLensIcon.tga
+## Category: Auction & Economy
+## Category-deDE: Auktionen
+## Category-zhCN: 拍卖
+## Group: MarketLens
+## RequiredDeps: MarketLens
+## SavedVariables: MarketLensSellerDB
+
+Core.lua
+Localization.lua
+Inventory.lua
+Seller.lua
+UI.lua

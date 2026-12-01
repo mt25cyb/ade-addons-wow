@@ -51,6 +51,17 @@ HEADER_FILES = {
     "TLDRMissions": "TLDRMissions_zhCN.lua",
     "VanasKoS": "VanasKoS/VanasKoS_Locale.lua",
     "Fitter": "Fitter_zhCN.lua",
+    "MarketLens": "MarketLens/MarketLens/Localization.lua",
+    "MarketLens_Buyer": "MarketLens/MarketLens_Buyer/Localization.lua",
+    "MarketLens_Inventory": "MarketLens/MarketLens_Inventory/Localization.lua",
+    "MarketLens_Scanner": "MarketLens/MarketLens_Scanner/Localization.lua",
+    "MarketLens_Seller": "MarketLens/MarketLens_Seller/Localization.lua",
+    "MarketLens_Watch": "MarketLens/MarketLens_Watch/Localization.lua",
+    "MarketLens_Auctions": "MarketLens/MarketLens_Auctions/Core.lua",
+    "MarketLens_Crafting": "MarketLens/MarketLens_Crafting/Core.lua",
+    "MarketLens_Deals": "MarketLens/MarketLens_Deals/Core.lua",
+    "MarketLens_Sales": "MarketLens/MarketLens_Sales/Core.lua",
+    "MarketLens_Analytics": "MarketLens/MarketLens_Analytics/AnalyticsUI.lua",
 }
 
 # 套件逐模块登记（与 zhcn_sync.py / zhcn_diff_keys.py 的口径一致）

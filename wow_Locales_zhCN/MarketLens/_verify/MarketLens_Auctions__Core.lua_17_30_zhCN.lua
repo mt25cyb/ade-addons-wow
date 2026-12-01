@@ -1,0 +1,13 @@
+-- MarketLens zhCN 基准对照（自动生成，勿手改）
+COLUMN = "MarketLens",
+CHECKING = "检查中…",
+BEST = "最优价格",
+CHECK = "检查价格",
+UNDERCUT = "%d 个被压价",
+ALL_BEST = "全部为最优价格",
+CANCEL_NEXT = "取消压价（%d）",
+CANCELING = "取消中…",
+BID_SKIPPED = "%d 个有出价已跳过",
+CANCEL_TOOLTIP_TITLE = "取消被压价的拍卖",
+CANCEL_TOOLTIP = "每次点击从最近一次价格检查中精确取消一个拍卖。有出价的拍卖出于安全考虑会被跳过。",
+RECHECK_HINT = "市场大幅波动后请再次检查价格。",

@@ -1,0 +1,13 @@
+-- MarketLens enUS 基准对照（自动生成，勿手改）
+COLUMN = "MarketLens",
+CHECKING = "Checking…",
+BEST = "Best price",
+CHECK = "Check prices",
+UNDERCUT = "%d undercut",
+ALL_BEST = "All at best price",
+CANCEL_NEXT = "Cancel undercut (%d)",
+CANCELING = "Cancelling…",
+BID_SKIPPED = "%d with bids skipped",
+CANCEL_TOOLTIP_TITLE = "Cancel undercut auctions",
+CANCEL_TOOLTIP = "Cancels exactly one auction per click from the latest price check. Auctions with an existing bid are skipped for safety.",
+RECHECK_HINT = "Run another price check after larger market changes.",

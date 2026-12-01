@@ -1,0 +1,17 @@
+## Interface: 120105
+## Title: |cff2bbcffMarketLens|r - Sales
+## Notes: Mail-based Auction House sales history and revenue overview.
+## Notes-deDE: Postfachbasierte Auktionshaus-Verkaufshistorie und Umsatzübersicht.
+## Notes-zhCN: 基于邮件的拍卖行销售历史与收入概览。
+## Author: WoW Codex
+## Version: 1.7.1
+## IconTexture: Interface\AddOns\MarketLens\Media\MarketLensIcon.tga
+## Category: Auction & Economy
+## Category-deDE: Auktionen
+## Category-zhCN: 拍卖
+## Group: MarketLens
+## RequiredDeps: MarketLens
+## OptionalDeps: EllesmereUI
+## SavedVariables: MarketLensSalesDB
+
+Core.lua

@@ -1,0 +1,17 @@
+## Interface: 120105
+## Title: |cff2bbcffMarketLens|r - Auctions
+## Notes: Adds undercut status to Blizzard's existing Auctions tab.
+## Notes-deDE: Ergänzt Blizzards bestehenden Auktionen-Tab um Unterbietungsstatus.
+## Notes-zhCN: 在暴雪原有的拍卖页签中加入压价状态。
+## Author: WoW Codex
+## Version: 1.7.1
+## IconTexture: Interface\AddOns\MarketLens\Media\MarketLensIcon.tga
+## Category: Auction & Economy
+## Category-deDE: Auktionen
+## Category-zhCN: 拍卖
+## Group: MarketLens
+## RequiredDeps: MarketLens
+## OptionalDeps: EllesmereUI
+
+Core.lua
+Templates.xml

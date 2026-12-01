@@ -1,0 +1,24 @@
+## Interface: 120105
+## Title: |cff2bbcffMarketLens|r - Analytics
+## Notes: Inventory value, ledger, gold-source analytics and provenance tracking for MarketLens.
+## Notes-deDE: Bestandswert, Ledger, Goldquellen-Analyse und Herkunfts-Tracking für MarketLens.
+## Notes-zhCN: 为 MarketLens 提供背包价值、账本、金币来源分析与溯源追踪。
+## Author: WoW Codex
+## Version: 1.7.1
+## IconTexture: Interface\AddOns\MarketLens\Media\MarketLensIcon.tga
+## Category: Auction & Economy
+## Category-deDE: Auktionen
+## Category-zhCN: 拍卖
+## Group: MarketLens
+## RequiredDeps: MarketLens
+## OptionalDeps: MarketLens_Inventory, MarketLens_Sales, MarketLens_Buyer, MarketLens_Crafting, EllesmereUI
+## SavedVariables: MarketLensAnalyticsDB
+
+Core.lua
+Database.lua
+Ledger.lua
+EconomyEvents.lua
+AnalyticsStats.lua
+UI.lua
+AnalyticsUI.lua
+LedgerUI.lua

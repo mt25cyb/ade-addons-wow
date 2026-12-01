@@ -1,0 +1,22 @@
+## Interface: 120105
+## Title: |cff2bbcffMarketLens|r - Buyer
+## Notes: Recipe shopping, purchase statistics and saved shopping lists for the Auction House.
+## Notes-deDE: Rezeptsuche, Kaufstatistiken und gespeicherte Einkaufslisten für das Auktionshaus.
+## Notes-zhCN: 为拍卖行提供配方采购、购买统计与已保存购物清单。
+## Author: WoW Codex
+## Version: 1.7.1
+## IconTexture: Interface\AddOns\MarketLens\Media\MarketLensIcon.tga
+## Category: Auction & Economy
+## Category-deDE: Auktionen
+## Category-zhCN: 拍卖
+## Group: MarketLens
+## Dependencies: MarketLens
+## OptionalDeps: MarketLens_Watch, EllesmereUI
+## SavedVariables: MarketLensBuyerDB
+
+Core.lua
+Localization.lua
+Database.lua
+Buyer.lua
+Purchases.lua
+UI.lua
