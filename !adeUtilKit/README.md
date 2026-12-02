@@ -15,6 +15,7 @@
 
 | 文件 | 职责 | 依赖 |
 |---|---|---|
+| `Locale.lua` | 多语言注册表 API（`Register`/`Pick`），语言文件通过它注册文案 | 纯 Lua |
 | `Color.lua` | 存档颜色 hex 解析/生成（3 个纯 Lua 函数） | 无 |
 | `FramePosition.lua` | 窗口定位、钳制、拖拽（9 个方法，零依赖） | 暴雪原生 |
 | `MergeDefaults.lua` | 存档默认值深合并 | 纯 Lua |

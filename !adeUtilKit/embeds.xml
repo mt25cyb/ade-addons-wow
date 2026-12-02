@@ -1,5 +1,6 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/" xsi:schemaLocation="http://www.blizzard.com/wow/ui/ ..\FrameXML\UI.xsd">
   <!-- adeUtilKit 全集清单（源码权威）；宿主插件只复制实际使用的碎片到自身 Libs\adeUtilKit\。 -->
+  <Script file="Locale.lua"/>
   <Script file="Color.lua"/>
   <Script file="FramePosition.lua"/>
   <Script file="MergeDefaults.lua"/>
