@@ -1,5 +1,9 @@
 # LibAdeKit 开发计划（ADE v7 首个落地库）
 
+> - v7 第一版 **（历史文档）** 本文描述基于 `!LibAdeKit` 的 v7-r001 架构，该架构已于 2026-12-03 整体备份至 `_backup/ADEv7-v1-2026-12-03/` 并删除，不再执行。
+> - v7 第二版（v7-r002+）改用碎片化 `adeUtilKit`，新公约见 `_docs/ADE-v7r2-CodeStyle-Convention.md`，首个插件见 `adeTimePanel/`。
+
+
 > **代际定义（用户 2026-12-01 指定）**：LibAdeKit 是 **ADE v7** 的第一个落地库。v7 之前 `ade_UIKit` 自 2026-11-17 起定义为 ADE v6.5（`ADEv6.5-ade_UIKit-dev-plan.md:3`）；v7 不修改旧库版本串，只把新库定为 `v7-rXXX{-bXXX}`。版本号规范沿用 `ADEv6-settings-sys-dev-plan.md:274` 的结构（`rXXX` 首版定死、`-bXXX` 递增、`YYYY-MM-DD HH:MM` 时间戳）。首个骨架版本 `v7-r001-b001`，四件套（本计划 / TOC / CHANGELOG / README）严格一致。
 >
 > 客户端基线：**ADE v7 全线仅支持 12.x 正式服**，`## Interface: 120105`。**不兼容 Classic**——包括归档的 ReTradeTabs 虽声明 `16001`，但代码大量用 12.x 专属 API（见 `_backup/ADEv6-2026-12-01/ReTradeTabs-Remake/ReTradeTabs.lua:74,87,117`）；v7 不接收任何 Classic 接口号或兼容分支。
@@ -60,12 +64,12 @@
 !LibAdeKit/Function/Meta.lua          移植 ade_UIKit Meta.lua
 !LibAdeKit/Function/ShareString.lua   移植 + 补齐 SHARE_* 本地化键
 !LibAdeKit/Function/OptionsStub.lua   移植 ade_UIKit OptionsStub.lua
-!!LibAdeKit/Function/API.lua          移植 + 新增面板/侧栏/DB 门面
-!!LibAdeKit/Function/SideTabs.lua     新建：CreateSideTabs(opts) → tabs；side=top|bottom|left|right，链式锚点/去重/刷新
-!!LibAdeKit/Function/SideTabsExtATT.lua 新建：AttachSideTabsATT(opts, tabs)；专业/拍卖行右侧 ATT 页签兼容
-!!LibAdeKit/Function/PanelBuilder.lua 新建：CreatePanel / CreatePanelRowPool / MakeAtlasButton
-!!LibAdeKit/Widget/                   ade_UIKit/Widget 全 22 文件，前缀替换
-!!LibAdeKit/Locales/{enUS,zhCN,zhTW}.lua
+!LibAdeKit/Function/API.lua          移植 + 新增面板/侧栏/DB 门面
+!LibAdeKit/Function/SideTabs.lua     新建：CreateSideTabs(opts) → tabs；side=top|bottom|left|right，链式锚点/去重/刷新
+!LibAdeKit/Function/SideTabsExtATT.lua 新建：AttachSideTabsATT(opts, tabs)；专业/拍卖行右侧 ATT 页签兼容
+!LibAdeKit/Function/PanelBuilder.lua 新建：CreatePanel / CreatePanelRowPool / MakeAtlasButton
+!LibAdeKit/Widget/                   ade_UIKit/Widget 全 22 文件，前缀替换
+!LibAdeKit/Locales/{enUS,zhCN,zhTW}.lua
 注：Function/ 每个文件须可单独拷贝；上述 SideTabs* 依赖本体，属 Widget/ 体系，不承诺单文件可用。
 ```
 
@@ -127,8 +131,85 @@ Kit.RegisterTab(config)                     -- 原 UIKit 契约，字段表不�
 
 ## 六、变更记录（完整，插件内 CHANGELOG 只留摘要）
 
-### v7-r001-b001 - 2026-12-01 HH:MM
+### v7-r001-b011 - 2026-12-02 16:55
+
+**LibAdeKit 借鉴 BazCore 补强：新增 Timers/SecretSafe/SettingsSpec/PageBuilders/BlockFactory(全套11种)/SoftDeps/ListDetail；保持极致最小化依赖与现有布局；修正 IMPORT/SYNC 过时表述。**
+
+
+### v7-r001-b010 - 2026-12-02 01:55
+
+**OptionsStub API 增加 actionBtn（文案可为函数、点击回调），供无独立设置窗的插件放操作按钮。**
+
+
+### v7-r001-b009 - 2026-12-01 23:55
+
+**OptionsStub 改为自包含单文件 API：新增全局 _G.AdeRegisterOptionsStub，零依赖插件单拷即用，保留 lib.RegisterOptionsStub 兼容。**
+
+
+### v7-r001-b008 - 2026-12-01 23:38
+
+**统一页签改为库级单例（RegisterUnifiedAddon）：只收录已启用且有完整元数据的插件，修复 tooltip 报错与多侧栏覆盖；标题栏改显插件名；OptionsStub 支持无界面命令页。**
+
+
+### v7-r001-b007 - 2026-12-01 23:16
+
+**修复 b006 删除顶部标签条代码时误删 RefreshTabs 中的 tabs 局部变量（tContains(nil) 报错），四份副本同步。**
+
+
+### v7-r001-b006 - 2026-12-01 22:57
+
+**删除顶部标签条/搜索栏/底部搜索加强项/关闭按钮的创建与引用代码（非运行时隐藏），相关文件不再加载；设置界面永久精简。**
+
+
+### v7-r001-b005 - 2026-12-01 22:51
+
+**修复本地化词条因 lib.L 的 __index 回退而从未写入（按钮显示 key）；26 键全量同步到各宿主副本，MINOR 升至 5。**
+
+
+### v7-r001-b004 - 2026-12-01 22:33
+
+**修复多宿主内置副本共存时无 minor 取库返回 nil 的缺陷（FP nil 根因）；同步紧凑上下留白参数；MINOR 提升至 4。**
+
+
+### v7-r001-b003 - 2026-12-01 18:58
+
+**取消独立语言文件，所需三语词条化入各单文件；新增 embeds.xml 作为唯一加载入口（独立形态与各宿主插件统一）。**
+
+**现象**：LibAdeKit 原有 `Locales/{enUS,zhCN,zhTW}.lua` 三文件，单拷任一库文件时若不带 Locales 则 `lib.L` 缺键；宿主插件 TOC 逐行列出 28~43 个库文件，分散且易漏。
+**根因**：本地化集中在独立文件，与「极致最小化单文件按需引入」契约冲突；逐行 TOC 无统一加载清单。
+**修法**：① 逐文件核对 `lib.L` 引用，只有 `OptionsStub`(3 键)、`ContextMenu`(1)、`ListRow`(6)、`Tooltip`(1)、`WindowMixin`(15) 用到 `ADEKIT_*`，把这 26 个键的三语原文内联到各自文件的 `if not lib then return end` 之后，加载时合并进 `lib.L`（不覆盖宿主已有键）；② 独立形态与各插件 `Libs/` 均新增 `embeds.xml`，按原顺序用 `<Script file="..."/>` 列出库文件，TOC 只保留 `embeds.xml`（独立形态）或 `Libs\embeds.xml`（宿主）一行；③ `SHARE_*` 错误码词条由调用方插件自带 Locales（adeMacroAssistant 已有）；④ 更新 IMPORT.md / SYNC.md / README.md 的加载与本地化约定。
+**验证**：187 个 Lua 块结构与括号平衡通过；5 个文件的 26 个键静态核对「已用=已内联」零缺失；三语原文从原 Locales 逐字提取未臆造；运行行为待进游戏复核。
+
+### v7-r001-b002 - 2026-12-01 16:47
+
+**图标改根目录 ade_64.tga；插件名称/描述/版本/图标统一经 GetAddOnMetadata 读取（不设兜底）；设置窗标题栏改为插件名称；新增 CreateSettingsSideTabs 统一切换 API（可选引入）。**
+
+**现象**：用户 2026-12-01 追加四项约定——① 未单独指定图标的插件统一用 `wow-textures\ade_64.tga`，材质放插件根目录（单项例外，不进 `assets/`）；② 插件名称/描述/版本/图标（Texture/FileID/Atlas 三态）统一经 `C_AddOns.GetAddOnMetadata` 获取，非必要不设兜底；③ 新增 API 用 SideTabs 在设置界面加同系列插件切换按钮（图标取插件图标），各插件可选引入、未引入保持独立；④ v7 设置界面标题栏显示插件名称而非"选项"。
+**根因**：b001 的图标在 `assets/ade_128.tga` 且 TOC 硬编码路径；`GetAddonMeta` 未读 `Notes`；`WindowPage.lua:91` 把分区名写进 `PageTitle`；缺少跨插件设置页统一入口。
+**修法**：
+1. 从只读源 `wow-textures/ade_64.tga` 拷到 `!LibAdeKit/ade_64.tga`，TOC `IconTexture` 改 `Interface\AddOns\!LibAdeKit\ade_64`；README 目录表同步。旧 `assets/ade_128.tga` 曾因安全守卫拦截而保留，已于 2026-12-01 用户手动放行后删除。
+2. `Function/Meta.lua` 的 `GetAddonMeta` 增加 `notes` 字段，全部值直接来自 `C_AddOns.GetAddOnMetadata`（Title/Notes/Version/IconTexture/IconAtlas），无 `or` 兜底；图标三态归一为 `{texture=FileID|路径}` / `{atlas=...}`。
+3. `Core/Config.lua` 的 `configFields` 增加可选 `addonName`；`Widget/WindowPage.lua:91` 在 `config.addonName` 存在时用 `C_AddOns.GetAddOnMetadata(addonName, "Title")` 写 `PageTitle`，否则保留旧 `sectionName` 契约。
+4. 新建 `Function/SettingsSideTabs.lua`：`lib.CreateSettingsSideTabs({addons, parent, side, onSelect})` → `tabs`；每个页签的 `name/icon` 由 `GetAddonMeta` 提供，点击默认 `FindTab(addonName):Open()` 切换 `RegisterTab` 页面，可传 `onSelect` 自定义。`Function/SideTabs.lua` 的图标应用抽为 `ApplyTabIcon`，支持 Texture/FileID/Atlas 三态。API 门面、TOC、README、SYNC 同步。
+5. MINOR `1`→`2`，四件套版本统一 `v7-r001-b002 - 2026-12-01 16:47`。
+**验证**：静态检查待随 b002 收尾执行；运行行为（图标显示、标题栏名称、跨插件切换）待进游戏复核。
+
+### v7-r001-b001 - 2026-12-01 16:16
 
 **ADE v7 首个库骨架：双形态（!LibAdeKit 独立加载 + 按需单文件拷贝）、八类公共能力一次性落地；SideTabs 四向定位 + SideTabsExtATT 专业/拍卖行双目标 ATT 兼容。**
+
+落地状态：S0–S6 已执行；`!LibAdeKit/` 独立形态源码就绪，旧库 `ade_UIKit` 与宿主 `ADE_TrackList` 未改动。
+
+**现象**：需按本计划一次性落地 v7 首个公共库，覆盖八类公共能力、双形态加载、设置窗/主面板/侧栏页签构建器与 ATT 兼容。
+**根因**：v6.5 `ade_UIKit` 的 API 面不足以覆盖数值/日期格式化、DB 构建、面板与侧栏页签；且无按需单文件拷贝能力。
+**修法**：
+1. S0 建 `!LibAdeKit/`（TOC 首行 `## Interface: 120105`，MAJOR=`LibAdeKit`、MINOR=1、入口 `ResolveAdeKitNamespace`/`GetAdeKit`、注册表 `ADEKIT_LIBS`），底本从 `_backup/ADEv6-2026-12-01/ade_UIKit/` 批量拷贝并按 `BOF_`→`ADEKIT_` 前缀替换；修正文档笔误 `!LibAdeKit/`→`!LibAdeKit/`。
+2. S1 核心函数层：`Callbacks` 改为 `CreateCallbacks()` 工厂 + `lib.Callbacks` 门面；新增 `Locale`；`NumberFormat` 移植旧 `ade_Commons/Function/FormatNumber.lua:30-63` 并保留 `abbreviationIsGlobal=false` 与 `{config=...}` 双层 options；`DateFormat` 移植 `ade_UIKit/Function/Format.lua` 并新增 `FormatTimestamp`；新增 `DBBuilder`（`DeepCopy/MergeDefaults` + 声明式 clamp rules）；`Util/Icon/Meta/ShareString/OptionsStub` 移植并支持 `_G.ADEKIT_HOST_NS` 单拷钩子；三语本地化补齐 11 个 `SHARE_*` 错误键。
+3. S2 构建器：`FramePosition` 全 9 方法 + `SidePanelDock`（照 `MyCrafting/UI.lua:71-95` 相对父窗自动选边）；新建 `PanelBuilder`（`CreatePanel/CreatePanelRowPool/MakeAtlasButton`，已剥离 `GetP().autohide`/`ShowButtons` 宿主闭包）；新建 `SideTabs`（四向锚点、`QuestLogTabButtonTemplate`、`SetCustomOnMouseUpHandler`、`InCombatLockdown`+`PLAYER_REGEN_ENABLED` 延迟；以 `ownMap` 跨重建保留归属记录，避免己方页签被误判成 ATT）与 `SideTabsExtATT`（professions/auctionhouse 双目标、`Tabs[1]` 非己方即 ATT、`C_Timer.After(0.3, ...)` 补偿）；`API.lua` 增补门面。
+4. S3 设置窗：`Core/Config.lua` 的 Geometry 收编 `Widget/Kinds.lua` 独有字段为单一权威，删除后者第二份定义；Widget 22 文件与 Locales 三语前缀替换完成。
+5. S4 双形态：`SYNC.md` 明确单向拷贝契约与单拷边界（11 个纯函数文件自包含，`API/PanelBuilder/SideTabs/SideTabsExtATT` 及 Core/Widget 不承诺单拷）；`assets/ade_128.tga` 从只读源拷贝；TOC 声明 `IconTexture`。
+6. S5 四件套版本统一 `v7-r001-b001 - 2026-12-01 16:16`，插件内 CHANGELOG 只留摘要，完整记录写本节。
+
+**验证**：静态层面已核对全部底本路径、wiki 行号、ATT 双目标全局名与图标源字节；`NumberFormat.lua` 静态依赖检查确认无 `ADEKIT_LIBS` 硬引用（仅 guard 中的 `ResolveAdeKitNamespace` 与 `_G.ADEKIT_HOST_NS`）。运行时行为（数值三风格、RegisterTab、拖动定位、四向页签、ATT 兼容）待进游戏按 §五清单复核，不臆造"已验证"。
 
 （完整阶段明细见本计划 §四 S0–S6；后续每次 bump 把「现象 / 根因 / 修法 / 验证」明细追加到本节，插件内 `CHANGELOG.md` 只保留版本头 + 一行粗体摘要，README 只保留取用示例与能力清单。）

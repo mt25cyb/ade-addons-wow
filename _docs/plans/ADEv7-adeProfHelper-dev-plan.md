@@ -1,4 +1,7 @@
 # adeProfHelper 开发计划（ADE v7 / 仅 12.x 正式服）
+> - v7 第一版 **（历史文档）** 本计划描述的是基于 `!LibAdeKit` 的 v7-r001 架构，该架构已于 2026-12-03 整体备份（`_backup/ADEV7-v1-2026-12-03/`）并删除，不再执行。
+> - v7 第二版（v7-r002+）改用碎片化 `adeUtilKit`，新公约见 `_docs/ADE-v7r2-CodeStyle-Convention.md`，首个插件见 `adeTimePanel/`。
+
 
 > **命名**：原拟名 `adeProfCrafting` 于 2026-12-01 由用户改为 **adeProfHelper**。
 >
