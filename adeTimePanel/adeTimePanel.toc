@@ -1,0 +1,29 @@
+## Interface: 120105
+## Title: |cff00AAFF[ADE]|r TimePanel
+## Title-zhCN: |cff00AAFF[ADE]|r 时间面板
+## Title-zhTW: |cff00AAFF[ADE]|r 時間面板
+## Category: -|cff00D9FF ade |r-
+## Notes: Standalone clock HUD with faction icon and settings panel. No external addon or library dependencies.
+## Author: ADE 阿德
+## Version: v7-r002-b006
+## IconAtlas: islands-queue-prop-compass
+## SavedVariables: ADEDB_TIMEPANEL
+
+Locales\enUS.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+InitDB.lua
+
+# adeUtilKit 碎片化共享库：统一由 Libs\embeds.xml 按依赖顺序加载（未用的能力不列入）
+Libs\embeds.xml
+
+# 插件业务（视觉与功能沿用 v6 ADE_TimePanel 原样）
+Modules\Media.lua
+Modules\TimeFormat\Meridiem.lua
+Modules\TimeFormat\DateTime.lua
+Modules\TimeFormat.lua
+Modules\Clock\Fonts.lua
+Modules\Clock.lua
+UI\FactionIcon.lua
+Settings.lua
+Core.lua
