@@ -38,7 +38,6 @@ end
 
 local WEEKDAY_STYLES = {
     { value = "LOCAL_FULL", label = "WEEKDAY_LOCAL_FULL" },
-    { value = "LOCAL_SHORT", label = "WEEKDAY_LOCAL_SHORT" },
     { value = "EN_FULL", label = "WEEKDAY_EN_FULL" },
     { value = "EN_SHORT", label = "WEEKDAY_EN_SHORT" },
 }
@@ -50,22 +49,24 @@ local function WeekdayStyleItems()
         out[#out + 1] = { value = item.value,
             text = (L[item.label] or item.value) .. "（" .. (ok and rendered or "") .. "）" }
     end
+    -- 扩展子插件提供中文星期表时恢复 LOCAL_SHORT 选项（插在 LOCAL_FULL 之后）。
+    if ns.TimeFormat and ns.TimeFormat.CNStyle and ns.TimeFormat.CNStyle.WeekdayLocal then
+        local ok, rendered = pcall(ns.Clock.FormatWeekday, "LOCAL_SHORT")
+        table.insert(out, 2, { value = "LOCAL_SHORT",
+            text = (L.WEEKDAY_LOCAL_SHORT or "LOCAL_SHORT") .. "（" .. (ok and rendered or "") .. "）" })
+    end
     return out
 end
 
-local TRAD_CONFIRM = "ADE_TIMEPANEL_CONFIRM_TRADITIONAL"
-StaticPopupDialogs[TRAD_CONFIRM] = {
-    text = L.CONFIRM_TRADITIONAL_TIME,
-    button1 = L.CONFIRM_TRADITIONAL_YES,
-    button2 = L.CONFIRM_TRADITIONAL_NO,
-    OnAccept = function()
-        WritePath("useTraditionalTime", true)
-        Apply("useTraditionalTime")
-        ns.RefreshSettings()
-    end,
-    OnCancel = function() ns.RefreshSettings() end,
-    timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3,
-}
+--- 扩展槽：中式风格子插件在原选项位置接入自己的设置行。
+S.ExtensionRows = { traditional = {}, meridiem = {}, weekday = {} }
+function S.RegisterRows(slot, builder)
+    local list = S.ExtensionRows[slot]
+    if list and type(builder) == "function" then list[#list + 1] = builder end
+end
+local function RenderSlot(slot)
+    for _, builder in ipairs(S.ExtensionRows[slot]) do builder(S) end
+end
 
 --- 字体分组：<字体下拉><描边下拉>（3 份）+ 颜色控件（1 份）。
 local function FontRows(base, disabled, classColor)
@@ -110,30 +111,20 @@ function S.BuildRows()
           set = function(value) WritePath("icon.mode", value); ApplyIcon() end,
           items = Items({ ALWAYS = L.ICON_ALWAYS, HOVER = L.ICON_HOVER }) },
     }, { 1, 1 })
+    RenderSlot("traditional")
     S.SideBySide({
         { kind = "Select", key = "timeSource", label = L.OPT_TIMESOURCE,
           desc = L.TIP_TIME_SOURCE,
           items = Items({ SERVER = L.SRC_SERVER, LOCAL = L.SRC_LOCAL }) },
         { kind = "Toggle", key = "showPrefix", label = L.LABEL_SHOW_PREFIX, desc = L.TIP_SHOW_PREFIX },
     })
-    S.Toggle({ key = "useTraditionalTime", label = L.LABEL_USE_TRADITIONAL_TIME,
-        set = function(value)
-            if value and ns.TimeFormat and not ns.TimeFormat.IsCJKLocale() then
-                StaticPopup_Show(TRAD_CONFIRM)
-                return
-            end
-            WritePath("useTraditionalTime", value)
-            Apply("useTraditionalTime")
-            ns.RefreshSettings()
-        end })
     S.SideBySide({
         { kind = "Toggle", key = "use24", label = L.LABEL_USE24, desc = L.TIP_USE24 },
         { kind = "Select", key = "meridiemStyle", label = L.OPT_MERIDIEM,
           items = function() return ns.TimeFormat.Styles() end,
-          disabled = function()
-              return P().use24 == true or not ns.TimeFormat.CanUseChinese(P().forceChineseMeridiem)
-          end },
+          disabled = function() return P().use24 == true end },
     })
+    RenderSlot("meridiem")
     S.SideBySide({
         { kind = "Select", key = "dateMode", label = L.OPT_DATEMODE,
           items = Items({ NONE = L.DATE_NONE, DATE = L.DATE_DATE, WEEKDAY = L.DATE_WEEKDAY, BOTH = L.DATE_BOTH }) },
@@ -147,10 +138,7 @@ function S.BuildRows()
           items = WeekdayStyleItems, disabled = function() return P().dateMode == "NONE" end },
     })
 
-    if not ({ zhCN = true, zhTW = true, koKR = true })[GetLocale()] then
-        S.Note(L.NOTE_FORCE_CHINESE_MERIDIEM)
-        S.Toggle({ key = "forceChineseMeridiem", label = L.LABEL_FORCE_CHINESE_MERIDIEM })
-    end
+    RenderSlot("weekday")
 
     S.Subheading(L.SUBH_APPEARANCE)
     S.Toggle({ key = "frameLocked", label = L.LABEL_LOCKED, desc = L.TIP_FRAME_LOCKED,

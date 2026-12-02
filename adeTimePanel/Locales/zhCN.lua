@@ -2,9 +2,7 @@
 local addonName = ...
 local ns = _G.ADE_TimePanel or {}
 _G.ADE_TimePanel = ns
-ns.Loc = ns.Loc or {}
-
-ns.Loc.zhCN = {
+ns.Locale.Register("zhCN", {
     ICON_TIP = "左键：设置面板 | 右键：菜单",
 
     NOTE_CLOCK = "屏幕时钟：时间（可选缩写前缀），右侧为日期与星期；拖动面板可移动，缩放比例控制大小。",
@@ -35,15 +33,7 @@ ns.Loc.zhCN = {
     SRC_SERVER = "服务器时间",
     SRC_LOCAL = "本地时间",
     OPT_MERIDIEM = "AM/PM 格式",
-    LABEL_FORCE_CHINESE_MERIDIEM = "强制使用中文格式",
-    NOTE_FORCE_CHINESE_MERIDIEM = "非中日韩客户端可能缺少中文字形，开启后才能选择中文时段格式（可能显示乱码）。",
     MERIDIEM_INTERNATIONAL = "国际通用（AM/PM）",
-    MERIDIEM_CHINESE = "中文格式（凌晨/上午/…）",
-    LABEL_USE_TRADITIONAL_TIME = "使用中国传统计时法",
-    CONFIRM_TRADITIONAL_TIME = "非中文客户端可能缺少中文字形，启用后时辰与刻可能显示为方框。确认启用「使用中国传统计时法」吗？",
-    CONFIRM_TRADITIONAL_YES = "仍然启用",
-    CONFIRM_TRADITIONAL_NO = "取消",
-    CN_PERIOD_LABELS = "凌晨,早晨,上午,中午,下午,傍晚,晚上",
 
     OPT_DATEMODE = "日期面板",
     DATE_NONE = "不显示",
@@ -56,8 +46,6 @@ ns.Loc.zhCN = {
     DATE_STYLE_US = "美式",
     DATE_STYLE_UK = "英式",
     OPT_WEEKDAY_STYLE = "星期文本",
-    WEEKDAY_LOCAL_FULL = "本地语言 · 全称",
-    WEEKDAY_LOCAL_SHORT = "本地语言 · 缩写",
     WEEKDAY_EN_FULL = "英文 · 全称",
     WEEKDAY_EN_SHORT = "英文 · 缩写",
     LABEL_USE_CLASS_COLOR = "显示职业颜色",
@@ -96,4 +84,6 @@ ns.Loc.zhCN = {
     OPT_ICON_MODE = "阵营图标",
     ICON_ALWAYS = "始终显示",
     ICON_HOVER = "鼠标指向时显示",
-}
+    WEEKDAY_LOCAL_FULL = "本地语言 · 全称",
+    WEEKDAY_LOCAL_SHORT = "本地语言 · 缩写",
+})

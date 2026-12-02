@@ -60,7 +60,8 @@ local function RefreshLayout()
     if src == "LOCAL" then h, m = GetLocalTime() else h, m = GetServerTime() end
     local use24 = s.use24 == true
     local prefix = s.showPrefix and ((src == "LOCAL") and "[L]" or "[S]") or ""
-    local useTrad = s.useTraditionalTime == true and ns.TimeFormat ~= nil
+    -- 传统计时仅在扩展子插件加载并注册 CNStyle 后可达（主插件已剥离中式实现）。
+    local useTrad = s.useTraditionalTime == true and ns.TimeFormat ~= nil and ns.TimeFormat.CNStyle ~= nil
     local timeText = ns.TimeFormat.ClockText(h, m, use24)
     local hh, mm = timeText:match("^(%d+):(%d+)$")
     if useTrad then

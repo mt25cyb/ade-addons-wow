@@ -6,7 +6,7 @@ position.x = 面板中心 X、y = 面板顶边 Y（UIParent 坐标；r057 基准
 local addonName = ...
 local ns = _G.ADE_TimePanel or {}
 _G.ADE_TimePanel = ns
-ns.L = ns.Loc and (ns.Loc[GetLocale()] or ns.Loc.enUS) or {}
+ns.L = ns.Locale and ns.Locale.Pick() or {}
 
 local defaultDateFormat = "%Y年%m月%d日"
 if GetLocale() ~= "zhCN" and GetLocale() ~= "zhTW" then

@@ -1,0 +1,19 @@
+## Interface: 120105
+## Title: |cff00AAFF[ADE]|r TimePanel: CN Style
+## Title-zhCN: |cff00AAFF[ADE]|r 时间面板：中式风格
+## Title-zhTW: |cff00AAFF[ADE]|r 時間面板：中式風格
+## Category: -|cff00D9FF ade |r-
+## Notes: Chinese time-style extension for adeTimePanel. Requires adeTimePanel.
+## Notes-zhCN: adeTimePanel 的中式时间风格扩展，需先安装 adeTimePanel。
+## Author: ADE 阿德
+## Version: v7-r002-b002
+## IconAtlas: islands-queue-prop-compass
+## Dependencies: adeTimePanel
+
+Locales\enUS.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+Modules\TraditionalTime.lua
+Modules\ChineseMeridiem.lua
+Modules\ChineseWeekday.lua
+Core.lua

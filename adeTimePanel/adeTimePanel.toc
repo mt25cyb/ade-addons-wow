@@ -5,17 +5,17 @@
 ## Category: -|cff00D9FF ade |r-
 ## Notes: Standalone clock HUD with faction icon and settings panel. No external addon or library dependencies.
 ## Author: ADE 阿德
-## Version: v7-r002-b006
+## Version: v7-r002-b008
 ## IconAtlas: islands-queue-prop-compass
 ## SavedVariables: ADEDB_TIMEPANEL
+
+# adeUtilKit 碎片化共享库先加载（Locale.lua 提供多语言 API，语言文件通过它注册）
+Libs\embeds.xml
 
 Locales\enUS.lua
 Locales\zhCN.lua
 Locales\zhTW.lua
 InitDB.lua
-
-# adeUtilKit 碎片化共享库：统一由 Libs\embeds.xml 按依赖顺序加载（未用的能力不列入）
-Libs\embeds.xml
 
 # 插件业务（视觉与功能沿用 v6 ADE_TimePanel 原样）
 Modules\Media.lua

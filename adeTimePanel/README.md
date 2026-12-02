@@ -2,7 +2,7 @@
 
 独立时间面板插件，从 `adeTimerHUD` v6.5-r057 拆出时钟功能。**无硬依赖**（TOC 无 `## Dependencies`），可单插件安装运行；LSM 仅作软接入（有则支持其注册字体，无则独立运行）。
 
-当前版本 **v7-r002-b006**（v7 第二版首个插件）。v6 原版 `ADE_TimePanel` 见 `_backup/ADEv6-2026-12-01/ADE_TimePanel/`。本插件完整保留 v6 的主面板与设置界面视觉，仅把可共享代码抽成碎片放进 `Libs\adeUtilKit\`，`Libs\embeds.xml` 逐行按需加载（TOC 只写 `Libs\embeds.xml` 一行）；共享代码权威在顶层 `!adeUtilKit/`。内部 `ns` 仍为 `_G.ADE_TimePanel`、存档键仍为 `ADEDB_TIMEPANEL`（保留用户设置）。详见 `_docs/plans/ADEv7-adeTimePanel-dev-plan.md` 与 `_docs/ADE-v7r2-CodeStyle-Convention.md`。
+当前版本 **v7-r002-b008**（v7 第二版首个插件）。v6 原版 `ADE_TimePanel` 见 `_backup/ADEv6-2026-12-01/ADE_TimePanel/`。本插件完整保留 v6 的主面板与设置界面视觉，仅把可共享代码抽成碎片放进 `Libs\adeUtilKit\`，`Libs\embeds.xml` 逐行按需加载（TOC 只写 `Libs\embeds.xml` 一行）；共享代码权威在顶层 `!adeUtilKit/`。中国传统计时、AM/PM 中文格式与中文星期缩写已剥离至扩展子插件 `adeTimePanel_CNStyle/`，本插件独立运行时只有国际格式与暴雪本地化星期全称。内部 `ns` 仍为 `_G.ADE_TimePanel`、存档键仍为 `ADEDB_TIMEPANEL`（保留用户设置）。详见 `_docs/plans/ADEv7-adeTimePanel-dev-plan.md` 与 `_docs/ADE-v7r2-CodeStyle-Convention.md`。
 
 ## 功能
 

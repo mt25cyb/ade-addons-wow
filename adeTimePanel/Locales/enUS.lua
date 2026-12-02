@@ -2,9 +2,7 @@
 local addonName = ...
 local ns = _G.ADE_TimePanel or {}
 _G.ADE_TimePanel = ns
-ns.Loc = ns.Loc or {}
-
-ns.Loc.enUS = {
+ns.Locale.Register("enUS", {
     ICON_TIP = "Left-click: settings | Right-click: menu",
 
     NOTE_CLOCK = "Clock HUD: time (with optional short prefix), with date and weekday to the right. Drag to move; use Scale to resize.",
@@ -36,14 +34,6 @@ ns.Loc.enUS = {
     SRC_LOCAL = "Local time",
     OPT_MERIDIEM = "AM/PM Format",
     MERIDIEM_INTERNATIONAL = "International (AM/PM)",
-    MERIDIEM_CHINESE = "Chinese periods (凌晨/上午/...)",
-    LABEL_USE_TRADITIONAL_TIME = "Use Traditional Chinese Time",
-    CONFIRM_TRADITIONAL_TIME = "Non-CJK clients may lack the required Chinese glyphs; the shichen/ke labels could render as tofu. Enable Traditional Chinese Time anyway?",
-    CONFIRM_TRADITIONAL_YES = "Enable anyway",
-    CONFIRM_TRADITIONAL_NO = "Cancel",
-    CN_PERIOD_LABELS = "凌晨,早晨,上午,中午,下午,傍晚,晚上",
-    LABEL_FORCE_CHINESE_MERIDIEM = "Force Chinese format",
-    NOTE_FORCE_CHINESE_MERIDIEM = "Chinese period labels need glyphs missing on non-CJK clients. Turn on the switch below to use them (may render as tofu).",
 
     OPT_DATEMODE = "Date Panel",
     DATE_NONE = "Hidden",
@@ -56,8 +46,6 @@ ns.Loc.enUS = {
     DATE_STYLE_US = "US",
     DATE_STYLE_UK = "UK",
     OPT_WEEKDAY_STYLE = "Weekday Text",
-    WEEKDAY_LOCAL_FULL = "Local · Full",
-    WEEKDAY_LOCAL_SHORT = "Local · Short",
     WEEKDAY_EN_FULL = "English · Full",
     WEEKDAY_EN_SHORT = "English · Short",
     LABEL_USE_CLASS_COLOR = "Use Class Color",
@@ -96,4 +84,6 @@ ns.Loc.enUS = {
     OPT_ICON_MODE = "Faction icon",
     ICON_ALWAYS = "Always show",
     ICON_HOVER = "Show on hover",
-}
+    WEEKDAY_LOCAL_FULL = "Local · Full",
+    WEEKDAY_LOCAL_SHORT = "Local · Short",
+})
