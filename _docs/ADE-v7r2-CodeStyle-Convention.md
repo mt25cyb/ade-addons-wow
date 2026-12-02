@@ -32,6 +32,14 @@
 - 宿主 `Libs\embeds.xml` 严格按依赖顺序逐行加载，TOC 只保留 `Libs\embeds.xml` 一行：常量 → 状态/路径 → 布局原语 → 控件工厂 → 组合布局 → 宿主业务。
 - 每个碎片文件必须能单独复制使用，不依赖"某个大文件已加载"的隐含前提（依赖必须在文件头注释与 TOC 顺序中写明）。
 
+## 三.5、多语言 API（adeUtilKit/Locale.lua）
+
+- 共享碎片 `Locale.lua` 提供 `Locale.Register(locale, entries)` 与 `Locale.Pick()`。
+- **语言文件必须通过 API 注册**：`ns.Locale.Register("zhCN", { KEY = "文案", ... })`，禁止直接写 `ns.L` 或 `ns.Loc` 表（后者会被后加载语言覆盖，导致永远显示最后一种语言）。
+- `InitDB.lua` 用 `ns.L = ns.Locale.Pick()` 选定当前语言表；`Pick()` 返回表引用而非拷贝，扩展子插件后注册的键对已取到的 `ns.L` 同步可见。
+- TOC 加载顺序必须是 `Libs\embeds.xml` → `Locales\*` → `InitDB.lua` → 业务模块，保证 API 先于语言文件可用。
+- 主插件与扩展子插件共用同一 `ns.Locale` 注册表；按 v7r2 碎片化方向，本 API 是单拷碎片，复制到新插件时改顶部 `ns` 绑定即可。
+
 ## 四、版本四件套
 
 沿用 ADE 约定：`.toc` 的 `## Version:`、CHANGELOG、README、开发计划四者版本号严格一致，格式 `v7-r002-bXXX`。首个插件 `adeTimePanel` 为 `v7-r002-b001`。

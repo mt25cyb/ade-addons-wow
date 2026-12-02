@@ -1,0 +1,147 @@
+# adeTimePanel_CNStyle 开发计划（中式风格扩展子插件）
+
+> 状态：**C1–C4 已执行（2026-12-03）**，待进游戏验证。
+> 目标：把三项中式时间格式从 `adeTimePanel` 剥离为独立扩展子插件；主插件可独立运行且不含中式能力，子插件加载后才恢复。
+> 一切结论基于真实代码，行号格式 `起始行:结束行:文件`。主插件当前基线 `v7-r002-b006`。
+
+## 〇、用户已确认的四项决策（2026-12-03）
+
+| 决策点 | 结论 |
+|---|---|
+| 存档 | **复用主插件 `ADEDB_TIMEPANEL.settings`**；主插件保留 4 个默认值但不读，旧档设置不丢 |
+| 设置项 | **在主插件原选项位置留下接口**，子插件加载时接入，保持单一设置窗 |
+| 中文星期 | 主插件保留 `LOCAL_FULL`（走暴雪 `_G.CALENDAR_WEEKDAY_NAMES`）+ `EN_FULL`/`EN_SHORT`；删除硬编码「周日/周一」表与 `LOCAL_SHORT` 选项 |
+| 扩展点 | **专用 `RegisterCNStyle`**，不做通用扩展框架 |
+
+农历（如「五月初一」）：**列入本计划待办，暂不开发**。
+
+## 一、三项功能的真实落点
+
+### 1.1 中国传统计时法
+
+| 层 | 位置 |
+|---|---|
+| 实现 | `Modules/TimeFormat/Meridiem.lua:71-72`（`SHICHEN_LABELS`/`KE_LABELS`）、`:75-85`（`TraditionalParts`）、`:87-90`（`Traditional`） |
+| 聚合 | `Modules/TimeFormat.lua:16-17`（`TF.TraditionalParts`/`TF.Traditional`） |
+| 消费 | `Modules/Clock.lua:63`（`useTrad` 判定）、`:67-76`（主时间三段 + `normalTime` 常规时间行） |
+| 设置 | `Settings.lua:55-68`（`TRAD_CONFIRM` 弹窗）、`:119-127`（开关） |
+| 存档 | `InitDB.lua:34`（`useTraditionalTime = false`） |
+| 本地化 | `LABEL_USE_TRADITIONAL_TIME`、`CONFIRM_TRADITIONAL_TIME`、`CONFIRM_TRADITIONAL_YES`、`CONFIRM_TRADITIONAL_NO`（三语各 4 键） |
+
+### 1.2 AM/PM 中文格式
+
+| 层 | 位置 |
+|---|---|
+| 实现 | `Modules/TimeFormat/Meridiem.lua:11-15`（`SEASON_BOUNDS`）、`:17`（`ChineseSeason`）、`:21-27`（`Labels`）、`:36-38`（`IsCJKLocale`）、`:40-42`（`CanUseChinese`）、`:44-47`（`EffectiveStyle`）、`:49-62`（`Format` 的 `CHINESE` 分支）、`:64-69`（`Styles` 的 `CHINESE` 项） |
+| 聚合 | `Modules/TimeFormat.lua:10-15`（6 个函数） |
+| 消费 | `Modules/Clock.lua:89-91`（`EffectiveStyle` + `Format`） |
+| 设置 | `Settings.lua:130-136`（`meridiemStyle` 下拉）、`:155-157`（`forceChineseMeridiem` 开关，仅非 CJK 客户端） |
+| 存档 | `InitDB.lua:43-44`（`meridiemStyle`、`forceChineseMeridiem`） |
+| 本地化 | `MERIDIEM_CHINESE`、`CN_PERIOD_LABELS`、`LABEL_FORCE_CHINESE_MERIDIEM`、`NOTE_FORCE_CHINESE_MERIDIEM`（三语各 4 键） |
+
+### 1.3 中文星期文本
+
+| 层 | 位置 |
+|---|---|
+| 实现 | `Modules/TimeFormat/DateTime.lua:16-23`（`LOCAL_WEEKDAYS_FULL`/`LOCAL_WEEKDAYS_SHORT` 的 zhCN/zhTW 硬编码表）、`:70-85`（`FormatWeekday` 的 LOCAL 分支） |
+| 聚合 | `Modules/TimeFormat.lua:21`（`TF.FormatWeekday`） |
+| 消费 | `Modules/Clock.lua:84`（`FormatWeekday(s.weekdayStyle)`） |
+| 设置 | `Settings.lua:33-37`（`WeekdayStyleItems`）、`:146-149`（下拉） |
+| 存档 | `InitDB.lua:49`（`weekdayStyle = "LOCAL_SHORT"`） |
+| 本地化 | `WEEKDAY_LOCAL_FULL`、`WEEKDAY_LOCAL_SHORT`（三语各 2 键） |
+
+## 二、主插件 `adeTimePanel` 改动清单
+
+1. **`Modules/TimeFormat/Meridiem.lua`**：删除 §1.1/§1.2 全部中式实现，只保留 `Format` 的 AM/PM 分支与 `Styles` 的 `INTERNATIONAL` 项。
+2. **`Modules/TimeFormat/DateTime.lua`**：删除 `LOCAL_WEEKDAYS_FULL/SHORT` 硬编码表；`FormatWeekday` 的 `LOCAL_FULL` 走 `_G.CALENDAR_WEEKDAY_NAMES`，删除 `LOCAL_SHORT` 分支。
+3. **`Modules/TimeFormat.lua`**：保留聚合入口，新增 `TF.RegisterCNStyle(style)` 与 `TF.CNStyle` 槽位（见 §三）。
+4. **`Modules/Clock.lua`**：`:63` 的 `useTrad` 加 `ns.TimeFormat.CNStyle ~= nil` 条件；`:67-76` 分支保留但只在子插件注册后可达；`:89-91` 保持调用 `EffectiveStyle`/`Format`（由注册覆盖）。
+5. **`Settings.lua`**：删除 `TRAD_CONFIRM` 弹窗（`:55-68`）、三个中式选项（`:119-127`、`:130-136` 的 CHINESE 项、`:155-157`），改为调用 §四 的扩展槽渲染；`WeekdayStyleItems` 只留 3 项。
+6. **`InitDB.lua`**：保留 4 个默认值（见决策 1），不动。
+7. **`Locales/*.lua`**：删除 §1 表列的 10 个中式键（三语同步），保留 `LABEL_USE_TRADITIONAL_TIME` 等键移至子插件。
+8. **版本四件套**：bump `v7-r002-b007`。
+
+## 三、扩展点 API（`ns.TimeFormat.RegisterCNStyle`）
+
+项目自定义 API，基于现有 `ns.TimeFormat` 聚合模式（`Modules/TimeFormat.lua:8-21`），非暴雪 API。
+
+```lua
+-- 子插件调用一次；style 为能力表，字段全部可选
+ns.TimeFormat.RegisterCNStyle({
+    TraditionalParts = fn(h, m) -> shichen, ke,
+    Traditional      = fn(h, m) -> "戌时:七刻",
+    ChineseSeason    = fn() -> "MID"|"SUMMER"|"WINTER",
+    IsCJKLocale      = fn() -> bool,
+    CanUseChinese    = fn(force) -> bool,
+    EffectiveStyle   = fn(style, force) -> style,
+    Format           = fn(h, m, style) -> "凌晨"|"AM"|...,
+    Styles           = fn() -> { {value="CHINESE", text=...}, ... },
+    WeekdayLocal     = fn() -> { [locale] = { 7 个中文星期 } },
+})
+```
+
+主插件行为：
+- 注册后把上述函数覆盖到 `TF.*`（供 `Clock.lua` 现有调用点无感使用），并置 `TF.CNStyle = style`。
+- 未注册时 `TF.CNStyle = nil`，所有中式逻辑不可达；`Format` 只返回 `AM/PM`，`Styles` 只有 `INTERNATIONAL`。
+- 只接受首次注册（后续注册忽略），避免多副本互相覆盖。
+
+## 四、设置项扩展槽（保持单一设置窗）
+
+在 `Settings.lua` 的三个原位置放槽位，子插件通过 `S.RegisterRows(slot, builder)` 注入行：
+
+| 槽位 | 原位置 | 注入内容 |
+|---|---|---|
+| `traditional` | 原 `:119-127` | 「使用中国传统计时法」开关 + 非 CJK 确认弹窗 |
+| `meridiem` | 原 `:130-136` | `meridiemStyle` 增加 `CHINESE` 项 + `forceChineseMeridiem` 开关 |
+| `weekday` | 原 `:146-149` | `weekdayStyle` 增加 `LOCAL_FULL`/`LOCAL_SHORT`（中文表） |
+
+主插件 `S.BuildRows()` 在槽位处遍历已注册 builder 并调用，未注册时该位置不产生任何行。
+
+## 五、子插件 `adeTimePanel_CNStyle/` 结构
+
+```
+adeTimePanel_CNStyle/
+├── adeTimePanel_CNStyle.toc     ## Dependencies: adeTimePanel；Locale 三语
+├── Core.lua                     加载期调用 RegisterCNStyle + RegisterRows
+├── Modules/
+│   ├── TraditionalTime.lua      时辰/刻（从 Meridiem.lua:71-90 原样迁入）
+│   ├── ChineseMeridiem.lua      时段/季节（从 Meridiem.lua:11-69 原样迁入）
+│   └── ChineseWeekday.lua       中文星期表（从 DateTime.lua:16-23 原样迁入）
+├── Locales/{enUS,zhCN,zhTW}.lua 只放中式文案
+├── README.md / CHANGELOG.md
+```
+
+- 首个版本 `v7-r002-b002`，与 `adeMapMark_Portal` 一样用 `## Dependencies: adeTimePanel` 依附主插件。
+- 无任何 `Libs/`、`assets/`：全部逻辑复用主插件的 `adeUtilKit` 碎片与暴雪原生 API。
+- 加载期通过 `ns.TimeFormat.RegisterCNStyle` 与 `S.RegisterRows` 接入；主插件未加载时 TOC 依赖保证不会单独运行。
+
+## 六、阶段划分
+
+| 阶段 | 内容 | 验收 |
+|---|---|---|
+| C1 | 主插件删中式实现 + 加 `RegisterCNStyle` 与设置槽，保留 4 个存档键 | 主插件独立运行无中式选项；`CNStyle=nil`；三语键无中式残留 |
+| C2 | 建 `adeTimePanel_CNStyle` 骨架 + 三个模块 + 三语文件 | 子插件加载后 `CNStyle` 非 nil，三个设置槽出现行 |
+| C3 | 逐项功能对接（传统计时/中文时段/中文星期） | 加载子插件后三项能力与剥离前逐字一致 |
+| C4 | 四件套同步、全仓检索旧实现零残留、进游戏验证清单 | 版本一致；主/子插件分别加载行为正确 |
+
+## 七、验收清单（进游戏复核）
+
+1. **只加载主插件**：设置窗无「中国传统计时法」「中文格式」「强制使用中文格式」「本地语言·缩写」；主时间恒为 HH:MM，AM/PM 恒为国际格式，星期为英文或暴雪本地化全称。
+2. **同时加载子插件**：三项选项在原位置恢复；开启传统计时显示「戌时:七刻」且常规时间行在下方；中文时段按季节边界；中文星期「周一/星期二」正确。
+3. **存档**：在加载子插件时设置的三个开关，重载后仍生效（复用 `ADEDB_TIMEPANEL.settings`）。
+4. **卸载子插件**：主插件仍能独立运行，旧存档值不导致报错。
+5. **非 CJK 客户端**：`forceChineseMeridiem` 提示与确认弹窗行为与剥离前一致（由子插件注册后提供）。
+
+## 八、待办：农历日期（列入计划，暂不开发）
+
+- 目标：`dayFormat` 支持农历显示（如「五月初一」）。
+- 依赖：需要一个农历换算数据源（暴雪 API 是否有现成接口待查证，禁止臆造）。
+- 接入方式：通过 `RegisterCNStyle` 增加 `LunarDate` 字段，主插件 `FormatDateText` 预留调用点。
+- 本轮**不实现、不占位代码**，仅在此记录。
+
+## 九、相关文档
+
+- 主插件计划：`_docs/plans/ADEv7-adeTimePanel-dev-plan.md`
+- v7r2 公约：`_docs/ADE-v7r2-CodeStyle-Convention.md`
+- 共享库权威：`!adeUtilKit/README.md`
+- 子插件依附范式：`_backup/ADEv6-2026-12-01/adeMapMark_Portal/adeMapMark_Portal.toc:13`（`## Dependencies: adeMapMark`）
