@@ -314,7 +314,7 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
 - 规模：2391 条译文（2078 note/label + 127 动态拼接/函数片段 + 54 分组显示名 + 107 界面文本 + 25 Directions AceLocale）。简体参考 Zarillion 命中 227 条；繁体由简体经 OpenCC `s2twp` 转换并优先采用 Zarillion 繁体参考 64 条，术语写入 `wow_dict`（id 94236–94242）。实机反馈后已补含撇号/前导空格的 6 条界面文本、54 条 `ns.groups` 分组名，将裸 `GROUP` 全局文本改为 `L["Group"]`＝分组；Directions 8 条硬编码设置文本已包 `L[...]` 并汉化；`GLYPHS` 全局文本改为 `L["Skyriding Glyphs"]`＝驭空术魔符／天空騎術雕紋；`BAG_FILTER_JUNK` 全局文本改为 `L["Junk"]`＝杂物／雜物；函数返回与字符串拼接的 127 条动态片段已纳入主档并在构建时按 key 包裹，运行时上色与拼接结构保留。
 - 工具链：`_kemayo_extract.py` / `_kemayo_zhTW.py` / `_kemayo_build.py` / `_kemayo_verify.py` 均在 `wow_Locales_zhCN/Kemayo_HandyNotes/_tools/`；详细命令、安装步骤、存疑译文与重装流程见该目录 `_README.md`，开发计划见 `_Locales_Kemayo_HandyNotes-DevPlan.md`。
 - 校验：12 插件简繁主档齐平、567 个成果文件 Lua 语法通过、构建幂等差异 0、源快照哈希 504 条一致。实机报错暴露 F3 `handler.xml` 漏登记 `locale.lua`，已修复并加入校验器。镜像未安装这些插件，未登记 `zhcn_*` 三脚本，也未做游戏内 `/reload` 验证。
-- 上游反馈（不含 Directions）：`Kemayo_HandyNotes/_feedback/` 已生成 F1/F2/F3 三个按 handler 机制分组的「仅改动文件 + diff」zip、英文反馈稿与中文备忘稿；不用 PR，按备忘稿通过 GitHub/CurseForge issue 附件发送。
+- 上游反馈（不含 Directions）：`Kemayo_HandyNotes/_feedback/` 的 F1/F2/F3 三个按 handler 机制分组的「仅改动文件 + diff」zip 已于 2026-12-01 通过 GitHub/CurseForge issue 附件发送完毕（本地 zip 已清理）；英文反馈稿与中文备忘稿保留为发送记录，不用 PR。
 
 ### MinimalArchaeology（A-①：AceLocale，文件存在但译文残缺）
 

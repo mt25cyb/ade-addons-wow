@@ -67,15 +67,38 @@ Kemayo_HandyNotes/
 
 每个成果目录都是完整插件，直接复制 `plugins/<AddonName>/` 到游戏 `Interface/AddOns/` 对应目录即可。所有插件依赖核心 `HandyNotes`（上游 TOC 的 `RequiredDeps: HandyNotes`）。中文客户端自动加载 zhCN，繁体客户端自动加载 zhTW；英文客户端因语言守卫不加载这些文件，仍显示英文。
 
-## 上游反馈包（不含 Directions）
+## 上游反馈包（不含 Directions）— 已发送
+
+> 状态：三个 zip 已于 2026-12-01 发送完毕。本地 zip 文件已清理，以下保留发送记录（含各包的变更文件数）；两份反馈稿正文维持发送时的原文，不再改动。
+
+### GitHub 仓库对照（2026-12-01 核对）
+
+获取方式：CurseForge 项目页 `Details → Links → Source` 即作者填写的仓库直链。仓库名常与插件目录名不一致，按插件目录名拼 GitHub 地址会 404（例如 `HandyNotes_MidnightTreasures` 对应 `kemayo/wow-handynotes-midnight`）。
+
+| 插件 | CurseForge Project ID | GitHub 仓库 |
+|---|---:|---|
+| `HandyNotes_BattleForAzerothTreasures` | 297435 | `https://github.com/kemayo/wow-handynotes-battleforazerothtreasures` |
+| `HandyNotes_BurningCrusade` | 706498 | `https://github.com/kemayo/wow-handynotes-burningcrusade` |
+| `HandyNotes_ClassicCataclysm` | 1482987 | `https://github.com/kemayo/wow-handynotes-classiccataclysm` |
+| `HandyNotes_Directions` | 14155 | `https://github.com/kemayo/wow-handynotes-directions` |
+| `HandyNotes_DragonflightTreasures` | 615651 | `https://github.com/kemayo/wow-handynotes-dragonflight` |
+| `HandyNotes_LegionTreasures` | 96500 | `https://github.com/kemayo/wow-handynotes-legiontreasures` |
+| `HandyNotes_MidnightTreasures` | 934070 | `https://github.com/kemayo/wow-handynotes-midnight` |
+| `HandyNotes_MistsOfPandariaTreasures` | 45644 | `https://github.com/kemayo/wow-handynotes-lostandfound` |
+| `HandyNotes_ShadowlandsTreasures` | 422412 | `https://github.com/kemayo/wow-handynotes-shadowlandstreasures` |
+| `HandyNotes_TreasureHunter` | 86342 | `https://github.com/kemayo/wow-handynotes-treasurehunter` |
+| `HandyNotes_WarWithin` | 934069 | `https://github.com/kemayo/wow-handynotes-warwithin` |
+| `HandyNotes_WrathOfTheLichKing` | 678106 | `https://github.com/kemayo/wow-handynotes-wrath` |
+
+共享 handler 仓库：`https://github.com/kemayo/wow-handynotes-handler`（其 `wiki/Translation` 即 `Kemayo_Addons_Contributing_Translations.md` 的来源）。按该文档 `93-100` 行，PR 需分流：界面文本提到 handler 仓库，点位 note/label 提到各插件仓库。`HandyNotes_Directions` 本轮未纳入已发反馈包，此处地址仅备查。
 
 `_feedback/` 保存按 handler 机制分组的反馈材料：
 
 - `Feedback_to_Kemayo_en.md`：对外英文反馈稿，含分族说明、全局字符串修正原因和无 PR 反馈建议。
 - `反馈给Kemayo_中文.md`：中文备忘，含傻瓜式发送步骤与 CurseForge 项目 ID。
-- `Kemayo_zhCN_zhTW_feedback_F1_new_handler.zip`（27 个变更文件）。
-- `Kemayo_zhCN_zhTW_feedback_F2_systems_handler.zip`（56 个变更文件）。
-- `Kemayo_zhCN_zhTW_feedback_F3_legacy_flat_handler.zip`（113 个变更文件）。
+- `Kemayo_zhCN_zhTW_feedback_F1_new_handler.zip`（27 个变更文件，已发送）。
+- `Kemayo_zhCN_zhTW_feedback_F2_systems_handler.zip`（56 个变更文件，已发送）。
+- `Kemayo_zhCN_zhTW_feedback_F3_legacy_flat_handler.zip`（113 个变更文件，已发送）。
 
 每个 zip 只含 `changed/<AddonName>/...` 与 `patches/<AddonName>.patch`，不发送整插件，便于作者 review 和合并。
 
