@@ -1,0 +1,20 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/" xsi:schemaLocation="http://www.blizzard.com/wow/ui/ ..\FrameXML\UI.xsd">
+  <!-- adeUtilKit 全集清单（源码权威）；宿主插件只复制实际使用的碎片到自身 Libs\adeUtilKit\。 -->
+  <Script file="Color.lua"/>
+  <Script file="FramePosition.lua"/>
+  <Script file="MergeDefaults.lua"/>
+  <Script file="Metadata.lua"/>
+  <Script file="TimeTooltip.lua"/>
+  <Script file="SettingsUI\Constants.lua"/>
+  <Script file="SettingsUI\Path.lua"/>
+  <Script file="SettingsUI\Label.lua"/>
+  <Script file="SettingsUI\Row.lua"/>
+  <Script file="SettingsUI\Format.lua"/>
+  <Script file="Widgets\Checkbox.lua"/>
+  <Script file="Widgets\ColorPicker.lua"/>
+  <Script file="Widgets\ColorSwatch.lua"/>
+  <Script file="Widgets\Dropdown.lua"/>
+  <Script file="Widgets\Range.lua"/>
+  <Script file="Widgets\Button.lua"/>
+  <Script file="Widgets\SideBySide.lua"/>
+</Ui>
