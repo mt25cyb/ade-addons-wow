@@ -75,4 +75,4 @@ z-ref_*/*
 __pycache__/
 _tools/wow_dict/temp/
 
-wow_Locales_zhCN/Kemayo_HandyNotes/_feedback/
+_feedback/
