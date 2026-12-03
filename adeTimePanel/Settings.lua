@@ -6,7 +6,6 @@ local ns = _G.ADE_TimePanel or {}
 _G.ADE_TimePanel = ns
 local S = ns.SettingsUI
 local L = ns.L or {}
-local WIN_W, WIN_H = S.WIN_W, S.WIN_H
 
 local P = S.P
 local ReadPath = S.ReadPath
@@ -111,19 +110,26 @@ function S.BuildRows()
     end
 
     S.Subheading(L.SUBH_CONTENT)
-    -- 「显示时钟」与「阵营图标显示」同行并列。
+    -- 「显示时钟 / 阵营图标显示 / 小地图图标」三项同行（1:1:2）。
     local function ApplyIcon()
         if ns.UI_FactionIcon and ns.UI_FactionIcon.Apply then ns.UI_FactionIcon.Apply() end
+        if ns.UI_MinimapIcon and ns.UI_MinimapIcon.Apply then ns.UI_MinimapIcon.Apply() end
         if ns.Clock then ns.Clock.ApplyAll() end
         ns.RefreshSettings()
     end
     S.SideBySide({
         { kind = "Toggle", key = "shown", label = L.LABEL_SHOWN },
+        { kind = "Toggle", key = "minimapEnabled", label = L.LABEL_MINIMAP_ICON,
+          set = function(v)
+              WritePath("minimapEnabled", v)
+              if ns.UI_MinimapIcon and ns.UI_MinimapIcon.Apply then ns.UI_MinimapIcon.Apply() end
+              ns.RefreshSettings()
+          end },
         { kind = "Select", key = "icon.mode", label = L.OPT_ICON_MODE,
           get = function() return (P().icon and P().icon.mode) or "ALWAYS" end,
           set = function(value) WritePath("icon.mode", value); ApplyIcon() end,
           items = Items({ ALWAYS = L.ICON_ALWAYS, HOVER = L.ICON_HOVER }) },
-    }, { 1, 1 })
+    }, { 1, 1, 2 })
     RenderSlot("traditional")
     S.SideBySide({
         { kind = "Select", key = "timeSource", label = L.OPT_TIMESOURCE,
@@ -194,95 +200,32 @@ function S.BuildRows()
     FontRows("font.prefix", function() return P().showPrefix ~= true end, true)
 end
 
-local function Layout()
-    -- content 必须有真实宽度：行 RIGHT 锚到 content，宽为 1 会把标签压竖排。
-    -- scroll 锚点 +4/-28，ScrollBar 在右缘外侧 scrollBarX=8 → 内缘约 frame-20；
-    -- content 是 scrollChild（左缘 frame+4），故 contentW = 720-28 = 692。
-    S.content:SetWidth(WIN_W - 28)
-    local y = -8
-    for _, row in ipairs(S.rows) do
-        row:SetPoint("TOPLEFT", S.content, "TOPLEFT", 0, y)
-        row:SetPoint("RIGHT", S.content, "RIGHT", 0)
-        y = y - row:GetHeight() - 4
-    end
-    S.content:SetHeight(math.max(1, -y + 8))
-end
+-- ============ 窗口：统一走 adeUtilKit/SettingsUI/Window 碎片 ============
+local win
 
-local function Build()
-    if S.built then return end
-    S.built = true
-    local frame = CreateFrame("Frame", "AdeTimePanelSettings", UIParent, "BackdropTemplate")
-    S.frame = frame
-    frame:SetSize(WIN_W, WIN_H)
-    frame:SetPoint("CENTER")
-    frame:SetFrameStrata("DIALOG")
-    frame:SetBackdrop({
-        bgFile = "Interface\\Buttons\\WHITE8X8",
-        edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
-        tile = true, tileSize = 16, edgeSize = 12,
-        insets = { left = 4, right = 4, top = 4, bottom = 4 },
+local function EnsureWindow()
+    if win then return end
+    win = S.Window.Create({
+        name = "AdeTimePanelSettings",
+        addonName = addonName,
+        -- 单页：不传 pages，Window 碎片按统一规则上移内容区（TITLE_H + 6）。
+        -- BuildRows 必须走 onPageChange：SelectPage 会先清空 S.rows，onBuild 建的行会被清掉。
+        onPageChange = function() S.BuildRows() end,
+        onDragStart = function(self) ns.FramePosition.BeginDrag(self) end,
+        onDragStop = function(self) ns.FramePosition.FinishDrag(self) end,
     })
-    frame:SetBackdropColor(0.08, 0.08, 0.08, 0.8)
-    frame:SetMovable(true)
-    frame:EnableMouse(true)
-    frame:RegisterForDrag("LeftButton")
-    frame:SetScript("OnDragStart", function(self) ns.FramePosition.BeginDrag(self) end)
-    frame:SetScript("OnDragStop", function(self) ns.FramePosition.FinishDrag(self) end)
-
-    -- 标题行背景：叠加在主面板上，故 alpha 取 0.4（原 0.8 叠加后过深）。
-    local titleBar = frame:CreateTexture(nil, "BACKGROUND")
-    titleBar:SetTexture("Interface\\Buttons\\WHITE8X8")
-    titleBar:SetVertexColor(0.03, 0.03, 0.03, 0.4)
-    titleBar:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -4)
-    titleBar:SetPoint("BOTTOMRIGHT", frame, "TOPRIGHT", -4, -30)
-
-    -- 标题 = <插件图标><插件名称>，元数据拼装走 adeUtilKit/Metadata。
-    local iconText, metaTitle = ns.Metadata.Title(addonName)
-    local title = frame:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
-    title:SetPoint("LEFT", titleBar, "LEFT", 4, 0)
-    title:SetText(iconText .. metaTitle)
-
-    local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
-    close:SetPoint("RIGHT", titleBar, "RIGHT", 0, 0)
-    close:SetScript("OnClick", function() frame:Hide() end)
-
-    local scroll = CreateFrame("ScrollFrame", nil, frame, "ScrollFrameTemplate", {
-        scrollBarX = 8, scrollBarTopY = -2, scrollBarBottomY = 4,
-        scrollBarHideIfUnscrollable = true,
-    })
-    S.scroll = scroll
-    scroll:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -36)
-    scroll:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -28, 12)
-    ScrollUtil.InitScrollFrameWithScrollBar(scroll, scroll.ScrollBar)
-    local content = CreateFrame("Frame", nil, scroll)
-    S.content = content
-    content:SetSize(1, 1)
-    scroll:SetScrollChild(content)
-
-    S.BuildRows()
-    Layout()
-    frame:Hide()
-    tinsert(UISpecialFrames, frame:GetName())
 end
 
 function ns.RefreshSettings()
-    if not S.built then return end
-    for _, row in ipairs(S.rows) do
-        for _, fn in ipairs(row.Refreshes or {}) do fn() end
-    end
+    if win then win:Refresh() end
 end
 
 function ns.ToggleSettings()
     if not ns.db then ns:Init() end
-    Build()
-    if S.frame:IsShown() then
-        S.frame:Hide()
-    else
-        ns.RefreshSettings()
-        S.frame:Show()
-    end
+    EnsureWindow()
+    win:Toggle()
 end
 
 function ns.GetSettingsFrame()
-    return S.frame
+    return win and win:GetFrame()
 end

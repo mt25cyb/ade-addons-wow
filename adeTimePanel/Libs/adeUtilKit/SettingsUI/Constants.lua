@@ -12,7 +12,7 @@ S.NOTE_H = 32
 S.SLIDER_H = 44
 S.LEFT = 16
 S.RIGHT = 16
-S.WIN_W, S.WIN_H = 720, 560
+S.WIN_W, S.WIN_H = 720, 600
 
 -- 模块状态：Build() 时初始化 frame/scroll/content，BuildRows() 重置 rows。
 S.frame, S.scroll, S.content = nil, nil, nil

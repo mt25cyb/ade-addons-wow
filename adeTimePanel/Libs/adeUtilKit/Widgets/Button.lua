@@ -26,7 +26,7 @@ function S.ExecuteRow(specs)
     local row = AddRow(ROW_H)
     local n = #specs
     local gap = 16
-    local avail = (WIN_W - 28) - LEFT - RIGHT * 2
+    local avail = (WIN_W - 28) - LEFT - RIGHT
     local btnW = math.floor((avail - gap * (n - 1)) / n)
     local x = LEFT
     for _, spec in ipairs(specs) do

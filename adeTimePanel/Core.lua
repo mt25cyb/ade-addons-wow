@@ -39,6 +39,7 @@ function ns.ResetAllSettings()
     ns.db.settings = DeepCopy(ns.defaults and ns.defaults.settings or {})
     if ns.Clock and ns.Clock.ApplyAll then ns.Clock.ApplyAll() end
     if ns.UI_FactionIcon and ns.UI_FactionIcon.Apply then ns.UI_FactionIcon.Apply() end
+    if ns.UI_MinimapIcon and ns.UI_MinimapIcon.Apply then ns.UI_MinimapIcon.Apply() end
     ns.RefreshSettings()
 end
 
@@ -49,6 +50,7 @@ function ns:Init()
     EnsureSettings()
     ns.Clock.Init()
     ns.UI_FactionIcon.Build()
+    if ns.UI_MinimapIcon then ns.UI_MinimapIcon.Build() end
     -- 图标 Build 后重排一次，Clock 才能预留图标宽度（adeTimerHUD/TimerUI.lua:84 同款）
     ns.Clock.ApplyAll()
 end
@@ -63,6 +65,7 @@ events:SetScript("OnEvent", function(self, event, name)
         -- 进入世界后字体度量/屏幕尺寸稳定，重排一次
         if ns.Clock and ns.Clock.ApplyAll then ns.Clock.ApplyAll() end
         if ns.UI_FactionIcon and ns.UI_FactionIcon.Apply then ns.UI_FactionIcon.Apply() end
+        if ns.UI_MinimapIcon and ns.UI_MinimapIcon.Apply then ns.UI_MinimapIcon.Apply() end
     end
 end)
 events:RegisterEvent("ADDON_LOADED")

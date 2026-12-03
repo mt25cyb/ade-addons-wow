@@ -7,6 +7,7 @@ ns.Locale.Register("zhTW", {
 
     NOTE_CLOCK = "螢幕時鐘：時間（可選縮寫前綴），右側為日期與星期；拖曳面板可移動，縮放比例控制大小。",
 
+    LABEL_MINIMAP_ICON = "小地圖圖示",
     LABEL_SHOWN = "顯示時鐘",
     LABEL_ICON_HOVER = "滑鼠指向時顯示陣營圖示",
     LABEL_USE24 = "24 小時制",

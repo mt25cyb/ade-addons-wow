@@ -11,6 +11,9 @@ _G.ADE_TimePanel = ns
 local ICON_SIZE = 28
 local icon, iconTex, iconHighlight
 
+local M = {}
+ns.UI_FactionIcon = M
+
 local function Settings()
     return ns.db and ns.db.settings or nil
 end
@@ -38,7 +41,7 @@ end
 
 --- 右键菜单：暴雪原生菜单系统（Blizzard_Menu/MenuUtil.lua:151 CreateContextMenu）。
 --- 时钟面板相关项：锁定时间面板、打开设置、关闭；不含 adeTimerHUD 的记录/其它面板入口。
-local function OpenContextMenu(owner)
+function M.OpenContextMenu(owner)
     local L = ns.L or {}
     MenuUtil.CreateContextMenu(owner, function(_, root)
         root:CreateTitle(L.MENU_TITLE or "Time Panel")
@@ -79,22 +82,27 @@ local function Build()
     icon:RegisterForClicks("LeftButtonUp", "RightButtonUp")
     icon:SetScript("OnClick", function(self, button)
         if button == "RightButton" then
-            OpenContextMenu(self)
+            M.OpenContextMenu(self)
         elseif ns.ToggleSettings then
             ns.ToggleSettings()
         end
     end)
+--- 共用 tooltip：小地图图标也复用同一套（左键说明 + 时间数据）。
+function M.ShowTooltip(owner, anchor)
+    GameTooltip:SetOwner(owner, anchor or "ANCHOR_LEFT")
+    GameTooltip:AddLine(ns.L and ns.L.ICON_TIP or "Left-click: settings | Right-click: menu")
+    -- 时间数据 tooltip：服务器/本地时间（自 EnhanceQoL Stream_Time 移植，排除副本与重置行）。
+    local s = Settings() or {}
+    if ns.TimeTooltip and ns.TimeTooltip.Append then
+        ns.TimeTooltip.Append(owner, { use24 = s.use24 == true, showSeconds = false })
+    end
+    GameTooltip:Show()
+end
+
     icon:SetScript("OnEnter", function()
         icon.__hovered = true
         RefreshIconVisual()
-        GameTooltip:SetOwner(icon, "ANCHOR_LEFT")
-        GameTooltip:AddLine(ns.L and ns.L.ICON_TIP or "Left-click: settings | Right-click: menu")
-        -- 时间数据 tooltip：服务器/本地时间（自 EnhanceQoL Stream_Time 移植，排除副本与重置行）。
-        local s = Settings() or {}
-        if ns.TimeTooltip and ns.TimeTooltip.Append then
-            ns.TimeTooltip.Append(icon, { use24 = s.use24 == true, showSeconds = false })
-        end
-        GameTooltip:Show()
+        M.ShowTooltip(icon, "ANCHOR_LEFT")
     end)
     icon:SetScript("OnLeave", function()
         icon.__hovered = false
@@ -105,12 +113,10 @@ local function Build()
     RefreshIconVisual()
 end
 
-local M = {}
 M.Build = Build
 function M.Apply()
     if not icon then return end
     UpdateAtlas()
     RefreshIconVisual()
 end
-ns.UI_FactionIcon = M
 return M

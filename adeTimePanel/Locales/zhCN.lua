@@ -7,6 +7,7 @@ ns.Locale.Register("zhCN", {
 
     NOTE_CLOCK = "屏幕时钟：时间（可选缩写前缀），右侧为日期与星期；拖动面板可移动，缩放比例控制大小。",
 
+    LABEL_MINIMAP_ICON = "小地图图标",
     LABEL_SHOWN = "显示时钟",
     LABEL_ICON_HOVER = "鼠标指向时显示阵营图标",
     LABEL_USE24 = "24 小时制",

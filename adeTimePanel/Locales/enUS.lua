@@ -7,6 +7,7 @@ ns.Locale.Register("enUS", {
 
     NOTE_CLOCK = "Clock HUD: time (with optional short prefix), with date and weekday to the right. Drag to move; use Scale to resize.",
 
+    LABEL_MINIMAP_ICON = "Minimap icon",
     LABEL_SHOWN = "Show clock",
     LABEL_ICON_HOVER = "Show faction icon on hover",
     LABEL_USE24 = "24-hour clock",

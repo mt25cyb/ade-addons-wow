@@ -58,6 +58,74 @@
 
 ## 四、完成记录
 
+### v7-r002-b023 - 2026-12-03（小地图图标冗余清理）
+
+**前提**：用户确认「重载后图标仍显示」根因是安装了 HidingBar 强制显示，未装时功能正常；b022 的 getter 改动本身无害且对整表替换场景仍必要，保留。本次只清理冗余。
+**清理项**：① 两插件 InitDB 删 `minimapHide`（零写入点）；② AMA InitDB 删 v6 遗留 `minimap = {hide, minimapPos, radius}`（全仓零读取）；③ `MinimapButton.Refresh` 显隐简化为 `minimapEnabled == true → Show else Hide`（删死分支）；④ `IconTexture.Resolve` 删从未被宿主使用的 `spec.iconAtlas/spec.iconTexture` 直传分支（保留 `spec.icon` 显式覆盖）；⑤ AMA `Options.lua` 删重复的 `UI_MinimapIcon.Apply()`（`S.SetValue → ApplyAll` 已统一调用）。ATP 设置页的手动 `Apply()` 保留（其用 `WritePath` 不走 `ApplyAll`）。
+**验证**：冗余键/分支零残留；119 个 Lua 文件语法通过；实跑显隐（构建隐藏→勾选显示→取消隐藏）与 TOC 材质解析正确。
+
+### v7-r002-b022 - 2026-12-03（小地图图标显隐不同步修复）
+
+**根因**：`UI/MinimapIcon.lua` 的 `Build()` 用 `local s = ns.db.settings` 捕获了 settings 表引用传给 `MinimapButton.Create` 的 `db`；而 `ResetAllSettings()`（Core.lua:39）会整表替换 `ns.db.settings`，`s` 指向旧表——勾选写入新表、图标读旧表，导致显隐不同步、重载后仍显示旧状态。
+**修法**：`MinimapButton.lua` 的 `spec.db` 支持 getter 函数（每次 `DB()` 实时读取当前 settings）；两个宿主的 `db` 改为 `function() return ns.db and ns.db.settings or {} end`，ATP 左键回调也改为实时取表。三副本同步。
+**验证**：Lua 实跑整表替换场景——构建后隐藏（enabled=false）、勾选后显示、取消后隐藏，全部正确；119 个 Lua 文件语法通过。
+
+### v7-r002-b021 - 2026-12-03（重构回归修复）
+
+**依据**：`_docs/_debug.log` + 用户截图（设置界面内容为空、阵营图标右键菜单失败）。
+**根因与修法**：
+1. **右键菜单失败**：`UI/FactionIcon.lua:85` 在 b014 把 `OpenContextMenu` 改为 `M.OpenContextMenu` 后，OnClick 仍调旧名 → nil。改为 `M.OpenContextMenu(self)`。
+2. **设置界面内容为空**：`Settings.lua` 的 `onBuild = function() S.BuildRows() end` 在 `Window:SelectPage` 之前执行，而 SelectPage 会先 `S.rows = {}` 清空刚建的行。改为 `onPageChange = function() S.BuildRows() end`（单页也能随 SelectPage 重建）。
+**验证**：119 个 Lua 文件语法通过；实跑切页回调正常（a→b）。
+
+### v7-r002-b020 - 2026-12-03（adeUtilKit 碎片化 API 全面梳理）
+
+按用户「单功能文件 + 组合消费」标准全面梳理，7 个多功能文件拆分：Window→FrameShell/ScrollContent/Window、MinimapButton→IconTexture/MinimapOrbit/MinimapButton、Edit→TextEdit/MultiEdit、Row→Row/Section、ConfigShare→PlainCodec/ConfigShare、Dropdown→Dropdown/FontPair、ColorSwatch→ColorSwatch/ToggleColor。三副本 + 三 embeds 同步，119 个 Lua 文件语法通过，embeds 引用零缺失。详细规划与执行记录见 `_docs/plans/ADEv7r2-adeUtilKit-FragmentRefactor-dev-plan.md`。
+
+### v7-r002-b019 - 2026-12-03（设置窗主框架碎片化）
+
+**用户想法**：设置面板主框架构建应做成碎片化 API 以便新插件复用且不易出错；并要求同类差异（拖动、标题栏高度等）复用一套规则，不要各插件各做一套。经分析合理并依此调整。
+**新增碎片**：`adeUtilKit/SettingsUI/Window.lua` 的 `S.Window.Create(spec)` 统一封装：建窗（WIN_W/H、DIALOG、Backdrop、SetToplevel 防穿透）、30px 标题栏 + Metadata 标题 + 关闭、可选 TabBar（顶边统一规则）、ScrollFrameTemplate + ScrollUtil + content、Layout（row 间距 4/上下 8）、Toggle/Show/Hide/Refresh/SelectPage 生命周期。差异全部由 spec 回调注入：`onDragStart/onDragStop`（ATP 传 FramePosition、AMA 不传走默认 StartMoving）、`onPageChange`、`onBuild`、`onShow`、`refresh`。三份副本 + 三份 embeds 已同步。
+**宿主改造**：`Settings.lua` 删除自建 Layout/Build/Toggle/RefreshSettings（约 80 行），改为 `EnsureWindow()` + `S.Window.Create`。AMA 同步删除约 100 行。
+**验证**：Lua 实跑 Create（toplevel=true / strata=DIALOG / 切页回调触发 / 拖动脚本注册 / 尺寸 720×600 / Toggle 显示正常）；64 个 Lua 文件语法通过。
+
+### v7-r002-b018 - 2026-12-03（设置窗口层级穿透——正解）
+
+**背景**：b017 用「不透明背景 + Raise」未解决问题，用户指出透明度无关、根因是元素未与窗口处于同一层级，并提示 MiliUI 同系列设置窗互不穿透。
+**深度解析**：在 `_temp/_Mili's_UI_Package/MiliUI/Libs/MiliUIWidgets/Widgets.lua:838-847` 找到 MiliUI 自己的注释——「各插件视窗都是 DIALOG／level 100，只靠开启时 `panel:Raise()` 排前后；**Raise 只抬面板自己，里面自己 SetFrameLevel 过的子框留在原地** ⇒ 同时开两扇时两边的控件照 level 大小交错着画。」正解是 `panel:SetToplevel(true)`：**toplevel 隐含 render layer flattening，整扇视窗连子孙并成一层、照面板自己的 level 画，视窗之间只剩整扇的前后；点一下也会自动拉到最前**。代价是子孙 strata 绘制上失效（本仓窗口内无自设 high level 的弹窗，安全）。
+**修法**：① 背景 alpha 1 恢复为 0.8（用户要求）；② 窗口 `frame:SetToplevel(true)`；③ 移除上一轮加的 `OnMouseDown`/`OnDragStart`/`Toggle` 手动 `Raise()`（toplevel 已自动处理点击置顶）。`Frame:SetToplevel` 依据 `_2-1_Widget_API.md:899`。AMA 同步。
+**验证**：64 个 Lua 文件语法通过；窗口内无子控件 `SetFrameLevel/SetFrameStrata`（grep 确认），toplevel 扁平化无副作用。
+
+### v7-r002-b017 - 2026-12-03（设置窗口层级隔离）
+
+**依据**：用户截图——ATP 与 AMA 两个设置窗叠放时元素互相透出、鼠标可同时命中两窗控件。
+**根因**：两窗均为 `DIALOG` 层、`SetBackdropColor(..., 0.8)` 半透明，且打开时无 Raise，同层同 frameLevel 导致视觉透出与鼠标交叉命中。
+**修法**：① `Settings.lua` 窗口背景 alpha 0.8 → 1（不透明，完整盖住下层）；② `OnMouseDown`/`OnDragStart` 加 `self:Raise()`（点击/拖动即提升到本 strata 顶层）；③ `ToggleSettings` 的 Show 分支加 `S.frame:Raise()`。`Frame:Raise()` 依据 `_2-1_Widget_API.md:825`（提升到本 strata 所有帧之上）。AMA 同步同样处理。
+**验证**：64 个 Lua 文件语法通过；两窗 Raise 调用点（打开/点击/拖动）已核对。
+
+### v7-r002-b016 - 2026-12-03（小地图图标变形修复）
+
+**依据**：用户截图（图标纹理溢出圆形边框且变形）。
+**根因**：`M.ApplyIcon` 用 `SetAtlas(atlas, true)`，第二参 `useAtlasSize=true` 让纹理采用 atlas 原始尺寸（TOC 的 atlas 如 `islands-queue-prop-compass` 远大于 20×20），覆盖了 `SetSize(20,20)`，导致溢出边框。
+**修法**：照仓库已验证实现 `Boussole_TrackerExt/Emphasis.lua:33-73` —— 改 `SetAtlas(atlas, false)`，再用 `C_Texture.GetAtlasInfo`（`_1-1_Main.md:8771`）的 `width/height` 按宽高比等比缩放到 targetSize（近正方形按比例、长条铺满），FileID/FilePath 固定 `SetSize(targetSize)` + `SetTexCoord(0,1,0,1)`。`ApplyIcon` 新增 `targetSize` 参数，`Create` 传 20；icon 的 SetSize 交给 ApplyIcon 统一处理。三份副本同步。
+**验证**：Lua 实跑 wide(128×32)/square(64×64)/FileID 三类均 `useAtlas=false` 且尺寸 ≤20×20；64 个 Lua 文件语法通过。
+
+### v7-r002-b015 - 2026-12-03（小地图材质三态）
+
+**依据**：项目记忆「图标源三态规范」（FilePath / FileID / Atlas 三类全支持，判定逻辑收敛为公共辅助，`_docs/plans/ade_API-dev-plan.md` §〇.7）；API 依据 `Texture:SetAtlas/SetTexture`（`_2-1_Widget_API.md:255,283`）、`C_AddOns.GetAddOnMetadata`（`_1-1_Main.md:257`）。
+**改动**：`MinimapButton.lua` 新增 `M.ApplyIcon(texture, icon)`（分派 `{atlas=...}` → SetAtlas、数字/数字串 → SetTexture(fileID)、其它字符串 → SetTexture(path)）与 `M.ResolveIcon(spec)`（优先级：显式 `spec.icon` > `spec.iconAtlas` > `spec.iconTexture` > TOC IconAtlas > TOC IconTexture）。两个宿主的 `UI/MinimapIcon.lua` 改为传 `addonName` 由碎片自动解析 TOC，不再硬读 IconAtlas。三处副本（ATP/AMA/顶层）已同步。
+**验证**：Lua 实跑六类入参（atlas / 路径 / 数字 FileID / 数字串 FileID / {texture} / {fileID}）分派全部正确，TOC 解析优先 atlas；64 个 Lua 文件语法通过。
+
+### v7-r002-b014 - 2026-12-03（小地图图标 / 三按钮平分）
+
+**用户决策**：自写碎片零第三方依赖；图标复用各自 TOC IconAtlas；ATP 右键菜单完全复用阵营图标三项。
+**改动**：① 新增 `adeUtilKit/MinimapButton.lua` 碎片（角度定位算法参考 LibDBIcon 的纯几何 `LibDBIcon-1.0.lua:120-139`，拖动 atan2 换算角度存档；同步顶层与 AMA）；② 新增 `UI/MinimapIcon.lua`：左键切 `settings.shown` 显隐时钟，右键 `UI_FactionIcon.OpenContextMenu`，tooltip `UI_FactionIcon.ShowTooltip`（含时间数据）；③ `FactionIcon.lua` 把菜单/tooltip 抽为导出函数供复用；④ `InitDB.lua` 加 `minimapEnabled=false/minimapAngle=225/minimapHide=false`；⑤ `Settings.lua` 显示时钟/阵营图标/小地图图标三项 1:1:2；⑥ `Widgets/Button.lua` 的 `ExecuteRow` 修正 `avail` 少扣一个 RIGHT，三按钮同行平分（已同步顶层与 AMA）。
+**验证**：64 个 Lua 文件语法通过；小地图装配链（Core Init/ApplyAll/PLAYER_LOGIN）已核对；进游戏清单见 README。
+
+### v7-r002-b013 - 2026-12-03
+
+**设置窗口尺寸统一为 720×600（碎片 Constants 单一真源，四件套同步）。**
+
 ### v7-r002-b012 - 2026-12-03
 
 **同步子插件 b008 版本引用与 `lunarYearStyle` 枚举注释（GANZHI/ZODIAC/REPUBLIC）。**

@@ -57,6 +57,9 @@ ns.defaults = {
             mode = "ALWAYS",          -- ALWAYS / HOVER / HIDDEN
             alpha = 1.0,
         },
+        -- 小地图图标（默认关闭；位置角度与显隐由 MinimapButton 碎片维护）
+        minimapEnabled = false,
+        minimapAngle = 225,
         font = {
             time = defaultFont("THICKOUTLINE", "ffffffff"),
             date = defaultFont("OUTLINE", "ffa0a0a0"),

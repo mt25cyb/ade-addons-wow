@@ -7,7 +7,7 @@
 ## Notes-zhCN: 独立时钟 HUD，带有派系图标和设置面板。
 ## Notes-zhTW: 獨立時錶 HUD，帶有派系圖標和設置面板。
 ## Author: ADE 阿德
-## Version: v7-r002-b012
+## Version: v7-r002-b023
 ## IconAtlas: islands-queue-prop-compass
 ## SavedVariables: ADEDB_TIMEPANEL
 
@@ -27,5 +27,6 @@ Modules\TimeFormat.lua
 Modules\Clock\Fonts.lua
 Modules\Clock.lua
 UI\FactionIcon.lua
+UI\MinimapIcon.lua
 Settings.lua
 Core.lua
