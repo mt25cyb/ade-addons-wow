@@ -1,0 +1,31 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/" xsi:schemaLocation="http://www.blizzard.com/wow/ui/ ..\FrameXML\UI.xsd">
+  <!-- adeUtilKit 碎片化共享库：按依赖顺序逐行加载，未用的能力不列入。 -->
+  <Script file="adeUtilKit\Locale.lua"/>
+  <Script file="adeUtilKit\MergeDefaults.lua"/>
+  <Script file="adeUtilKit\Metadata.lua"/>
+  <Script file="adeUtilKit\Function\IconTexture.lua"/>
+  <Script file="adeUtilKit\Function\MinimapOrbit.lua"/>
+  <Script file="adeUtilKit\MinimapButton.lua"/>
+  <Script file="adeUtilKit\Function\ShareString.lua"/>
+  <Script file="adeUtilKit\Function\PlainCodec.lua"/>
+  <Script file="adeUtilKit\Function\ConfigShare.lua"/>
+  <Script file="adeUtilKit\Function\ContextMenu.lua"/>
+  <Script file="adeUtilKit\SettingsUI\Constants.lua"/>
+  <Script file="adeUtilKit\SettingsUI\Path.lua"/>
+  <Script file="adeUtilKit\SettingsUI\Label.lua"/>
+  <Script file="adeUtilKit\SettingsUI\Row.lua"/>
+  <Script file="adeUtilKit\SettingsUI\Section.lua"/>
+  <Script file="adeUtilKit\SettingsUI\FrameShell.lua"/>
+  <Script file="adeUtilKit\SettingsUI\ScrollContent.lua"/>
+  <Script file="adeUtilKit\SettingsUI\Format.lua"/>
+  <Script file="adeUtilKit\SettingsUI\TabBar.lua"/>
+  <Script file="adeUtilKit\SettingsUI\Window.lua"/>
+  <Script file="adeUtilKit\Widgets\Checkbox.lua"/>
+  <Script file="adeUtilKit\Widgets\Dropdown.lua"/>
+  <Script file="adeUtilKit\Widgets\FontPair.lua"/>
+  <Script file="adeUtilKit\Widgets\TextEdit.lua"/>
+  <Script file="adeUtilKit\Widgets\MultiEdit.lua"/>
+  <Script file="adeUtilKit\Widgets\Range.lua"/>
+  <Script file="adeUtilKit\Widgets\Button.lua"/>
+  <Script file="adeUtilKit\Widgets\SideBySide.lua"/>
+</Ui>
