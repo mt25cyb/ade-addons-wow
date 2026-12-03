@@ -45,7 +45,8 @@ function S.Range(spec)
     end
 
     local function Current()
-        local v = spec.get and spec.get() or ReadPath(spec.key)
+        local v
+        if spec.get ~= nil then v = spec.get() else v = ReadPath(spec.key) end
         return tonumber(v) or spec.min
     end
     local function Write(v)

@@ -1,4 +1,4 @@
--- adeUtilKit / Widgets/Dropdown.lua — 原生 12.x 下拉框与字体双下拉。
+-- adeUtilKit / Widgets/Dropdown.lua — 原生 12.x 下拉框与单选行（单功能）。
 -- 碎片化单拷：从 v6 ADE_TimePanel 抽出，按需逐行加载。
 local ns = _G.ADE_TimePanel or {}
 local S = ns.SettingsUI
@@ -32,7 +32,8 @@ function S._MakeDropdown(row, colX, colW, spec, labelText)
     dropdown:SetPoint("RIGHT", control, "RIGHT", 0, 0)
     control.Label:SetText("")
     local function Current()
-        return spec.get and spec.get() or ReadPath(spec.key)
+        if spec.get ~= nil then return spec.get() end
+        return ReadPath(spec.key)
     end
     -- 字体项预览（对齐 ade_UIKit/Widget/OptionRow.lua:384-415,494-498）：
     -- Font 对象必须在菜单外创建；initializer 内直接 SetFont 会静默失效（DBM 实证）。
@@ -84,14 +85,4 @@ end
 function S.Select(spec)
     local row = RowFor(spec, ROW_H)
     S._MakeDropdown(row, ColX(spec), ColW(spec), spec, spec.label)
-end
-
---- 「<字体下拉> <描边下拉>」：两个原生下拉共用一列，占 FontRows 的 3 份宽。
-function S.FontPair(spec)
-    local row = RowFor(spec, ROW_H)
-    local colX, colW = ColX(spec), ColW(spec)
-    local gap = 8
-    local eachW = math.floor((colW - gap) / 2)
-    S._MakeDropdown(row, colX, eachW, spec.face, nil)
-    S._MakeDropdown(row, colX + eachW + gap, colW - eachW - gap, spec.outline, nil)
 end

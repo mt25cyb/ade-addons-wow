@@ -34,7 +34,8 @@ function S.Toggle(spec)
         if spec.set then spec.set(value) else SetValue(spec.key, value) end
     end)
     AddRefresh(row, function()
-        local value = spec.get and spec.get() or ReadPath(spec.key)
+        local value
+        if spec.get ~= nil then value = spec.get() else value = ReadPath(spec.key) end
         check:SetChecked(value == true)
         local disabled = spec.disabled and spec.disabled() == true
         check:SetEnabled(not disabled)

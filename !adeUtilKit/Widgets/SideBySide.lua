@@ -13,9 +13,17 @@ local FACTORIES = {
     Select = S.Select,
     FontPair = S.FontPair,
     Range = S.Range,
+    Edit = S.Edit,
     Color = S.Color,
     ToggleColor = S.ToggleColor,
 }
+
+--- 同行按钮：S.Execute 会自建行，不能并排；这里用 layout row + _MakeButton。
+local function SideExecute(spec)
+    local btn = S._MakeButton(spec.layout.row, spec.label, spec.layout.x, spec.layout.w)
+    btn:SetScript("OnClick", function() if spec.onClick then spec.onClick() end end)
+end
+FACTORIES.Execute = SideExecute
 
 function S.SideBySide(specs, weights)
     local n = #specs
