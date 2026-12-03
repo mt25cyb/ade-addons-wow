@@ -2,7 +2,7 @@
 
 > 状态：**C1–C4 已执行（2026-12-03）**，待进游戏验证。
 > 目标：把三项中式时间格式从 `adeTimePanel` 剥离为独立扩展子插件；主插件可独立运行且不含中式能力，子插件加载后才恢复。
-> 一切结论基于真实代码，行号格式 `起始行:结束行:文件`。主插件当前基线 `v7-r002-b006`。
+> 一切结论基于真实代码，行号格式 `起始行:结束行:文件`。主插件当前基线 `v7-r002-b012`，子插件当前基线 `v7-r002-b008`。
 
 ## 〇、用户已确认的四项决策（2026-12-03）
 
@@ -13,7 +13,7 @@
 | 中文星期 | 主插件保留 `LOCAL_FULL`（走暴雪 `_G.CALENDAR_WEEKDAY_NAMES`）+ `EN_FULL`/`EN_SHORT`；删除硬编码「周日/周一」表与 `LOCAL_SHORT` 选项 |
 | 扩展点 | **专用 `RegisterCNStyle`**，不做通用扩展框架 |
 
-农历（如「五月初一」）：**列入本计划待办，暂不开发**。
+农历（如「五月初一」）：**已实现**（v7-r002-b003，`Modules/LunarDate.lua`）。
 
 ## 一、三项功能的真实落点
 
@@ -111,7 +111,7 @@ adeTimePanel_CNStyle/
 ├── README.md / CHANGELOG.md
 ```
 
-- 首个版本 `v7-r002-b002`，与 `adeMapMark_Portal` 一样用 `## Dependencies: adeTimePanel` 依附主插件。
+- 首个版本 `v7-r002-b004`，与 `adeMapMark_Portal` 一样用 `## Dependencies: adeTimePanel` 依附主插件。
 - 无任何 `Libs/`、`assets/`：全部逻辑复用主插件的 `adeUtilKit` 碎片与暴雪原生 API。
 - 加载期通过 `ns.TimeFormat.RegisterCNStyle` 与 `S.RegisterRows` 接入；主插件未加载时 TOC 依赖保证不会单独运行。
 
@@ -145,3 +145,27 @@ adeTimePanel_CNStyle/
 - v7r2 公约：`_docs/ADE-v7r2-CodeStyle-Convention.md`
 - 共享库权威：`!adeUtilKit/README.md`
 - 子插件依附范式：`_backup/ADEv6-2026-12-01/adeMapMark_Portal/adeMapMark_Portal.toc:13`（`## Dependencies: adeMapMark`）
+
+## 十、追加变更：共和国纪年与生肖纪年乱码修复（v7-r002-b005 → b008，2026-12-03）
+
+**需求**：为「传统纪年」下拉新增第三项「共和国纪年」，以公历 1949 年为共和国元年；年数用中文数字显示。用户 2026-12-03 确认按公历年 `y - 1948` 计算（非农历年），年数用中文数字（如 2026 → 「共和国七十八年」）。同日追加：首年显示「共和国元年」而非「共和国一年」（`b006`）；用户要求把纪年逻辑独立成模块（`b007`）；用户报告「生肖纪年」前缀乱码、干支纪年无此问题（`b008`）。
+
+**真实落点**：
+
+| 层 | 位置 |
+|---|---|
+| 独立模块 | `adeTimePanel_CNStyle/Modules/RepublicEra.lua:7-33`（`CN_DIGITS`/`ChineseNumber` 在 `:7-23`，`M.YearText(y)` 在 `:25-30`，导出 `ns.CNStyle_RepublicEra` 在 `:33`） |
+| 模块取用 | `Core.lua:12-20`（新增 `MRepublic = ns.CNStyle_RepublicEra`，加入缺模块提前返回判断） |
+| 下拉定义 | `Core.lua:115-120`（现为 3 项：GANZHI / ZODIAC / REPUBLIC） |
+| 年文本拼装 | `Core.lua:30-49`（`REPUBLIC` 分支 `:40-43` 调 `MRepublic.YearText(y)`；`ZODIAC` 分支 `:44-48` 用 `r.yearZhi .. r.zodiac .. "年"`） |
+| 地支字段 | `Modules/LunarDate.lua:268`（`yearZhi = DI_ZHI[(l.year - 4) % 12 + 1]`），返回注释 `:5`、`:254` 同步 |
+| 主插件透传 | `adeTimePanel/Modules/Clock.lua:91-95`（`yearStyle = s.lunarYearStyle` 原样传入，无需改动） |
+| 三语键 | `Locales/{zhCN,zhTW,enUS}.lua` 的 `LUNAR_YEAR_REPUBLIC` |
+
+**乱码根因与修复**：`Core.lua` 原用 `r.yearGanZhi:sub(2)` 取地支，但 Lua 的 `string.sub` 按字节操作，汉字「丙」占 3 字节；实跑 `"丙午":sub(2)` 得到无效 UTF-8 首字节 `0xb8`，暴雪字体渲染为问号方框，故截图出现「??午马年」。干支纪年直接使用完整 `yearGanZhi` 字符串，所以不受影响。修复改为从 `LunarDate.Convert` 取由 `DI_ZHI` 表直接算出的 `yearZhi`，全仓不再有按字节截取中文的调用（仅保留说明注释）。
+
+**TOC 加载顺序**：`Modules\LunarDate.lua` → `Modules\RepublicEra.lua` → `Core.lua`（`adeTimePanel_CNStyle.toc:20-22`），保证 Core 取模块时已挂载。
+
+**约束**：`hideYear` 时仍省略年份；节日/节气替换月日的优先级不变；旧档 `GANZHI`/`ZODIAC` 行为不变。1949 年之前按同公式得到「零/负N年」，不额外兜底。
+
+**四件套**：TOC / CHANGELOG / README 与本计划同步 bump `v7-r002-b008`；主插件同步 `InitDB.lua:53` 的枚举注释与 README 的子插件版本引用并 bump `v7-r002-b012`（仅注释与文档引用，无行为变更）。
