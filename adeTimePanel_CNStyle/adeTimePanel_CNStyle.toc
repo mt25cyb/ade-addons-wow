@@ -3,10 +3,11 @@
 ## Title-zhCN: |cff00AAFF[ADE]|r 时间面板：中式风格
 ## Title-zhTW: |cff00AAFF[ADE]|r 時間面板：中式風格
 ## Category: -|cff00D9FF ade |r-
-## Notes: Chinese time-style extension for adeTimePanel. Requires adeTimePanel.
-## Notes-zhCN: adeTimePanel 的中式时间风格扩展，需先安装 adeTimePanel。
+## Notes: Traditional time, Chinese Lunar date, Chinese Anno Domini.
+## Notes-zhCN: 中式时间风格扩展，支持传统计时、农历日期、传统纪年。
+## Notes-zhTW: 中式時間風格擴展，支持傳統計時、農曆日期、傳統紀年。
 ## Author: ADE 阿德
-## Version: v7-r002-b002
+## Version: v7-r002-b008
 ## IconAtlas: islands-queue-prop-compass
 ## Dependencies: adeTimePanel
 
@@ -16,4 +17,6 @@ Locales\zhTW.lua
 Modules\TraditionalTime.lua
 Modules\ChineseMeridiem.lua
 Modules\ChineseWeekday.lua
+Modules\LunarDate.lua
+Modules\RepublicEra.lua
 Core.lua

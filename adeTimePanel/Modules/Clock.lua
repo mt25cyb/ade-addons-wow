@@ -81,7 +81,21 @@ local function RefreshLayout()
     if prefix ~= "" then fs.prefix:Show() else fs.prefix:Hide() end
 
     local dm = s.dateMode or "NONE"
-    local dateText = ns.TimeFormat.FormatDateText(s.dateFormat, not s.dateHideYear)
+    local gregorianText = ns.TimeFormat.FormatDateText(s.dateFormat, not s.dateHideYear)
+    local dateText = gregorianText
+    local lunarReplaced = false
+    if s.lunarEnabled == true and ns.TimeFormat and ns.TimeFormat.CNStyle then
+        local lunar = ns.TimeFormat.CNStyle.LunarText
+        if type(lunar) == "function" then
+            local t = date("*t") -- 取当日公历年月日
+            local text = lunar(t.year, t.month, t.day, {
+                hideYear = s.dateHideYear == true,
+                showFestival = s.lunarShowFestival == true,
+                yearStyle = s.lunarYearStyle,
+            })
+            if text and text ~= "" then dateText = text; lunarReplaced = true end
+        end
+    end
     local weekText = ns.TimeFormat.FormatWeekday(s.weekdayStyle)
     local topText, blText, brText = "", "", ""
     local topIsDate, blIsDate, blIsMeridiem = false, false, false
@@ -122,6 +136,7 @@ local function RefreshLayout()
         or (blIsDate and (f.date or f.weekday) or (f.weekday or f.date))
     F.ApplyTo(fs.bl, blGroup, csize)
     F.ApplyTo(fs.br, f.weekday or f.date, csize)
+    F.ApplyTo(fs.gregorian, f.date or f.weekday, csize)
     if useTrad then
         F.ApplyTo(fs.normalTime, f.meridiem, csize)
         fs.normalTime:SetJustifyH("CENTER")
@@ -143,7 +158,16 @@ local function RefreshLayout()
     local blW = TextW(fs.bl, blText)
     local brW = TextW(fs.br, brText)
     local extraW = math.max(topW, blW + ((brW > 0) and (FULLGAP + brW) or 0))
-    local extraH = ((topW > 0) and (csize + GAPY) or 0) + ((blW > 0) and csize or 0)
+    local gregW = 0
+    local showGregorian = lunarReplaced and s.lunarShowGregorian == true
+    if showGregorian then
+        fs.gregorian:SetText(gregorianText)
+        gregW = fs.gregorian:GetStringWidth() or 0
+    else
+        fs.gregorian:SetText("")
+    end
+    local gregH = (gregW > 0) and (csize + GAPY) or 0
+    local extraH = ((topW > 0) and (csize + GAPY) or 0) + ((blW > 0) and csize or 0) + gregH
     local timeBlockH = timeH + ((normalH > 0) and (GAPY + normalH) or 0)
     local contentH = math.max(timeBlockH, extraH)
     local icon = ns.icon
@@ -197,6 +221,14 @@ local function RefreshLayout()
         fs.br:SetJustifyH("RIGHT")
         fs.br:ClearAllPoints()
         fs.br:SetPoint("TOPRIGHT", fs.top, "BOTTOMRIGHT", 0, -GAPY)
+    end
+    -- 公历日期行：左上锚到主时间右下，与常规时间行（normalTime）同一水平线。
+    if gregW > 0 then
+        fs.gregorian:ClearAllPoints()
+        fs.gregorian:SetPoint("TOPLEFT", fs.timeRight, "BOTTOMRIGHT", 0, -GAPY)
+        fs.gregorian:Show()
+    else
+        fs.gregorian:Hide()
     end
 
     local newComp = frame:GetWidth() / 2 - (timeLeft + timeW / 2)
@@ -339,12 +371,14 @@ local function BuildFrame()
     fs.top = textButton:CreateFontString(nil, "ARTWORK", "GameFontNormal")
     fs.bl = textButton:CreateFontString(nil, "ARTWORK", "GameFontNormal")
     fs.br = textButton:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+    fs.gregorian = textButton:CreateFontString(nil, "ARTWORK", "GameFontNormal")
     for _, f in pairs(fs) do
         f:SetJustifyV("TOP")
         f:SetJustifyH("LEFT")
     end
     fs.normalTime:SetJustifyH("CENTER")
     fs.normalTime:Hide()
+    fs.gregorian:Hide()
 
     frame:SetScript("OnUpdate", function(_, elapsed)
         deltaTime = deltaTime + elapsed

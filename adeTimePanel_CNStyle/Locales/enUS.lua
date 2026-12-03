@@ -12,4 +12,13 @@ ns.Locale.Register("enUS", {
     NOTE_FORCE_CHINESE_MERIDIEM = "Chinese period labels need glyphs missing on non-CJK clients. Turn on the switch below to use them (may render as tofu).",
     WEEKDAY_LOCAL_FULL = "Local · Full",
     WEEKDAY_LOCAL_SHORT = "Local · Short",
+
+    SUBH_CN_STYLE = "Chinese Style Clock",
+    LABEL_LUNAR_ENABLED = "Show Lunar Date",
+    LABEL_LUNAR_FESTIVAL = "Show Festivals / Solar Terms",
+    LABEL_LUNAR_YEAR_STYLE = "Traditional Era",
+    LUNAR_YEAR_GANZHI = "Ganzhi Year",
+    LUNAR_YEAR_ZODIAC = "Zodiac Year",
+    LUNAR_YEAR_REPUBLIC = "Republic Era",
+    LABEL_LUNAR_GREGORIAN = "Show Gregorian Date",
 })

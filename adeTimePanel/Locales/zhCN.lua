@@ -86,4 +86,5 @@ ns.Locale.Register("zhCN", {
     ICON_HOVER = "鼠标指向时显示",
     WEEKDAY_LOCAL_FULL = "本地语言 · 全称",
     WEEKDAY_LOCAL_SHORT = "本地语言 · 缩写",
+    LABEL_RESET_ALL = "恢复默认设置",
 })

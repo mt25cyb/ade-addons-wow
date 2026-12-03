@@ -12,4 +12,13 @@ ns.Locale.Register("zhCN", {
     NOTE_FORCE_CHINESE_MERIDIEM = "非中日韩客户端可能缺少中文字形，开启后才能选择中文时段格式（可能显示乱码）。",
     WEEKDAY_LOCAL_FULL = "本地语言 · 全称",
     WEEKDAY_LOCAL_SHORT = "本地语言 · 缩写",
+
+    SUBH_CN_STYLE = "中式风格计时",
+    LABEL_LUNAR_ENABLED = "显示农历",
+    LABEL_LUNAR_FESTIVAL = "显示传统节日/节气",
+    LABEL_LUNAR_YEAR_STYLE = "传统纪年",
+    LUNAR_YEAR_GANZHI = "干支纪年",
+    LUNAR_YEAR_ZODIAC = "生肖纪年",
+    LUNAR_YEAR_REPUBLIC = "共和国纪年",
+    LABEL_LUNAR_GREGORIAN = "显示公历日期",
 })

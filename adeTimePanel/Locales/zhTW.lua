@@ -86,4 +86,5 @@ ns.Locale.Register("zhTW", {
     ICON_HOVER = "滑鼠指向時顯示",
     WEEKDAY_LOCAL_FULL = "本地語言 · 全稱",
     WEEKDAY_LOCAL_SHORT = "本地語言 · 縮寫",
+    LABEL_RESET_ALL = "恢復預設設定",
 })

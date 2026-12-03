@@ -1,5 +1,21 @@
 # adeTimePanel CHANGELOG
 
+## v7-r002-b012 - 2026-12-03
+
+**同步子插件 `adeTimePanel_CNStyle` b008 的版本引用，并把 `lunarYearStyle` 枚举注释补为 GANZHI/ZODIAC/REPUBLIC。**
+
+## v7-r002-b011 - 2026-12-03
+
+**设置首行描述改为与子插件描述同款 Note 样式（小字号、0.82 灰）。**
+
+## v7-r002-b010 - 2026-12-03
+
+**设置首行改为 TOC Notes 描述 + 右侧「恢复默认设置」按钮；Metadata 碎片增加 Notes 读取（已同步 !adeUtilKit）。**
+
+## v7-r002-b009 - 2026-12-03
+
+**预留农历接口：新增 cnStyle 设置槽、LunarText 扩展字段、4 个存档键与公历日期行（左上锚主时间右下，与常规时间同一水平），由扩展子插件实现。**
+
 ## v7-r002-b008 - 2026-12-03
 
 **多语言机制做成 API：新增碎片 adeUtilKit/Locale.lua（Register/Pick），语言文件统一通过 API 注册；子插件共用同一注册表，修复加载后显示繁体的问题。**

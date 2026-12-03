@@ -3,9 +3,11 @@
 ## Title-zhCN: |cff00AAFF[ADE]|r 时间面板
 ## Title-zhTW: |cff00AAFF[ADE]|r 時間面板
 ## Category: -|cff00D9FF ade |r-
-## Notes: Standalone clock HUD with faction icon and settings panel. No external addon or library dependencies.
+## Notes: Standalone clock HUD with faction icon and settings panel.
+## Notes-zhCN: 独立时钟 HUD，带有派系图标和设置面板。
+## Notes-zhTW: 獨立時錶 HUD，帶有派系圖標和設置面板。
 ## Author: ADE 阿德
-## Version: v7-r002-b008
+## Version: v7-r002-b012
 ## IconAtlas: islands-queue-prop-compass
 ## SavedVariables: ADEDB_TIMEPANEL
 

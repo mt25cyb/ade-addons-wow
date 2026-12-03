@@ -47,6 +47,11 @@ ns.defaults = {
         dateFormat = defaultDateFormat,
         dateHideYear = true,
         weekdayStyle = "LOCAL_SHORT",
+        -- 中式风格扩展子插件接口（主插件预留，未加载子插件时无行为）
+        lunarEnabled = false,
+        lunarShowFestival = true,
+        lunarYearStyle = "ZODIAC",   -- GANZHI / ZODIAC / REPUBLIC
+        lunarShowGregorian = false,
         childFontOffset = 0,
         icon = {
             mode = "ALWAYS",          -- ALWAYS / HOVER / HIDDEN

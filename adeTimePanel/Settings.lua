@@ -59,7 +59,7 @@ local function WeekdayStyleItems()
 end
 
 --- 扩展槽：中式风格子插件在原选项位置接入自己的设置行。
-S.ExtensionRows = { traditional = {}, meridiem = {}, weekday = {} }
+S.ExtensionRows = { traditional = {}, meridiem = {}, weekday = {}, cnStyle = {} }
 function S.RegisterRows(slot, builder)
     local list = S.ExtensionRows[slot]
     if list and type(builder) == "function" then list[#list + 1] = builder end
@@ -95,7 +95,20 @@ end
 
 function S.BuildRows()
     S.rows = {}
-    S.Note(L.NOTE_CLOCK)
+    -- 首行：插件描述（TOC Notes）+ 右侧「恢复默认设置」
+    do
+        local row = S.AddRow(S.NOTE_H)
+        local desc = S.MakeLabel(row, ns.Metadata.Notes(addonName), S.LEFT,
+            S.WIN_W - 28 - S.LEFT - S.RIGHT - 176)
+        desc:SetFontObject(GameFontNormalSmall)
+        desc:SetTextColor(0.82, 0.82, 0.82, 1)
+        desc:SetJustifyV("TOP")
+        desc:SetSpacing(2)
+        local btn = S._MakeButton(row, L.LABEL_RESET_ALL, 0, 160)
+        btn:ClearAllPoints()
+        btn:SetPoint("RIGHT", row, "RIGHT", -S.RIGHT, 0)
+        btn:SetScript("OnClick", function() ns.ResetAllSettings() end)
+    end
 
     S.Subheading(L.SUBH_CONTENT)
     -- 「显示时钟」与「阵营图标显示」同行并列。
@@ -139,6 +152,8 @@ function S.BuildRows()
     })
 
     RenderSlot("weekday")
+
+    RenderSlot("cnStyle")
 
     S.Subheading(L.SUBH_APPEARANCE)
     S.Toggle({ key = "frameLocked", label = L.LABEL_LOCKED, desc = L.TIP_FRAME_LOCKED,

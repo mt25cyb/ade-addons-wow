@@ -4,9 +4,13 @@ local ns = _G.ADE_TimePanel or {}
 _G.ADE_TimePanel = ns
 local M = {}
 
-local SHICHEN_LABELS = { "子时", "丑时", "寅时", "卯时", "辰时", "巳时",
-    "午时", "未时", "申时", "酉时", "戌时", "亥时" }
-local KE_LABELS = { "初刻", "一刻", "二刻", "三刻", "四刻", "五刻", "六刻", "七刻", "八刻" }
+local SHICHEN_LABELS = {
+    "子时", "丑时", "寅时", "卯时", "辰时", "巳时",
+    "午时", "未时", "申时", "酉时", "戌时", "亥时"
+}
+local KE_LABELS = {
+    "初刻", "一刻", "二刻", "三刻", "四刻", "五刻", "六刻", "七刻", "八刻"
+}
 
 function M.TraditionalParts(hour, minute)
     local h = tonumber(hour) or 0

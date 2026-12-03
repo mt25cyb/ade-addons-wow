@@ -19,7 +19,7 @@ TF.FormatWeekday    = D.FormatWeekday
 
 -- 中式风格扩展点：只接受首次注册，避免多副本互相覆盖。
 -- style 可选字段：TraditionalParts / Traditional / ChineseSeason / IsCJKLocale /
--- CanUseChinese / EffectiveStyle / Format / Styles / WeekdayLocal。
+-- CanUseChinese / EffectiveStyle / Format / Styles / WeekdayLocal / LunarText。
 TF.CNStyle = nil
 function TF.RegisterCNStyle(style)
     if TF.CNStyle or type(style) ~= "table" then return false end
@@ -28,7 +28,7 @@ function TF.RegisterCNStyle(style)
         TraditionalParts = "TraditionalParts", Traditional = "Traditional",
         ChineseSeason = "ChineseSeason", IsCJKLocale = "IsCJKLocale",
         CanUseChinese = "CanUseChinese", EffectiveStyle = "EffectiveStyle",
-        Format = "Format", Styles = "Styles",
+        Format = "Format", Styles = "Styles", LunarText = "LunarText",
     }
     for key, target in pairs(map) do
         if type(style[key]) == "function" then TF[target] = style[key] end

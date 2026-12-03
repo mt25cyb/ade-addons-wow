@@ -26,6 +26,22 @@ local function EnsureSettings()
     ns.db = db
 end
 
+local function DeepCopy(tbl)
+    if type(tbl) ~= "table" then return tbl end
+    local out = {}
+    for key, value in pairs(tbl) do out[key] = DeepCopy(value) end
+    return out
+end
+
+--- 恢复默认设置：整份 settings 用默认值替换（含 position），并重排时钟/阵营图标与设置页控件。
+function ns.ResetAllSettings()
+    if not ns.db then return end
+    ns.db.settings = DeepCopy(ns.defaults and ns.defaults.settings or {})
+    if ns.Clock and ns.Clock.ApplyAll then ns.Clock.ApplyAll() end
+    if ns.UI_FactionIcon and ns.UI_FactionIcon.Apply then ns.UI_FactionIcon.Apply() end
+    ns.RefreshSettings()
+end
+
 local initialized = false
 function ns:Init()
     if initialized then return end

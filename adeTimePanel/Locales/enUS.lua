@@ -86,4 +86,5 @@ ns.Locale.Register("enUS", {
     ICON_HOVER = "Show on hover",
     WEEKDAY_LOCAL_FULL = "Local · Full",
     WEEKDAY_LOCAL_SHORT = "Local · Short",
+    LABEL_RESET_ALL = "Reset to Defaults",
 })

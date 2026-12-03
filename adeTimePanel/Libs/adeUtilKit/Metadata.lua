@@ -16,3 +16,8 @@ function ns.Metadata.Title(addonName)
     end
     return iconText, metaTitle
 end
+
+--- 从 TOC 读取插件描述（## Notes，按客户端语言自动取 Notes-zhCN/Notes-zhTW）。
+function ns.Metadata.Notes(addonName)
+    return C_AddOns.GetAddOnMetadata(addonName, "Notes")
+end
