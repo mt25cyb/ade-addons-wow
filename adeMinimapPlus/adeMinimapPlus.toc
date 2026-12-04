@@ -1,0 +1,42 @@
+## Interface: 120107
+## Title: |cff00AAFF[ADE]|r MinimapPlus
+## Title-zhCN: |cff00AAFF[ADE]|r 微缩地图增强
+## Title-zhTW: |cff00AAFF[ADE]|r 微縮地圖增強
+## Author: ADE 阿德
+## Version: v7-r002-b018
+## IconAtlas: poi-islands-table
+## Notes: Blizzard-style minimap button row, icon flyout and tooltips, one-to-one ported from EllesmereUI.
+## Notes-zhCN: 暴雪样式小地图按钮行、图标收纳与 tooltip，一比一复刻 EllesmereUI。
+## Notes-zhTW: 暴雪樣式小地圖按鈕列、圖標收納與 tooltip，一比一復刻 EllesmereUI。
+## Category: -|cff00D9FF ade |r-
+## SavedVariables: ADEDB_MINIMAPPLUS
+## X-Localizations: enUS, zhCN, zhTW
+
+Libs\embeds.xml
+Locales\enUS.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+InitDB.lua
+Modules\Tooltip\Template.lua
+Modules\Collector\State.lua
+Modules\Collector\Grow.lua
+Modules\Collector\Decorations.lua
+Modules\Collector\Scan.lua
+Modules\Collector\HideTrack.lua
+Modules\Collector\Panel.lua
+Modules\Collector\ToggleBtn.lua
+Modules\Collector\Init.lua
+Modules\ButtonGroup\RowModes.lua
+Modules\ButtonGroup\RingButton.lua
+Modules\ButtonGroup\ExtraButtonAPI.lua
+Modules\ButtonGroup\Builtin\Vault.lua
+Modules\ButtonGroup\Builtin\Friends.lua
+Modules\ButtonGroup\Buttons.lua
+Modules\ButtonGroup\Hover.lua
+Modules\ButtonGroup\FreeMove.lua
+Modules\ButtonGroup\Zoom.lua
+Modules\ButtonGroup\Init.lua
+Modules\HideButtons.lua
+UI\MinimapIcon.lua
+Core.lua
+Settings.lua
