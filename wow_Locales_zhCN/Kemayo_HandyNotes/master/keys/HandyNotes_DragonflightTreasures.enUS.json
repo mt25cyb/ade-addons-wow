@@ -305,15 +305,16 @@
     "achievements/races.lua:82",
     "achievements/races.lua:103",
     "achievements/races.lua:104",
+    "dragonflight.lua:33",
     "shared/expeditionscoutspack.lua:92",
     "shared/expeditionscoutspack.lua:93",
     "shared/expeditionscoutspack.lua:94",
     "shared/expeditionscoutspack.lua:95",
     "shared/expeditionscoutspack.lua:113",
     "zones/forbiddenreachintro.lua:61",
-    "zones/ohnahranplains.lua:166",
-    "zones/ohnahranplains.lua:183",
-    "zones/ohnahranplains.lua:184"
+    "zones/ohnahranplains.lua:167",
+    "zones/ohnahranplains.lua:184",
+    "zones/ohnahranplains.lua:185"
   ],
   "interface": [
     "Add button to world map",

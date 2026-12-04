@@ -11,7 +11,8 @@
     "On ground by bookshelf",
     "On ground by guild vendor",
     "Rare-spawn of {npc:32630}",
-    "Upstairs; on empty bookshelf"
+    "Upstairs; on empty bookshelf",
+    "{npc:6491:Spirit Healer}"
   ],
   "groups": [],
   "dynamic": [],

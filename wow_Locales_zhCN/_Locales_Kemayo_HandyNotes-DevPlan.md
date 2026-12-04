@@ -1,6 +1,6 @@
 # Kemayo HandyNotes 系列简繁本地化子项目开发计划
 
-> 状态：P0–P4 已于 2026-11-30 实施完成；2026-12-04 按官方新版重做并完成校验，P5 实机验证待用户在游戏内重载后执行。实施产物见 `wow_Locales_zhCN/Kemayo_HandyNotes/`。
+> 状态：P0–P4 已于 2026-11-30 实施完成；2026-12-04 按官方新版重做并完成校验，同日补入 BC/WotLK 的 `Spirit Healer` 译文；P5 实机验证待用户在游戏内重载后执行。实施产物见 `wow_Locales_zhCN/Kemayo_HandyNotes/`。
 
 ## 〇、目标与范围
 
@@ -71,12 +71,12 @@
 |---|---:|---:|---:|---|---:|---:|---:|
 | BattleForAzerothTreasures | 169 | 8 | 2 | MistsOfPandariaTreasures | 58 | 0 | 1 |
 | MidnightTreasures | 135 | 18 | 3 | ShadowlandsTreasures | 520 | 76 | 23 |
-| BurningCrusade | 6 | 0 | 0 | TreasureHunter | 357 | 2 | 2 |
+| BurningCrusade | 7 | 0 | 0 | TreasureHunter | 357 | 2 | 2 |
 | ClassicCataclysm | 7 | 0 | 0 | WarWithin | 226 | 5 | 7 |
-| DragonflightTreasures | 264 | 16 | 11 | WrathOfTheLichKing | 10 | 0 | 0 |
+| DragonflightTreasures | 264 | 16 | 11 | WrathOfTheLichKing | 11 | 0 | 0 |
 | LegionTreasures | 327 | 2 | 7 | | | | |
 
-合计 **2079 条 note/label + 127 条动态片段 + 56 条分组名 + 107 条界面文本 = 2369 条主档键**。
+合计 **2081 条 note/label + 127 条动态片段 + 56 条分组名 + 107 条界面文本 = 2371 条主档键**。其中 BC/WotLK 各含 1 条按用户确认补入的纯标记 fallback 键 `{npc:6491:Spirit Healer}`（经 `_kemayo_extract.py` 的 `EXTRA_KEYS` 白名单纳入，不推广到数百个同类标记）。
 
 ### 1.6 现有工具链边界
 
@@ -135,13 +135,13 @@ wow_Locales_zhCN/Kemayo_HandyNotes/
 
 ### P0 基线与提取器（不翻译）— 已完成，2026-12-04 重做
 
-- 源码哈希基线 536 条，路径带 `mirror/` / `snapshot/` 前缀，记录 11 个插件的混合来源。
+- 源码哈希基线 568 条（首轮 536 条 + 镜像同步后落入的语言文件），路径带 `mirror/` / `snapshot/` 前缀，记录 11 个插件的混合来源。
 - `_kemayo_extract.py` 按 NATIVE/LEGACY 提取界面文本键、note/label 静态键、动态片段与分组名；`FAMILIES` / `MIRROR_SOURCES` 是范围与来源的唯一登记点。
 - 验收：11 个插件全部产出 enUS 键表；同源词（如 DF 的 `Titan Chest`）在 `expect_keys()` 中去重；界面文本 107 键被全部插件覆盖。
 
 ### P1 简体主档 — 已完成，2026-12-04 增量更新
 
-- 主档共 2369 条；本次仅新增 Dragonflight 1 条 note、替换 Shadowlands 1 条 note，其余译文保留。
+- 主档共 2371 条；2026-12-04 官方版重做时新增 Dragonflight 1 条 note、替换 Shadowlands 1 条 note；同日按用户要求补入 BC/WotLK 的 `{npc:6491:Spirit Healer}` → `{npc:6491:灵魂医者}`（繁体 `靈魂醫者`），其余译文保留。
 - 术语入库：地图/资料片/成就相关名词走 `wow_dict`，不臆造官方译名；存疑条目留空而不是猜。
 - 验收：简繁主档与提取表逐键齐平；标记与占位符校验 0 失败。
 
@@ -188,7 +188,7 @@ wow_Locales_zhCN/Kemayo_HandyNotes/
 
 ## 五、风险与约束
 
-1. **镜像作为源码会被同步污染**：8 个升级插件的权威源码就是镜像，`--sync` 写入后基线哈希会变化；校验器以「与 `plugins/` 成果逐字节一致」放行我方同步，其他差异仍报错。上游再次更新时需先把官方版覆盖到镜像并重跑 `--extract`。
+1. **镜像作为源码会被同步污染**：8 个升级插件的权威源码就是镜像，`--sync` 写入后基线哈希会变化；校验器以「与 `plugins/` 成果逐字节一致」放行我方同步，其他差异仍报错。上游再次更新时需先把官方版覆盖到镜像并重跑 `--extract`。⚠ 2026-12-04 实测：在已同步镜像上直接重跑 `--extract` 会把被我方包成 `L[...]` 的 dynamic 片段漏掉（5 个插件 dynamic 归零），**不得用于增量补键**；正确做法是用未受影响的简繁主档恢复 `enUS.json` 的 `dynamic` 列表（并把误分的普通 note 移回 `notes`）。
 2. **LEGACY 仅剩 2 个**：WarWithin、WotLK 保留旧注入补丁；WotLK 镜像已含此前注入版本，构建幂等即可，不需要重复打补丁。
 3. **繁体质量**：继续走“简体转繁候选 + 人工术语复核”，不直接交付纯机器转换结果。
 4. **函数型 note/label**：127 条动态片段已纳入键表并由构建脚本包裹；游戏内 `/keys` 导出若发现遗漏，需回到主档手工补。
@@ -210,5 +210,12 @@ wow_Locales_zhCN/Kemayo_HandyNotes/
 - **源码基线**：8 个升级插件取 `z-ref_retail_Interface_AddOns` 镜像，Midnight / WarWithin 取 `_temp` 快照，WotLK 沿用镜像中已注入我方文件的版本；不修改 `_temp`。
 - **机制**：9 个插件走官方原生翻译机制，只注入语言文件与加载行；WarWithin / WotLK 保留 LEGACY 补丁。
 - **镜像同步**：用户要求把本地化改动写回镜像，由 `_kemayo_build.py --sync` 完成；不走 `zhcn_sync.py`。
+
+### 2026-12-04 Spirit Healer 补译（用户确认）
+
+- **范围**：BC 与 WotLK 的 `{npc:6491:Spirit Healer}`（各出现于分组名与 label），同一 NPC、同一根因一并处理。
+- **译文形态**：保留标记结构，只译 fallback 文本——简体 `{npc:6491:灵魂医者}`、繁体 `{npc:6491:靈魂醫者}`；客户端能查到 NPC 名时仍显示官方名，查不到时显示中文 fallback。
+- **机制**：纯标记 fallback 本不进键表，按插件白名单 `EXTRA_KEYS` 把英文原文键并入 `notes`；命中依赖我方为 NATIVE/LEGACY handler 补的原文直查（`formatting.lua` 的 `local raw = ns.translate(s)`）。不推广到全仓数百个同类标记。
+- **术语**：`Spirit Healer` → `灵魂医者` 已入 `wow_dict` 的 `npc` 分类（id 94244，ref-id 6491）。
 
 以上决策已获用户确认并落地；P0–P4 产物与校验记录见 `Kemayo_HandyNotes/_README.md`。

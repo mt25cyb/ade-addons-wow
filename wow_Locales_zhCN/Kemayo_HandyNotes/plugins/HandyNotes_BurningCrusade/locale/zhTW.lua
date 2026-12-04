@@ -9,4 +9,5 @@ ns.AddTranslations("zhTW", {
     ["Up in the trees"] = "在樹上",
     ["Wanders the Bone Wastes"] = "在骨荒野遊蕩",
     ["Watch for red rocks being thrown up; you can't target it before it leaves the ground"] = "注意紅色石塊被拋起；在它離地前無法選中",
+    ["{npc:6491:Spirit Healer}"] = "{npc:6491:靈魂醫者}",
 })

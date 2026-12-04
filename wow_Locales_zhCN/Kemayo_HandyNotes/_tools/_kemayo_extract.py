@@ -47,6 +47,13 @@ FAMILIES = {
     "HandyNotes_WrathOfTheLichKing": "LEGACY",
 }
 
+# 纯标记条目的 fallback 名称本由客户端替换，不进键表；个别 NPC 在中文客户端
+# 未正确本地化时，按用户确认保留原文键并只译 fallback 文本（标记结构不变）。
+EXTRA_KEYS = {
+    "HandyNotes_BurningCrusade": ["{npc:6491:Spirit Healer}"],
+    "HandyNotes_WrathOfTheLichKing": ["{npc:6491:Spirit Healer}"],
+}
+
 
 def source_dir(addon: str) -> Path:
     """按插件返回权威源码根：升级版取镜像，其余取 _temp 快照。"""
@@ -284,6 +291,7 @@ def extract_kemayo(addon: Path):
     interface.add("Group")
     interface.add("Skyriding Glyphs")
     interface.add("Junk")
+    notes.update(EXTRA_KEYS.get(addon.name, []))
     return {
         "addon": addon.name,
         "family": FAMILIES.get(addon.name, "?"),

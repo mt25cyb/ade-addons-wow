@@ -15,7 +15,7 @@
 | `HandyNotes_LegionTreasures` | v57 | 镜像 | `HandyNotes_WrathOfTheLichKing` | v32 | 镜像（已注入） |
 | `HandyNotes_MidnightTreasures` | v74 | 快照 | | | |
 
-源码逐文件 SHA256 基线在 `master/source-hashes.txt`，共 536 条，路径带 `mirror/` 或 `snapshot/` 来源前缀。校验器对镜像来源放行与 `plugins/` 成果逐字节一致的差异（即 `--sync` 写入的本地化改动），其余差异一律视为上游变更。
+源码逐文件 SHA256 基线在 `master/source-hashes.txt`，共 568 条（首轮 536 条 + 镜像同步落入的文件），路径带 `mirror/` 或 `snapshot/` 来源前缀。校验器对镜像来源放行与 `plugins/` 成果逐字节一致的差异（即 `--sync` 写入的本地化改动），其余差异一律视为上游变更。
 
 ## 目录结构
 
@@ -37,7 +37,7 @@ Kemayo_HandyNotes/
     └── _kemayo_localedump_template.lua
 ```
 
-主档共 **2369 条**：2079 条 note/label 键 + 127 条动态拼接/函数返回片段 + 56 条 `ns.groups` 分组显示名 + 107 条 handler 界面文本。Directions 的 25 条 AceLocale 键已随支持移除。
+主档共 **2371 条**：2081 条 note/label 键（含 BC/WotLK 各 1 条 `EXTRA_KEYS` 白名单纯标记键）+ 127 条动态拼接/函数返回片段 + 56 条 `ns.groups` 分组显示名 + 107 条 handler 界面文本。Directions 的 25 条 AceLocale 键已随支持移除。
 
 ## 机制与改动范围
 
@@ -120,8 +120,9 @@ Kemayo_HandyNotes/
 
 - `python wow_Locales_zhCN/Kemayo_HandyNotes/_tools/_kemayo_verify.py`：11 个插件、简繁主档齐平、成果目录完整、Lua 语法全部通过。
 - 构建幂等：连续两次 `_kemayo_build.py` 后 578 个产物文件哈希差异为 0。
-- 源码哈希：536 条（带 `mirror/` / `snapshot/` 前缀），镜像侧与 `plugins/` 成果一致的同步差异已放行。
-- 2026-12-04 上游更新重做（本次）：8 个插件升级（v47/v27/v13/v83/v57/v54/v102/v51）并原生支持翻译；删除 Directions 全部项目产物；NATIVE 9 个只注入语言文件 + 加载行 + 原文直查，LEGACY 2 个保留旧补丁；接口键全部命中既有 107 键主档，仅新增 Dragonflight 1 条、Shadowlands 替换 1 条 note 译文；主档总键数 2369；11 个插件的本地化文件与加载行已同步至镜像，`--sync` 实写 Midnight 14 / WarWithin 19 个文件，其余因镜像已含一致内容无差异。
+- 源码哈希：568 条（带 `mirror/` / `snapshot/` 前缀），镜像侧与 `plugins/` 成果一致的同步差异已放行。
+- 2026-12-04 Spirit Healer 补译：BC/WotLK 的 `{npc:6491:Spirit Healer}` 经 `EXTRA_KEYS` 白名单进入 enUS 键表，简繁主档写 `{npc:6491:灵魂医者}` / `{npc:6491:靈魂醫者}`，成果与镜像已同步；`_kemayo_verify.py` 通过。术语已入 `wow_dict` 的 `npc` 分类（id 94244）。⚠ 不可在已同步镜像上直接重跑 `--extract`（会漏 dynamic 键），增量补键须用主档恢复键表。
+- 2026-12-04 上游更新重做（本次）：8 个插件升级（v47/v27/v13/v83/v57/v54/v102/v51）并原生支持翻译；删除 Directions 全部项目产物；NATIVE 9 个只注入语言文件 + 加载行 + 原文直查，LEGACY 2 个保留旧补丁；接口键全部命中既有 107 键主档，仅新增 Dragonflight 1 条、Shadowlands 替换 1 条 note 译文；主档总键数 2371；11 个插件的本地化文件与加载行已同步至镜像，`--sync` 实写 Midnight 14 / WarWithin 19 个文件，其余因镜像已含一致内容无差异（后续 Spirit Healer 补译另同步 BC/WotLK 语言文件）。
 - 运行报错修复（2026-11-30）：F3 旧扁平 handler 的 `handler.xml` 漏登记定义 `ns.AddTranslations` / `ns.L` 的 `locale.lua`，导致 `locale/zhCN.lua:5 attempt to call a nil value`、`conditions.lua:465 attempt to index local 'L'` 及 `Expansion`/`DayOfWeek` 连带为 nil。已在 `_kemayo_build.py` 中为 F3 在语言文件之前登记 `<Script file="locale.lua"/>`，并在 `_kemayo_verify.py` 增加 F3 加载顺序与 `local L = ns.L` 检查。
 - 实机译文补全（2026-11-30）：修复包裹器漏掉含撇号与带前导空格的界面文本（`What's notable?`、`" Chest"`、`Show waypoints for items you've already found?` 等 6 键）；补入 `ns.groups` 分组显示名 54 条（`Pepe`→佩佩、`Profession Knowledge`→专业知识点、`{npc:111573:Kosumoth}`→库苏莫斯等）；裸 `GROUP` 全局文本统一改为 `L["Group"]`＝分组；`formatting.lua` 增加原文键直查以支持带标记的分组名。`interface.enUS.json` 现为 107 键。
 - 实机设置项补全（2026-11-30）：Directions 的 8 条设置文本原为 `Directions.lua` 硬编码，现已包成 `L[...]`、补入 `enUS.lua` 与简繁主档（截图中的长说明、Icon Scale、Icon Alpha、Minimap 均已汉化）。Midnight/WarWithin/Dragonflight 的分组名 `GLYPHS` 暴雪全局文本原显示「雕文」，已改为 `L["Skyriding Glyphs"]`＝驭空术魔符／天空騎術雕紋（词典 id 94242）；全插件的 `BAG_FILTER_JUNK` 全局文本改为 `L["Junk"]`＝杂物／雜物，避免客户端显示「垃圾」，并加入校验器防止裸 `GLYPHS` / `BAG_FILTER_JUNK` 回归。

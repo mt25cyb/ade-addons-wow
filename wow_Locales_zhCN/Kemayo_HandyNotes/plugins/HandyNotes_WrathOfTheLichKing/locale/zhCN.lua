@@ -13,4 +13,5 @@ ns.AddTranslations("zhCN", {
     ["On ground by guild vendor"] = "在公会商人旁的地面上",
     ["Rare-spawn of {npc:32630}"] = "{npc:32630} 的稀有刷新",
     ["Upstairs; on empty bookshelf"] = "楼上；在空书架上",
+    ["{npc:6491:Spirit Healer}"] = "{npc:6491:灵魂医者}",
 })

@@ -7,7 +7,8 @@
     "Underwater",
     "Up in the trees",
     "Wanders the Bone Wastes",
-    "Watch for red rocks being thrown up; you can't target it before it leaves the ground"
+    "Watch for red rocks being thrown up; you can't target it before it leaves the ground",
+    "{npc:6491:Spirit Healer}"
   ],
   "groups": [],
   "dynamic": [],
