@@ -66,9 +66,20 @@ function M.Create(spec)
         self.dragging = nil
         ns.MinimapOrbit.Place(self, DB().minimapAngle)
     end)
+    -- Tooltip 标题固定为 TOC 本地化 Title；Metadata 碎片缺失时回退到 spec.name。
+    local function TooltipTitle()
+        if ns.Metadata and ns.Metadata.Title then
+            local _, title = ns.Metadata.Title(spec.addonName)
+            if title and title ~= "" then return title end
+        end
+        return spec.name
+    end
     btn:SetScript("OnEnter", function(self)
         highlight:Show()
-        if spec.onTooltip and spec.onTooltip(self) then GameTooltip:Show() end
+        GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+        GameTooltip:SetText(TooltipTitle(), 1, 1, 1)
+        if spec.onTooltip then spec.onTooltip(self) end
+        GameTooltip:Show()
     end)
     btn:SetScript("OnLeave", function()
         highlight:Hide()

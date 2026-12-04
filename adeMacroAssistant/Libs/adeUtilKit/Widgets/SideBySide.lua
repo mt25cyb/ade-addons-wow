@@ -14,8 +14,6 @@ local FACTORIES = {
     FontPair = S.FontPair,
     Range = S.Range,
     Edit = S.Edit,
-    Color = S.Color,
-    ToggleColor = S.ToggleColor,
 }
 
 --- 同行按钮：S.Execute 会自建行，不能并排；这里用 layout row + _MakeButton。

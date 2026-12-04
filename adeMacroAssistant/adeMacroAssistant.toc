@@ -3,7 +3,7 @@
 ## Title-zhCN: |cff00AAFF[ADE]|r 宏助手
 ## Title-zhTW: |cff00AAFF[ADE]|r 巨集助手
 ## Author: ADE 阿德
-## Version: v7-r002-b021
+## Version: v7-r002-b023
 ## Notes: Auto-creates class macros (cleanse, interrupt, combat res, etc.) and resizes the macro UI.
 ## Notes-zhCN: 按职业自动生成净化/打断/战复等宏，并调整宏界面尺寸。
 ## Notes-zhTW: 自動依職業產生淨化/打斷/戰復等巨集，並調整巨集介面尺寸。
