@@ -58,9 +58,13 @@ function S._MakeDropdown(row, colX, colW, spec, labelText)
         for _, item in ipairs(items) do
             local value = item.value
             local font = PreviewFont(value)
+            -- 单项禁用：item.disabled 或 spec.itemDisabled(value) 返回 true 时该项不可选。
+            local enabled = true
+            if item.disabled ~= nil then enabled = not item.disabled
+            elseif spec.itemDisabled then enabled = not spec.itemDisabled(value) end
             local radio = root:CreateRadio(item.text or tostring(value), function() return Current() == value end, function()
                 if spec.set then spec.set(value) else SetValue(spec.key, value) end
-            end)
+            end, enabled)
             if font then
                 radio:AddInitializer(function(button)
                     if button.fontString then button.fontString:SetFontObject(font) end

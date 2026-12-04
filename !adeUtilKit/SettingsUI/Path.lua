@@ -27,11 +27,15 @@ function S.WritePath(key, value)
 end
 
 function S.Apply(key)
-    if not ns.Clock then return end
-    if key == "frameLocked" and ns.Clock.ApplyLock then
-        ns.Clock.ApplyLock()
-    else
-        ns.Clock.ApplyAll()
+    -- 通用应用回调：adeTimePanel 走 ns.Clock；其他插件走 ns.ApplyAll。
+    if ns.Clock then
+        if key == "frameLocked" and ns.Clock.ApplyLock then
+            ns.Clock.ApplyLock()
+        else
+            ns.Clock.ApplyAll()
+        end
+    elseif ns.ApplyAll then
+        ns.ApplyAll()
     end
 end
 
