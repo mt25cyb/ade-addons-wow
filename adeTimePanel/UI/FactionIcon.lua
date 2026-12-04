@@ -87,15 +87,20 @@ local function Build()
             ns.ToggleSettings()
         end
     end)
---- 共用 tooltip：小地图图标也复用同一套（左键说明 + 时间数据）。
-function M.ShowTooltip(owner, anchor)
-    GameTooltip:SetOwner(owner, anchor or "ANCHOR_LEFT")
+--- 共用 tooltip 内容行；标题行由 MinimapButton 碎片统一设置为插件名。
+function M.AppendTooltip(owner)
     GameTooltip:AddLine(ns.L and ns.L.ICON_TIP or "Left-click: settings | Right-click: menu")
     -- 时间数据 tooltip：服务器/本地时间（自 EnhanceQoL Stream_Time 移植，排除副本与重置行）。
     local s = Settings() or {}
     if ns.TimeTooltip and ns.TimeTooltip.Append then
         ns.TimeTooltip.Append(owner, { use24 = s.use24 == true, showSeconds = false })
     end
+end
+
+--- 阵营图标自身 tooltip：设置 owner → 追加内容 → 显示。
+function M.ShowTooltip(owner, anchor)
+    GameTooltip:SetOwner(owner, anchor or "ANCHOR_LEFT")
+    M.AppendTooltip(owner)
     GameTooltip:Show()
 end
 

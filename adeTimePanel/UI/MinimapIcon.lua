@@ -1,7 +1,7 @@
 --[==[ ADE_TimePanel / UI/MinimapIcon.lua — 小地图图标（v7r2）
 图标材质交 MinimapButton 碎片解析：单独指定 > TOC IconAtlas > TOC IconTexture（路径/FileID）。
 左键：显示/隐藏时钟面板（ns.db.settings.shown，与设置页同源）；右键：复用阵营图标菜单；
-tooltip：复用阵营图标 tooltip（含时间数据）。位置/显隐由 MinimapButton 碎片维护。 ]==]
+tooltip：标题行为 TOC 本地化插件名（MinimapButton 碎片固定），内容复用阵营图标（含时间数据）。位置/显隐由 MinimapButton 碎片维护。 ]==]
 local addonName = ...
 local ns = _G.ADE_TimePanel or {}
 _G.ADE_TimePanel = ns
@@ -28,8 +28,9 @@ function M.Build()
             end
         end,
         onTooltip = function(self)
-            if ns.UI_FactionIcon and ns.UI_FactionIcon.ShowTooltip then
-                ns.UI_FactionIcon.ShowTooltip(self, "ANCHOR_LEFT")
+            -- 标题行（插件名）已由 MinimapButton 碎片设置，这里只追加内容。
+            if ns.UI_FactionIcon and ns.UI_FactionIcon.AppendTooltip then
+                ns.UI_FactionIcon.AppendTooltip(self)
                 return true
             end
             return false
