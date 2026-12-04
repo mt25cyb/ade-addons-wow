@@ -233,9 +233,9 @@ local function writeMountInfo(tooltip, tooltipName, info, opts)
 		if settings.mountCollectedEnabled then
 			local statusText = ns.colorize(status, color[1], color[2], color[3])
 			if settings.style == "single" then
-				value = ns.colorize(mountName, 1, 1, 1) .. " (" .. statusText .. ")"
+				value = ns.colorize(mountName, 1, 1, 1) .. statusText
 			else
-				value = mountName .. " (" .. statusText .. ")"
+				value = mountName .. statusText
 			end
 		else
 			value = settings.style == "single" and ns.colorize(mountName, 1, 1, 1) or mountName
