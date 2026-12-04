@@ -1,8 +1,8 @@
-## Interface: 120100,50504, 30405, 20506, 11509, 16001
+## Interface: 120107, 50504, 30405, 20506, 11509
 ## Title: HandyNotes: Classic and Cataclysm
 ## Notes: Where are the hidden treasures in the pre-and-post Cataclysm Classic zones?
 ## Author: Kemayo
-## Version: v12
+## Version: v13
 ## IconTexture: Interface\Icons\Ability_Spy
 ## DefaultState: enabled
 ## X-Category: Map
@@ -20,6 +20,6 @@ glue.lua
 
 mainline.lua [AllowLoadGameType standard, mists]
 
-classic.lua [AllowLoadGameType vanilla, tbc, wrath, camelot]
+classic.lua [AllowLoadGameType vanilla, tbc, wrath]
 # this was the cataclysm prepatch changes after the world was rearranged but before the new zones were available:
 classic_cataclysm.lua [AllowLoadGameType cata]

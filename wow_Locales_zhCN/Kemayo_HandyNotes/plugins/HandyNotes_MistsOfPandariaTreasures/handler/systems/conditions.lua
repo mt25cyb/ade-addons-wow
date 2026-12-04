@@ -1,6 +1,6 @@
 local myname, ns = ...
-local L = ns.L
 local Class = ns.Class
+local L = ns.L
 
 local GetPlayerAuraBySpellID = C_UnitAuras and C_UnitAuras.GetPlayerAuraBySpellID or _G.GetPlayerAuraBySpellID
 local issecretvalue = _G.issecretvalue or function() return false end
@@ -281,7 +281,7 @@ function ns.conditions.Faction:Matched()
         name, _, standingid = GetFactionInfoByID(self.id)
     end
     if name and standingid then
-        return self.rank <= standingid
+        return not self.rank or self.rank <= standingid
     end
 end
 function ns.conditions.Faction:Label()
@@ -464,7 +464,7 @@ ns.conditions.PlayerFaction = Condition:extends{classname = "PlayerFaction", CAC
 function ns.conditions.PlayerFaction:Label() return _G["FACTION_" .. strupper(self.id)] or self.id end
 function ns.conditions.PlayerFaction:Matched() return self.id == ns.playerFaction end
 
-ns.conditions.Outdoors = Condition:extends{classname = L["Outdoors"]}
+ns.conditions.Outdoors = Condition:extends{classname = "Outdoors"}
 function ns.conditions.Outdoors:Label() return L["Outdoors"] end
 function ns.conditions.Outdoors:Matched() return not IsIndoors() end
 
@@ -490,18 +490,21 @@ function ns.conditions.CalendarEvent:getEvent()
     local offset, day = self:getOffsets()
     for i=1, C_Calendar.GetNumDayEvents(offset, day) do
         local event = C_Calendar.GetDayEvent(offset, day, i)
-        if event.eventID == self.id then
+        if event and event.eventID == self.id then
             return self:Remember(event)
         end
     end
     return self:Remember(nil)
 end
-function ns.conditions.CalendarEvent:getOffsets(current)
+-- The day APIs take a month offset from whatever month the calendar shows, so
+-- this is where `current` falls relative to that.
+function ns.conditions.CalendarEvent:getOffsets(current, stayPut)
     -- we could call C_Calendar.SetMonth, but that'd jump the calendar around if it's open... so instead, work out the actual offset
     current = current or C_DateAndTime.GetCurrentCalendarTime()
     local selected = C_Calendar.GetMonthInfo()
-    local offset = (selected.month - current.month) + ((selected.year - current.year) * 12)
-    if offset >= 1 or offset <= -1 then
+    local offset = (current.month - selected.month) + ((current.year - selected.year) * 12)
+    -- a caller partway through reading the calendar can't have it move under it
+    if not stayPut and (offset >= 1 or offset <= -1) then
         -- calendar APIs only return information on events within the next month either way
         if not (_G.CalendarFrame and _G.CalendarFrame:IsVisible()) then
             -- calendar's not visible, so it's fine to move it around
@@ -521,8 +524,11 @@ function ns.conditions.CalendarEventStartTexture:getEvent()
     for i=1, C_Calendar.GetNumDayEvents(offset, day) do
         local event = C_Calendar.GetDayEvent(offset, day, i)
         if event and event.startTime then
-            local startoffset, startday = self:getOffsets(event.startTime)
-            for ii=1, C_Calendar.GetNumDayEvents(startoffset, startday) do
+            -- the calendar only answers about the month either side of the
+            -- one it shows, so an event started longer ago than that can't
+            -- be checked
+            local startoffset, startday = self:getOffsets(event.startTime, true)
+            for ii=1, (startoffset >= -1 and startoffset <= 1) and C_Calendar.GetNumDayEvents(startoffset, startday) or 0 do
                 local startEvent = C_Calendar.GetDayEvent(startoffset, startday, ii)
                 if startEvent and startEvent.iconTexture == self.id then
                     return self:Remember(event)
@@ -548,7 +554,7 @@ function ns.conditions.DayOfWeek:Label()
     if self.DAYS[self.id] then
         return _G["WEEKDAY_" .. self.DAYS[self.id]]
     end
-    return "day " .. self.id
+    return L["day %d"]:format(self.id)
 end
 function ns.conditions.DayOfWeek:Matched()
     return tonumber(date('%w')) == self.id
@@ -565,7 +571,8 @@ do
     }
     function ns.conditions.Vehicle:UnitID(unit)
         local guid = UnitGUID(unit)
-        if not guid then return end
+        -- secret while unit identity is restricted, and matching on it errors
+        if issecretvalue(guid) or not guid then return end
         local unit_type, id = guid:match("(%a+)-%d+-%d+-%d+-%d+-(%d+)-.+")
         if not (unit_type and valid_unit_types[unit_type]) then
             return
@@ -601,7 +608,7 @@ do
                 end
             end
             if #t == 0 then return end
-            return fs:format(string.join(', ', unpack(t)))
+            return fs:format(string.join(conditions.any and ' / ' or ', ', unpack(t)))
         end
         if conditions.SILENT then return end
         return fs:format(conditions:CompletionLabel())

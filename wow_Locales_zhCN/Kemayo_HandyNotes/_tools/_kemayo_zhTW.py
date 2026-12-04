@@ -89,18 +89,6 @@ def write_translations(path: Path, locale: str, entries):
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def write_directions(path: Path, entries):
-    lines = [
-        "-- HandyNotes_Directions v28 · zhTW 本地化（基准 enUS v28）",
-        'local L = LibStub("AceLocale-3.0"):NewLocale("HandyNotes_Directions", "zhTW")',
-        "if not L then return end",
-        "",
-    ]
-    for key, text in entries:
-        lines.append(f"L[{lua_quote(key)}] = {lua_quote(text)}")
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-
 def main():
     ref = json.loads((KEYS / "reference.zhTW.json").read_text(encoding="utf-8"))
     count = 0
@@ -118,10 +106,7 @@ def main():
                 target = convert(text)
             converted.append((key, target))
         dst = src.parent / "zhTW.lua"
-        if addon == "HandyNotes_Directions":
-            write_directions(dst, converted)
-        else:
-            write_translations(dst, "zhTW", converted)
+        write_translations(dst, "zhTW", converted)
         count += len(converted)
         print(f"{addon:45s} {len(converted):4d} 条，繁体参考命中 {hits:4d}")
     print(f"繁体主档生成完成，共 {count} 条")

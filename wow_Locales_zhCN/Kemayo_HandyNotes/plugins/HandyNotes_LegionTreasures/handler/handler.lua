@@ -1,26 +1,25 @@
 local myname, ns = ...
-local L = ns.L
 local _, myfullname = C_AddOns.GetAddOnInfo(myname)
 
 local HandyNotes = LibStub("AceAddon-3.0"):GetAddon("HandyNotes")
 local HL = LibStub("AceAddon-3.0"):NewAddon(myname, "AceEvent-3.0")
--- local L = LibStub("AceLocale-3.0"):GetLocale(myname, true)
+local L = ns.L
 ns.HL = HL
 
 local HBD = LibStub("HereBeDragons-2.0")
 
 ns.DEBUG = C_AddOns.GetAddOnMetadata(myname, "Version") == '@'..'project-version@'
 
-ns.CLASSIC = WOW_PROJECT_ID ~= WOW_PROJECT_MAINLINE
+-- Forever has its own project ID, but the retail client's UI and APIs
+ns.FOREVER = WOW_PROJECT_ID == WOW_PROJECT_CAMELOT
+ns.CLASSIC = WOW_PROJECT_ID ~= WOW_PROJECT_MAINLINE and not ns.FOREVER
 ns.CLASSICERA = WOW_PROJECT_ID == WOW_PROJECT_CLASSIC -- forever vanilla
-
-ns.run_caches = {}
 
 ---------------------------------------------------------
 -- All the utility code
 
 local mob_name = ns.mob_name
-local render_string, cache_string = ns.render_string, ns.cache_string
+local render_string, render_tokens, cache_string = ns.render_string, ns.render_tokens, ns.cache_string
 local work_out_texture = ns.work_out_texture
 local get_inactive_texture_variant = ns.get_inactive_texture_variant
 local get_upcoming_texture_variant = ns.get_upcoming_texture_variant
@@ -92,26 +91,29 @@ ns.point_upcoming = function(point)
     end
     return false
 end
-local get_point_info = function(point, isMinimap)
-    if point then
-        local label = work_out_label(point)
-        local icon = work_out_texture(point)
-        if not ns.point_active(point) then
-            icon = get_inactive_texture_variant(icon)
-        elseif ns.point_upcoming(point) then
-            icon = get_upcoming_texture_variant(icon)
-        end
-        if not isMinimap then
-            cache_string(point.label, point)
-            cache_string(point.note, point)
-            cache_loot(point.loot)
-            cache_loot(point.loot_shared)
-        end
-        return label, icon, point.scale, point.alpha or 1
+local get_point_icon = function(point, isMinimap)
+    local icon = work_out_texture(point)
+    if not ns.point_active(point) then
+        icon = get_inactive_texture_variant(icon)
+    elseif ns.point_upcoming(point) then
+        icon = get_upcoming_texture_variant(icon)
     end
+    -- The label isn't needed to draw a pin, but working it out is what asks the
+    -- client for an npc's name, so it's there by the time a tooltip wants it.
+    if point.npc then mob_name(point.npc) end
+    if not isMinimap then
+        cache_string(point.label, point)
+        cache_string(point.note, point)
+        cache_loot(point.loot)
+        cache_loot(point.loot_shared)
+    end
+    return icon
 end
-local get_point_info_by_coord = function(uiMapID, coord)
-    return get_point_info(ns.points[uiMapID] and ns.points[uiMapID][coord])
+local get_point_label_by_coord = function(uiMapID, coord)
+    local point = ns.points[uiMapID] and ns.points[uiMapID][coord]
+    if point then
+        return work_out_label(point)
+    end
 end
 
 do
@@ -201,11 +203,11 @@ local function createWaypoint(uiMapID, coord)
             x = x,
             y = y,
             setTracked = true,
-            title = get_point_info_by_coord(uiMapID, coord),
+            title = get_point_label_by_coord(uiMapID, coord),
         }
     elseif TomTom then
         TomTom:AddWaypoint(uiMapID, x, y, {
-            title = get_point_info_by_coord(uiMapID, coord),
+            title = get_point_label_by_coord(uiMapID, coord),
             persistent = nil,
             minimap = true,
             world = true
@@ -222,9 +224,18 @@ do
         local deltaX, deltaY = x2 - x1, y2 - y1
         return ((deltaX ^ 2) + (deltaY ^ 2)) ^ 0.5
     end
-    local function distanceSort(lhs, rhs)
-        local px, py = HBD:GetPlayerZonePosition()
-        return getDistance(px, py, HandyNotes:getXY(lhs)) > getDistance(px, py, HandyNotes:getXY(rhs))
+    -- World coordinates, because the map being clicked needn't be the one the
+    -- player is standing in
+    local function sortByDistance(points, uiMapID)
+        local px, py, pinstance = HBD:GetPlayerWorldPosition()
+        if not px then return end
+        local distances = {}
+        for _, rcoord in ipairs(points) do
+            local x, y = HandyNotes:getXY(rcoord)
+            local wx, wy, instance = HBD:GetWorldCoordinatesFromZone(x, y, uiMapID)
+            distances[rcoord] = (wx and instance == pinstance) and getDistance(px, py, wx, wy) or math.huge
+        end
+        table.sort(points, function(lhs, rhs) return distances[lhs] > distances[rhs] end)
     end
     function createWaypointForAll(uiMapID, coord)
         if not TomTom then return end
@@ -239,11 +250,11 @@ do
         -- Add waypoints in a useful order so we wind up with the closest one
         -- on the arrow. Not just doing TomTom:SetClosestWaypoint because I
         -- want to respect the crazy-arrow settings, and that forces it on.
-        table.sort(points, distanceSort)
+        sortByDistance(points, uiMapID)
         for _, rcoord in ipairs(points) do
             local x, y = HandyNotes:getXY(rcoord)
             TomTom:AddWaypoint(uiMapID, x, y, {
-                title = get_point_info_by_coord(uiMapID, rcoord),
+                title = get_point_label_by_coord(uiMapID, rcoord),
                 persistent = nil,
                 minimap = true,
                 world = true
@@ -274,7 +285,7 @@ local function hideGroupZone(uiMapID, coord)
 end
 
 local function sendToChat(uiMapID, coord)
-    local title = get_point_info_by_coord(uiMapID, coord)
+    local title = get_point_label_by_coord(uiMapID, coord)
     local x, y = HandyNotes:getXY(coord)
     local message = ("%s|cffffff00|Hworldmap:%d:%d:%d|h[%s]|h|r"):format(
         title and (title .. " ") or "",
@@ -295,6 +306,9 @@ local function sendToChat(uiMapID, coord)
 end
 
 do
+    local function group_name(point)
+        return (render_string(ns.groups[point.group] or point.group, point))
+    end
     local generateMenu = function(owner, rootDescription, uiMapID, coord, point)
         rootDescription:SetTag("MENU_WORLD_MAP_CONTEXT_"..myname)
         rootDescription:CreateTitle(myfullname)
@@ -307,7 +321,7 @@ do
         -- Specifically for TomTom, since it supports multiples:
         if TomTom and ns.PointHasRelatedPointsInZone(uiMapID, point) then
             rootDescription:CreateButton(
-                render_string((L["Create waypoint for all %s"]):format(point.group and (ns.groups[point.group] or point.group) or ("{achievement:%d}"):format(point.achievement)), point),
+                render_tokens(L["Create waypoint for all %s"]:format(point.group and group_name(point) or ("{achievement:%d}"):format(point.achievement))),
                 function() createWaypointForAll(uiMapID, coord) end
             )
         end
@@ -320,18 +334,18 @@ do
             rootDescription:CreateButton(L["Hide this point"], function() hideNode(uiMapID, coord) end)
         end
         if point.achievement then
-            rootDescription:CreateButton(render_string("Hide {achievement:" .. point.achievement .. "}", point), hideAchievement, point.achievement)
+            rootDescription:CreateButton(render_tokens(L["Hide %s"]:format(("{achievement:%d}"):format(point.achievement))), hideAchievement, point.achievement)
         end
         if point.group then
             if not ns.hiddenConfig.groupsHiddenByZone then
                 rootDescription:CreateButton(
-                    render_string(("Hide %s only in {zone:%s}"):format(ns.groups[point.group] or point.group, uiMapID), point),
+                    render_tokens(L["Hide %s only in %s"]:format(group_name(point), ("{zone:%d}"):format(uiMapID))),
                     function() hideGroupZone(uiMapID, coord) end
                 )
             end
             if not ns.hiddenConfig.groupsHidden then
                 rootDescription:CreateButton(
-                    render_string((ns.hiddenConfig.groupsHiddenByZone and L["Hide all %s"] or L["Hide %s in all zones"]):format(ns.groups[point.group] or point.group), point),
+                    (ns.hiddenConfig.groupsHiddenByZone and L["Hide all %s"] or L["Hide %s in all zones"]):format(group_name(point)),
                     function() hideGroup(uiMapID, coord) end
                 )
             end
@@ -386,9 +400,9 @@ do
         local state, value = next(t, prestate)
         while state do -- Have we reached the end of this zone?
             if value and ns.should_show_point(state, value, currentZone, isMinimap) then
-                local _, icon, scale, alpha = get_point_info(value, isMinimap)
-                scale = (scale or 1) * (icon and icon.scale or 1) * ns.db.icon_scale
-                return state, nil, icon, scale, ns.db.icon_alpha * alpha
+                local icon = get_point_icon(value, isMinimap)
+                local scale = (value.scale or 1) * (icon and icon.scale or 1) * ns.db.icon_scale
+                return state, nil, icon, scale, ns.db.icon_alpha * (value.alpha or 1)
             end
             state, value = next(t, state) -- Get next data
         end
@@ -399,7 +413,7 @@ do
         for _, cache in pairs(ns.run_caches) do
             table.wipe(cache)
         end
-        HL:RefreshProviders()
+        HL:RefreshProviders(minimap)
         currentZone = uiMapID
         isMinimap = minimap
         return iter, ns.points[uiMapID], nil
@@ -432,7 +446,7 @@ function HL:OnInitialize()
     self:RegisterEvent("CRITERIA_EARNED", "RefreshOnEvent")
     self:RegisterEvent("BAG_UPDATE", "RefreshOnEvent")
     self:RegisterEvent("QUEST_TURNED_IN", "RefreshOnEvent")
-    if WOW_PROJECT_ID == WOW_PROJECT_MAINLINE then
+    if not ns.CLASSIC then
         self:RegisterEvent("SHOW_LOOT_TOAST", "RefreshOnEvent")
         self:RegisterEvent("GARRISON_FOLLOWER_ADDED", "RefreshOnEvent")
         self:RegisterEvent("UNIT_ENTERING_VEHICLE", "RefreshOnUnitEvent", "player")
@@ -485,15 +499,19 @@ do
             --  until event dispatch has completed" -- so getting valid data
             --  right away seems good.
             self:Refresh()
-        elseif restrictionState ~= Enum.AddOnRestrictionState.Inactive then
+        elseif restrictionState == Enum.AddOnRestrictionState.Inactive then
+            -- the restriction lifted, so what it hid is readable again
             bucket:Show()
         end
     end
-    function HL:RefreshProviders()
-        if ns.RouteMiniMapDataProvider then
-            ns.RouteMiniMapDataProvider:UpdateMinimapRoutes()
-        end
-        if ns.MapSystem then
+    -- HandyNotes asks for the minimap's nodes and the world map's separately,
+    -- so each only needs to rebuild its own routes and pins.
+    function HL:RefreshProviders(isMinimap)
+        if isMinimap then
+            if ns.RouteMiniMapDataProvider then
+                ns.RouteMiniMapDataProvider:UpdateMinimapRoutes()
+            end
+        elseif ns.MapSystem then
             ns.MapSystem:UpdateProviders()
         end
     end

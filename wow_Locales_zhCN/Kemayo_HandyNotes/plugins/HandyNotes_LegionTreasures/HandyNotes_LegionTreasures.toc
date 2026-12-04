@@ -1,8 +1,8 @@
-## Interface: 120100, 120007
+## Interface: 120107
 ## Title: HandyNotes: Legion Treasures and Rares
 ## Notes: Where are the hidden treasures in Legion?
 ## Author: Kemayo
-## Version: v56
+## Version: v57
 ## IconTexture: Interface\Icons\Ability_Spy
 ## DefaultState: enabled
 ## X-Category: Map
@@ -11,11 +11,13 @@
 ## X-Wago-ID: 0mKOnY6x
 ## SavedVariables: HandyNotes_LegionTreasuresDB
 ## RequiredDeps: HandyNotes
+## AllowLoadGameType: standard
 
 handler\handler.xml
 locale\zhCN.lua
 locale\zhTW.lua
 
+constants.lua
 legion.lua
 
 zones\BrokenIsles.lua

@@ -306,15 +306,16 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
 - 遗留：部分词条**翻译有误**，待后续单独精修（见踩坑记录第 9 条）。
 - 已完成文件：`Krowi_..._zhCN.lua`（46 键齐平，同步至镜像 `Localization/zhCN.lua`）。
 
-### Kemayo HandyNotes 系列（E 类源码级改造 + 简繁成果目录，2026-11-30）
+### Kemayo HandyNotes 系列（E 类源码级改造 + 简繁成果目录，2026-12-04 重做）
 
-- 目标：`_temp/_Map_Addons_Kemayo/` 下 12 个 Kemayo HandyNotes 子插件，按官方翻译手册区分「handler 界面文本」与「插件 note/label」两类文本。
-- 机制分四族：BFA/Midnight 已有新 handler 翻译钩子；ClassicCataclysm/Mists/TreasureHunter 为 systems 旧 handler；BurningCrusade 等 6 个为扁平旧 handler；Directions 为独立 AceLocale。按已确认方案走**最小翻译钩子移植**，不整包替换 handler，不做 D 类外挂补丁。
-- 成果目录：`Kemayo_HandyNotes/plugins/<AddonName>/`（12 个完整插件，可手动复制到 AddOns）；主档 `Kemayo_HandyNotes/master/` 为唯一权威，源快照 `_temp/_Map_Addons_Kemayo/` 只读。
-- 规模：2391 条译文（2078 note/label + 127 动态拼接/函数片段 + 54 分组显示名 + 107 界面文本 + 25 Directions AceLocale）。简体参考 Zarillion 命中 227 条；繁体由简体经 OpenCC `s2twp` 转换并优先采用 Zarillion 繁体参考 64 条，术语写入 `wow_dict`（id 94236–94242）。实机反馈后已补含撇号/前导空格的 6 条界面文本、54 条 `ns.groups` 分组名，将裸 `GROUP` 全局文本改为 `L["Group"]`＝分组；Directions 8 条硬编码设置文本已包 `L[...]` 并汉化；`GLYPHS` 全局文本改为 `L["Skyriding Glyphs"]`＝驭空术魔符／天空騎術雕紋；`BAG_FILTER_JUNK` 全局文本改为 `L["Junk"]`＝杂物／雜物；函数返回与字符串拼接的 127 条动态片段已纳入主档并在构建时按 key 包裹，运行时上色与拼接结构保留。
-- 工具链：`_kemayo_extract.py` / `_kemayo_zhTW.py` / `_kemayo_build.py` / `_kemayo_verify.py` 均在 `wow_Locales_zhCN/Kemayo_HandyNotes/_tools/`；详细命令、安装步骤、存疑译文与重装流程见该目录 `_README.md`，开发计划见 `_Locales_Kemayo_HandyNotes-DevPlan.md`。
-- 校验：12 插件简繁主档齐平、567 个成果文件 Lua 语法通过、构建幂等差异 0、源快照哈希 504 条一致。实机报错暴露 F3 `handler.xml` 漏登记 `locale.lua`，已修复并加入校验器。镜像未安装这些插件，未登记 `zhcn_*` 三脚本，也未做游戏内 `/reload` 验证。
-- 上游反馈（不含 Directions）：`Kemayo_HandyNotes/_feedback/` 的 F1/F2/F3 三个按 handler 机制分组的「仅改动文件 + diff」zip 已于 2026-12-01 通过 GitHub/CurseForge issue 附件发送完毕（本地 zip 已清理）；英文反馈稿与中文备忘稿保留为发送记录，不用 PR。
+- 目标：11 个 Kemayo HandyNotes 子插件（用户指令删除 `HandyNotes_Directions` 支持），按官方翻译手册区分「handler 界面文本」与「插件 note/label」两类文本。
+- 机制分两族：NATIVE 9 个（BFA/Midnight + 8 个 2026-12-04 升级插件，官方 handler 已自带 `ns.AddTranslations` / `ns.translate` / `localedump.lua`）只注入语言文件、加载行与原文直查；LEGACY 2 个（WarWithin、WotLK 旧扁平 handler）沿用最小翻译钩子移植补丁。不整包替换 handler，不做 D 类外挂补丁。
+- 源码基线：8 个升级插件 + WotLK 读 `z-ref_retail_Interface_AddOns` 镜像，Midnight / WarWithin 读 `_temp/_Map_Addons_Kemayo` 快照；`_temp` 保持只读。版本为 BFA v47 / BC v27 / Classic v13 / DF v83 / Legion v57 / Mists v54 / SL v102 / TH v51 / Midnight v74 / WarWithin v112 / WotLK v32。
+- 成果目录：`Kemayo_HandyNotes/plugins/<AddonName>/`（11 个完整插件，可手动复制到 AddOns）；主档 `Kemayo_HandyNotes/master/` 为唯一权威。`_kemayo_build.py --sync` 会把与源码不同的本地化文件写回镜像中已安装的插件（本次实写 Midnight 14 / WarWithin 19 个文件，其余镜像已含一致内容）；不走 `zhcn_sync.py`。
+- 规模：2369 条译文（2079 note/label + 127 动态拼接/函数片段 + 56 分组显示名 + 107 界面文本）。简体参考 Zarillion 命中 227 条；繁体由简体经 OpenCC `s2twp` 转换并优先采用 Zarillion 繁体参考 64 条，术语写入 `wow_dict`（id 94236–94242）。`GLYPHS` / `BAG_FILTER_JUNK` 暴雪全局文本已改为 `L["Skyriding Glyphs"]`＝驭空术魔符／天空騎術雕紋、`L["Junk"]`＝杂物／雜物；127 条动态片段在构建时按 key 包裹，运行时上色与拼接结构保留。
+- 工具链：`_kemayo_extract.py` / `_kemayo_zhTW.py` / `_kemayo_build.py` / `_kemayo_verify.py` 均在 `wow_Locales_zhCN/Kemayo_HandyNotes/_tools/`；详细命令、安装步骤、存疑译文与上游更新流程见该目录 `_README.md`，开发计划见 `_Locales_Kemayo_HandyNotes-DevPlan.md`。
+- 校验：11 插件简繁主档齐平、578 个成果文件 Lua 语法通过、连续构建哈希差异 0、源码哈希 536 条（镜像同步差异按成果一致性放行）。镜像 11 个插件的 `locale/{zhCN,zhTW}.lua`、`handler/locale/{zhCN,zhTW}.lua` 与加载行逐插件复查通过；尚未做游戏内 `/reload` 验证。
+- 上游反馈（不含 Directions）：`Kemayo_HandyNotes/_feedback/` 的 F1/F2/F3 三个按 handler 机制分组的「仅改动文件 + diff」zip 已于 2026-12-01 通过 GitHub/CurseForge issue 附件发送完毕（本地 zip 已清理）；英文反馈稿与中文备忘稿保留为发送记录，不用 PR。上游 2026-12-04 的更新已采纳同构的翻译机制。
 
 ### MinimalArchaeology（A-①：AceLocale，文件存在但译文残缺）
 

@@ -2,33 +2,25 @@
 ..\FrameXML\UI.xsd">
 
 <Script file="lib\Krowi_WorldMapButtons-1.4.lua"/>
-<Script file="locale.lua"/>
+
+<Include file="systems\systems.xml"/>
+
+<Script file="locale\frFR.lua"/>
 <Script file="locale\zhCN.lua"/>
 <Script file="locale\zhTW.lua"/>
 
 <Script file="util.lua"/>
-<Script file="class.lua"/>
-<Script file="formatting.lua"/>
 <Script file="icons.lua"/>
 <Script file="points.lua"/>
 <Script file="handler.lua"/>
 <Script file="tooltip.lua"/>
-<Script file="areapoi.lua"/>
-<Script file="conditions.lua"/>
-<Script file="notable.lua"/>
 <Script file="visibility.lua"/>
 <Script file="config.lua"/>
 <Script file="overlay.lua"/>
+<Script file="localedump.lua"/>
 
-<Script file="rewards\base.lua"/>
-<Script file="rewards\item.lua"/>
-<Script file="rewards\upgradeloot.lua"/>
-
-<Script file="providers\system\pins.lua"/>
-<Script file="providers\system\lines.lua"/>
 <Script file="providers\decorations.lua"/>
 <Script file="providers\routes.lua"/>
 <Script file="providers\routes_minimap.lua"/>
 
-<Script file="localedump.lua"/>
 </Ui>

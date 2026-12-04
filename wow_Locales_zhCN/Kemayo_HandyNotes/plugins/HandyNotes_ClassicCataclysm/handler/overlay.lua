@@ -1,6 +1,6 @@
 local myname, ns = ...
-local L = ns.L
 local _, myfullname = C_AddOns.GetAddOnInfo(myname)
+local L = ns.L
 
 local Krowi = LibStub("Krowi_WorldMapButtons-1.4")
 

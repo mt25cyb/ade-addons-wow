@@ -1,10 +1,10 @@
-## Interface: 120100, 120007
+## Interface: 120107
 ## Title: HandyNotes: Dragonflight Treasures
 ## Title-ruRU: HandyNotes: Сокровища на Драконьих островах
 ## Notes: Where are the hidden treasures in the Dragon Isles?
 ## Notes-ruRU: Показывает на карте, где спрятаны сокровища на Драконьих островах
 ## Author: Kemayo
-## Version: v82
+## Version: v83
 ## DefaultState: enabled
 ## X-Category: Map
 ## X-eMail: kemayo @ gmail DOT com
@@ -12,11 +12,13 @@
 ## X-Wago-ID: ME6gxnK1
 ## SavedVariables: HandyNotes_DragonflightTreasuresDB
 ## RequiredDeps: HandyNotes
+## AllowLoadGameType: standard
 
 handler\handler.xml
 locale\zhCN.lua
 locale\zhTW.lua
 
+constants.lua
 dragonflight.lua
 
 zones\DragonIsles.lua

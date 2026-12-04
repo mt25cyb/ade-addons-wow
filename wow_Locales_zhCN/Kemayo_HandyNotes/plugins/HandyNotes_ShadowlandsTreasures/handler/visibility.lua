@@ -32,30 +32,31 @@ local function isNotable(point, lootable)
 end
 ns.PointIsNotable = isNotable
 
+-- Every point in a zone asks the same question, and answering it walks up the
+-- map's parents.
+local zoneHiddenCache = {}
+ns.run_caches.zoneHidden = zoneHiddenCache
 local zoneHidden
 zoneHidden = function(uiMapID)
+    local cached = zoneHiddenCache[uiMapID]
+    if cached ~= nil then return cached end
+    local hidden = false
     if ns.db.zonesHidden[uiMapID] then
-        return true
+        hidden = true
+    else
+        local info = C_Map.GetMapInfo(uiMapID)
+        if info and info.parentMapID then
+            hidden = zoneHidden(info.parentMapID)
+        end
     end
-    local info = C_Map.GetMapInfo(uiMapID)
-    if info and info.parentMapID then
-        return zoneHidden(info.parentMapID)
-    end
-    return false
+    zoneHiddenCache[uiMapID] = hidden
+    return hidden
 end
 local achievementHidden = function(achievement)
     if not achievement then return false end
     return ns.db.achievementsHidden[achievement]
 end
 
-
--- One condition per spell, built on demand: these get asked about once per
--- point per draw, and the condition is what knows to hold its answer through
--- combat, when the aura itself reads as secret.
-local mapSpellAura = setmetatable({}, {__index = function(self, spellid)
-    self[spellid] = ns.conditions.AuraActive(spellid)
-    return self[spellid]
-end})
 local function showOnMapType(point, uiMapID, isMinimap)
     -- nil means to respect the preferences, but points can override
     if isMinimap then
@@ -67,14 +68,17 @@ local function showOnMapType(point, uiMapID, isMinimap)
             end
             return ns.conditions.check(point.minimap)
         end
-        local spellid = ns.map_spellids[uiMapID]
-        if spellid and (spellid == true or mapSpellAura[spellid]:Test()) then
-            return false
-        end
         return ns.db.show_on_minimap
     end
     if point.worldmap ~= nil then return point.worldmap end
     return ns.db.show_on_world
+end
+
+-- false while any loot that might drop for this character is still missing,
+-- true once it is all accounted for, and nil if there is none to judge by.
+local function lootIsFound(loot)
+    if not (loot and hasKnowableLoot(loot, true)) then return end
+    return allLootKnown(loot, true)
 end
 
 local function PointIsFound(point)
@@ -96,12 +100,20 @@ local function PointIsFound(point)
 
     -- from here on it's actually found:
     local found
-    if point.loot and hasKnowableLoot(point.loot, true) then
-        -- has knowable loot that might drop
-        if not allLootKnown(point.loot, true) then
-            return false
-        end
+    local lootFound = lootIsFound(point.loot)
+    if lootFound ~= nil then
+        if not lootFound then return false end
         found = true
+    end
+    -- A rare whose own loot is all in the shared pool would otherwise be found
+    -- as soon as its achievement criterion was, which hides it while it can
+    -- still drop you something.
+    if ns.db.notable_shared then
+        local sharedFound = lootIsFound(point.loot_shared)
+        if sharedFound ~= nil then
+            if not sharedFound then return false end
+            found = true
+        end
     end
     if point.achievement and not point.achievementNotFound then
         if not isAchieved(point) then
@@ -141,7 +153,7 @@ ns.should_show_point = function(coord, point, currentZone, isMinimap)
     if achievementHidden(point.achievement) then
         return false
     end
-    if point.group and ns.db.groupsHidden[point.group] or ns.db.groupsHiddenByZone[currentZone][point.group] then
+    if point.group and (ns.db.groupsHidden[point.group] or ns.db.groupsHiddenByZone[currentZone][point.group]) then
         return false
     end
     if point.ShouldShow then

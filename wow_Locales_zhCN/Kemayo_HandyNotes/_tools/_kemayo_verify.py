@@ -10,10 +10,8 @@ from pathlib import Path
 from luaparser import ast
 
 import _kemayo_extract as kx
-from _kemayo_build import DIRECTIONS_OPTION_KEYS
 
 ROOT = Path(__file__).resolve().parents[3]
-SRC = ROOT / "_temp/_Map_Addons_Kemayo"
 SUB = ROOT / "wow_Locales_zhCN/Kemayo_HandyNotes"
 MASTER = SUB / "master"
 PLUGINS = SUB / "plugins"
@@ -40,29 +38,33 @@ def marker_sig(s):
 
 
 def expect_keys(addon):
-    if addon == "HandyNotes_Directions":
-        text = (SRC / addon / "enUS.lua").read_text(encoding="utf-8")
-        keys = [m.group(1) for line in text.splitlines()
-                if (m := re.match(r'L\["(.+?)"\]\s*=\s*true', line))]
-        return list(dict.fromkeys(keys + DIRECTIONS_OPTION_KEYS))
     data = json.loads((KEYS / (addon + ".enUS.json")).read_text(encoding="utf-8"))
     return list(dict.fromkeys(data["notes"] + data.get("groups", []) + data.get("dynamic", [])))
 
 
 def check_source_hashes(errors):
     if not HASH_FILE.exists():
-        errors.append("缺少源快照哈希基线")
+        errors.append("缺少源码哈希基线")
         return
     actual = []
     for line in sorted(HASH_FILE.read_text(encoding="utf-8").splitlines()):
         h, rel = line.split("  ", 1)
-        f = SRC / rel
+        tag, _, rest = rel.partition("/")
+        if tag not in ("mirror", "snapshot"):
+            errors.append(f"哈希基线来源标记无效: {rel}")
+            continue
+        addon, _, sub = rest.partition("/")
+        base = kx.MIRROR if tag == "mirror" else kx.SRC
+        f = base / addon / sub
         if not f.exists():
-            errors.append(f"源快照缺失: {rel}")
+            errors.append(f"源码缺失: {rel}")
             continue
         now = hashlib.sha256(f.read_bytes()).hexdigest()
         if now != h:
-            errors.append(f"源快照被改动: {rel}")
+            # 镜像已同步我方成果时放行；其他差异一律视为上游变更。
+            built = PLUGINS / addon / sub
+            if tag != "mirror" or not built.exists() or built.read_bytes() != f.read_bytes():
+                errors.append(f"源码被改动: {rel}")
         actual.append(rel)
     if len(actual) < 400:
         errors.append(f"哈希基线条目过少: {len(actual)}")
@@ -84,7 +86,7 @@ def check_master(addon, locale, errors):
     if got != exp:
         errors.append(f"{addon}/{locale}: 键序不一致 {len(got)}/{len(exp)}")
     for key, text in entries:
-        if not text and not (addon == "HandyNotes_Directions" and key == "The "):
+        if not text:
             errors.append(f"{addon}/{locale}: 空译文 {key[:60]!r}")
             continue
         if marker_sig(key) != marker_sig(text):
@@ -144,12 +146,6 @@ def check_plugin(addon, errors):
             if locale not in text:
                 errors.append(f"{addon}: TOC 未登记 {locale}")
 
-    if family == "F4":
-        for locale in ("zhCN.lua", "zhTW.lua"):
-            if not (dest / locale).exists():
-                errors.append(f"{addon}: 缺少根目录 {locale}")
-        return
-
     for locale in ("zhCN.lua", "zhTW.lua"):
         if not (dest / "locale" / locale).exists():
             errors.append(f"{addon}: 缺少 locale/{locale}")
@@ -171,15 +167,24 @@ def check_plugin(addon, errors):
         if re.search(r"(?<![\w.])GROUP(?![\w])", text):
             errors.append(f"{addon}: {rel} 仍有裸 GROUP 全局文本")
 
-    if family in ("F2", "F3"):
-        base = dest / "handler/systems" if family == "F2" else dest / "handler"
-        if "ns.translation_key" not in (base / "formatting.lua").read_text(encoding="utf-8"):
+    if family == "NATIVE":
+        if not (dest / "handler/systems/locale.lua").exists():
+            errors.append(f"{addon}: 官方原生 handler 缺少 systems/locale.lua")
+        if not (dest / "handler/localedump.lua").exists():
+            errors.append(f"{addon}: 官方原生 handler 缺少 localedump.lua")
+        fmt = (dest / "handler/systems/formatting.lua").read_text(encoding="utf-8")
+        if "local raw = ns.translate(s)" not in fmt:
+            errors.append(f"{addon}: formatting.lua 缺少原文直查")
+        if "ns.translation_key" not in fmt:
+            errors.append(f"{addon}: formatting.lua 缺少翻译钩子")
+    else:
+        if not (dest / "handler/locale.lua").exists():
+            errors.append(f"{addon}: 缺少 handler/locale.lua")
+        if "ns.translation_key" not in (dest / "handler/formatting.lua").read_text(encoding="utf-8"):
             errors.append(f"{addon}: formatting.lua 缺少翻译钩子")
         if "localedump.lua" not in xml:
             errors.append(f"{addon}: handler.xml 未登记 localedump.lua")
-        if family == "F2" and "locale.lua" not in (dest / "handler/systems/systems.xml").read_text(encoding="utf-8"):
-            errors.append(f"{addon}: systems.xml 未登记 locale.lua")
-        if family == "F3" and '<Script file="locale.lua"/>' not in xml:
+        if '<Script file="locale.lua"/>' not in xml:
             errors.append(f"{addon}: handler.xml 未登记 locale.lua")
 
 

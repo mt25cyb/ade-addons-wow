@@ -1,6 +1,6 @@
 local myname, ns = ...
-local L = ns.L
 local Class = ns.Class
+local L = ns.L
 
 local GetPlayerAuraBySpellID = C_UnitAuras and C_UnitAuras.GetPlayerAuraBySpellID or _G.GetPlayerAuraBySpellID
 local issecretvalue = _G.issecretvalue or function() return false end
@@ -281,7 +281,7 @@ function ns.conditions.Faction:Matched()
         name, _, standingid = GetFactionInfoByID(self.id)
     end
     if name and standingid then
-        return self.rank <= standingid
+        return not self.rank or self.rank <= standingid
     end
 end
 function ns.conditions.Faction:Label()
@@ -464,7 +464,7 @@ ns.conditions.PlayerFaction = Condition:extends{classname = "PlayerFaction", CAC
 function ns.conditions.PlayerFaction:Label() return _G["FACTION_" .. strupper(self.id)] or self.id end
 function ns.conditions.PlayerFaction:Matched() return self.id == ns.playerFaction end
 
-ns.conditions.Outdoors = Condition:extends{classname = L["Outdoors"]}
+ns.conditions.Outdoors = Condition:extends{classname = "Outdoors"}
 function ns.conditions.Outdoors:Label() return L["Outdoors"] end
 function ns.conditions.Outdoors:Matched() return not IsIndoors() end
 
@@ -554,7 +554,7 @@ function ns.conditions.DayOfWeek:Label()
     if self.DAYS[self.id] then
         return _G["WEEKDAY_" .. self.DAYS[self.id]]
     end
-    return "day " .. self.id
+    return L["day %d"]:format(self.id)
 end
 function ns.conditions.DayOfWeek:Matched()
     return tonumber(date('%w')) == self.id
@@ -571,7 +571,8 @@ do
     }
     function ns.conditions.Vehicle:UnitID(unit)
         local guid = UnitGUID(unit)
-        if not guid then return end
+        -- secret while unit identity is restricted, and matching on it errors
+        if issecretvalue(guid) or not guid then return end
         local unit_type, id = guid:match("(%a+)-%d+-%d+-%d+-%d+-(%d+)-.+")
         if not (unit_type and valid_unit_types[unit_type]) then
             return
@@ -607,7 +608,7 @@ do
                 end
             end
             if #t == 0 then return end
-            return fs:format(string.join(', ', unpack(t)))
+            return fs:format(string.join(conditions.any and ' / ' or ', ', unpack(t)))
         end
         if conditions.SILENT then return end
         return fs:format(conditions:CompletionLabel())

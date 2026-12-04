@@ -1,9 +1,11 @@
-## Changed in v50
+## Changed in v51
 
-* Gorgrond: stop showing the long-removed Sunken Treasure
+* Updated for 12.1.7
 * Bring in systems improvements from [my Midnight plugin](https://www.curseforge.com/wow/addons/handynotes-midnight-treasures), notably:
-    * Update Krowi_WorldMapButtons-1.4 to v11
-    * Performance improvements for points with routes
-    * Avoid some taint issues with points that have no loot
-    * Rares dropping mounts, toys or pets could show as less notable
+    * Achievement rewards now show your progress
+    * Requirement text shows "or" groups as alternatives
+    * Translation support for the map button menu, options, and loot tooltips
+    * Performance improvements when refreshing maps
+    * Avoid a secret error when checking for vehicle status
+    * Don't duplicate some tooltip lines when showing certain types of related point
 

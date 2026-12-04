@@ -1,8 +1,8 @@
-## Interface: 120100, 120007
+## Interface: 120107
 ## Title: HandyNotes: Shadowlands Treasures
 ## Notes: Where are the hidden treasures in the Shadowlands?
 ## Author: Kemayo
-## Version: v101
+## Version: v102
 ## DefaultState: enabled
 ## X-Category: Map
 ## X-eMail: kemayo @ gmail DOT com
@@ -10,6 +10,7 @@
 ## X-Wago-ID: Mj6jYMNR
 ## SavedVariables: HandyNotes_ShadowlandsTreasuresDB
 ## RequiredDeps: HandyNotes
+## AllowLoadGameType: standard
 
 handler\handler.xml
 locale\zhCN.lua

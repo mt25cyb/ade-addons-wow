@@ -13,24 +13,49 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / "_temp/_Map_Addons_Kemayo"
+MIRROR = ROOT / "z-ref_retail_Interface_AddOns"
 REF = ROOT / "_temp/_Map_Addons_Zarillion"
 OUT = ROOT / "wow_Locales_zhCN/Kemayo_HandyNotes/master/keys"
 HASH_OUT = ROOT / "wow_Locales_zhCN/Kemayo_HandyNotes/master/source-hashes.txt"
 
-FAMILIES = {
-    "HandyNotes_BattleForAzerothTreasures": "F1",
-    "HandyNotes_MidnightTreasures": "F1",
-    "HandyNotes_ClassicCataclysm": "F2",
-    "HandyNotes_MistsOfPandariaTreasures": "F2",
-    "HandyNotes_TreasureHunter": "F2",
-    "HandyNotes_BurningCrusade": "F3",
-    "HandyNotes_DragonflightTreasures": "F3",
-    "HandyNotes_LegionTreasures": "F3",
-    "HandyNotes_ShadowlandsTreasures": "F3",
-    "HandyNotes_WarWithin": "F3",
-    "HandyNotes_WrathOfTheLichKing": "F3",
-    "HandyNotes_Directions": "F4",
+# 2026-12-04 上游更新：8 个插件的 handler 已原生支持翻译；WotLK 镜像沿用此前注入版本。
+MIRROR_SOURCES = {
+    "HandyNotes_BattleForAzerothTreasures",
+    "HandyNotes_BurningCrusade",
+    "HandyNotes_ClassicCataclysm",
+    "HandyNotes_DragonflightTreasures",
+    "HandyNotes_LegionTreasures",
+    "HandyNotes_MistsOfPandariaTreasures",
+    "HandyNotes_ShadowlandsTreasures",
+    "HandyNotes_TreasureHunter",
+    "HandyNotes_WrathOfTheLichKing",
 }
+
+# NATIVE = 官方 handler 已自带 ns.AddTranslations / ns.translate / localedump
+# LEGACY = 旧扁平 handler，仍需注入翻译机制（WarWithin、WotLK）
+FAMILIES = {
+    "HandyNotes_BattleForAzerothTreasures": "NATIVE",
+    "HandyNotes_MidnightTreasures": "NATIVE",
+    "HandyNotes_BurningCrusade": "NATIVE",
+    "HandyNotes_ClassicCataclysm": "NATIVE",
+    "HandyNotes_DragonflightTreasures": "NATIVE",
+    "HandyNotes_LegionTreasures": "NATIVE",
+    "HandyNotes_MistsOfPandariaTreasures": "NATIVE",
+    "HandyNotes_ShadowlandsTreasures": "NATIVE",
+    "HandyNotes_TreasureHunter": "NATIVE",
+    "HandyNotes_WarWithin": "LEGACY",
+    "HandyNotes_WrathOfTheLichKing": "LEGACY",
+}
+
+
+def source_dir(addon: str) -> Path:
+    """按插件返回权威源码根：升级版取镜像，其余取 _temp 快照。"""
+    return MIRROR if addon in MIRROR_SOURCES else SRC
+
+
+def source_tag(addon: str) -> str:
+    return "mirror" if addon in MIRROR_SOURCES else "snapshot"
+
 
 TOKEN = re.compile(r"\{([a-z.]+):([^:}]+):?([^}]*)\}")
 ASSIGN = re.compile(r"\b(note|label)\s*=\s*")
@@ -349,7 +374,7 @@ def main():
     if args.extract:
         canonical_interface = set()
         for name in FAMILIES:
-            addon = SRC / name
+            addon = source_dir(name) / name
             if not addon.exists():
                 raise SystemExit(f"缺少源码目录: {addon}")
             data = extract_kemayo(addon)
@@ -361,10 +386,11 @@ def main():
 
         lines = []
         for name in sorted(FAMILIES):
-            for f in sorted((SRC / name).rglob("*")):
+            base = source_dir(name)
+            for f in sorted((base / name).rglob("*")):
                 if f.is_file():
                     h = hashlib.sha256(f.read_bytes()).hexdigest()
-                    lines.append(f"{h}  {f.relative_to(SRC).as_posix()}")
+                    lines.append(f"{h}  {source_tag(name)}/{name}/{f.relative_to(base / name).as_posix()}")
         HASH_OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
         print(f"提取完成：{len(FAMILIES)} 个插件，界面文本 {len(canonical_interface)} 键，哈希 {len(lines)} 条")
 

@@ -227,7 +227,7 @@ ns.RegisterPoints(1525, { -- Revendreth
     }
 }, {
     note="Bring the {item:187811:Spectral Feed} (63.7, 61.7) to the {npc:181660:Lost Soul} (63, 42), use /chicken at it, then give it the feed",
-    covenant=Enum.CovenantType.NightFae,
+    hide_before=ns.conditions.Covenant(Enum.CovenantType.NightFae),
     atlas="sanctumupgrades-nightfae-32x32",
     minimap=true,
     group="soulshape",
@@ -595,8 +595,9 @@ ns.RegisterPoints(1525, {
         npc=166393,
         loot={
             183729, -- Filth-Splattered Headcover
+            {182704, quest=62180, covenant=Enum.CovenantType.Venthyr}, -- Green Muck Dye
         },
-        note="When {quest:57443:Dirty Job Demolition Detail} world quest is up, open a Rubbish Box and use {spell:324115} into the water",
+        note="Use a Rubbish Box and use {spell:324115:Throw Rubbish} into the water to summon {npc:166318:Violent Muckmare}; kill until the rare spawns",
     },
     [25304850] = { -- Amalgamation of Light
         achievement=14310, criteria=48811,
@@ -715,7 +716,7 @@ ns.RegisterPoints(1525, {
     [42757340] = {
         quest=59612,
         loot={176397}, -- Dredhollow Bolt
-        covenant=Enum.CovenantType.Venthyr,
+        hide_before=ns.conditions.Covenant(Enum.CovenantType.Venthyr),
         note="Take to {npc:165327} at 46.3, 77.7",
     },
     [52005180] = { -- Hopecrusher
@@ -849,7 +850,7 @@ ns.RegisterPoints(1525, {
         quest=58259,
         npc=160821,
         loot={
-            {180583, quest=61188}, -- Impressionable Gorger Spawn
+            {180583, quest=61188, mount=1391}, -- Impressionable Gorger Spawn
         },
         note="Use {item:173939} from nearby mobs near braziers. There's strong speculation that completing {quest:60480:The Endmire} @ 65 63 is needed for the drop.",
     },

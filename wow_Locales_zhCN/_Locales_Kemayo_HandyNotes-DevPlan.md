@@ -1,29 +1,23 @@
 # Kemayo HandyNotes 系列简繁本地化子项目开发计划
 
-> 状态：P0–P4 已实施完成（2026-11-30），P5 实机验证待用户在游戏内安装成果目录后执行。实施产物见 `wow_Locales_zhCN/Kemayo_HandyNotes/`。
+> 状态：P0–P4 已于 2026-11-30 实施完成；2026-12-04 按官方新版重做并完成校验，P5 实机验证待用户在游戏内重载后执行。实施产物见 `wow_Locales_zhCN/Kemayo_HandyNotes/`。
 
 ## 〇、目标与范围
 
-为 `_temp/_Map_Addons_Kemayo/` 下 12 个 Kemayo HandyNotes 子插件建立统一的多语言机制，并产出简体中文（zhCN）与繁体中文（zhTW）语言文件。成果作为 `wow_Locales_zhCN/` 下的独立子项目维护，不直接改动 `_temp` 源快照。
+为 11 个 Kemayo HandyNotes 子插件建立统一的多语言机制，并产出简体中文（zhCN）与繁体中文（zhTW）语言文件。成果作为 `wow_Locales_zhCN/` 下的独立子项目维护，不直接改动 `_temp` 源快照。
 
-范围插件（12 个，均为真实目录）：
+2026-12-04 变更：8 个插件收到上游更新，官方 handler 已自带本项目原设计的翻译机制；`HandyNotes_Directions` 按用户指令退出本项目。源码基线改为混合来源（`MIRROR_SOURCES` 决定取镜像还是快照）：
 
-| 插件 | 源码版本（`## Version:`） | TOC 证据 |
-|---|---|---|
-| `HandyNotes_BattleForAzerothTreasures` | `v46` | `5:5:_temp/_Map_Addons_Kemayo/HandyNotes_BattleForAzerothTreasures/HandyNotes_BattleForAzerothTreasures.toc` |
-| `HandyNotes_BurningCrusade` | `v26` | `5:5:_temp/_Map_Addons_Kemayo/HandyNotes_BurningCrusade/HandyNotes_BurningCrusade.toc` |
-| `HandyNotes_ClassicCataclysm` | `v12` | `5:5:_temp/_Map_Addons_Kemayo/HandyNotes_ClassicCataclysm/HandyNotes_ClassicCataclysm.toc` |
-| `HandyNotes_Directions` | `v28` | `5:5:_temp/_Map_Addons_Kemayo/HandyNotes_Directions/HandyNotes_Directions.toc` |
-| `HandyNotes_DragonflightTreasures` | `v82` | `7:7:_temp/_Map_Addons_Kemayo/HandyNotes_DragonflightTreasures/HandyNotes_DragonflightTreasures.toc` |
-| `HandyNotes_LegionTreasures` | `v56` | `5:5:_temp/_Map_Addons_Kemayo/HandyNotes_LegionTreasures/HandyNotes_LegionTreasures.toc` |
-| `HandyNotes_MidnightTreasures` | `v74` | `5:5:_temp/_Map_Addons_Kemayo/HandyNotes_MidnightTreasures/HandyNotes_MidnightTreasures.toc` |
-| `HandyNotes_MistsOfPandariaTreasures` | `v53` | `5:5:_temp/_Map_Addons_Kemayo/HandyNotes_MistsOfPandariaTreasures/HandyNotes_MistsOfPandariaTreasures.toc` |
-| `HandyNotes_ShadowlandsTreasures` | `v101` | `5:5:_temp/_Map_Addons_Kemayo/HandyNotes_ShadowlandsTreasures/HandyNotes_ShadowlandsTreasures.toc` |
-| `HandyNotes_TreasureHunter` | `v50` | `5:5:_temp/_Map_Addons_Kemayo/HandyNotes_TreasureHunter/HandyNotes_TreasureHunter.toc` |
-| `HandyNotes_WarWithin` | `v112` | `5:5:_temp/_Map_Addons_Kemayo/HandyNotes_WarWithin/HandyNotes_WarWithin.toc` |
-| `HandyNotes_WrathOfTheLichKing` | `v32` | `5:5:_temp/_Map_Addons_Kemayo/HandyNotes_WrathOfTheLichKing/HandyNotes_WrathOfTheLichKing.toc` |
+| 插件 | 版本 | 来源 | 插件 | 版本 | 来源 |
+|---|---|---|---|---|---|
+| `HandyNotes_BattleForAzerothTreasures` | `v47` | 镜像 | `HandyNotes_MistsOfPandariaTreasures` | `v54` | 镜像 |
+| `HandyNotes_BurningCrusade` | `v27` | 镜像 | `HandyNotes_ShadowlandsTreasures` | `v102` | 镜像 |
+| `HandyNotes_ClassicCataclysm` | `v13` | 镜像 | `HandyNotes_TreasureHunter` | `v51` | 镜像 |
+| `HandyNotes_DragonflightTreasures` | `v83` | 镜像 | `HandyNotes_WarWithin` | `v112` | 快照 |
+| `HandyNotes_LegionTreasures` | `v57` | 镜像 | `HandyNotes_WrathOfTheLichKing` | `v32` | 镜像（沿用已注入版本） |
+| `HandyNotes_MidnightTreasures` | `v74` | 快照 | | | |
 
-不在范围：镜像中名称相近但属于 Xinhuan 的 `HandyNotes_*` 系列（例如 `HandyNotes_BattleForAzeroth`、`HandyNotes_TheWarWithin`）。二者作者、版本号和文件结构均不同：Kemayo BfA 源码 TOC 为 `Author: Kemayo`、`Version: v46`、`X-Curse-Project-ID: 297435`（`4:12:.../HandyNotes_BattleForAzerothTreasures.toc`），镜像 Xinhuan BfA TOC 为 `Version: 174`、无 Kemayo 作者标识（`1:13:z-ref_retail_Interface_AddOns/HandyNotes_BattleForAzeroth/HandyNotes_BattleForAzeroth.toc`）。
+不在范围：镜像中名称相近但属于 Xinhuan 的 `HandyNotes_*` 系列（例如 `HandyNotes_BattleForAzeroth`、`HandyNotes_TheWarWithin`）。二者作者、版本号和文件结构均不同：Kemayo BfA 源码 TOC 为 `Author: Kemayo`、`X-Curse-Project-ID: 297435`，镜像 Xinhuan BfA TOC 为 `Version: 174`、无 Kemayo 作者标识。`HandyNotes_Directions` 自本轮起亦不在范围，其镜像目录与官方快照逐字节一致，未写入我方文件。
 
 ---
 
@@ -45,14 +39,12 @@
 
 ### 1.2 12 个插件实际分成四个机制族（三套 handler + 一套 AceLocale）
 
-| 机制族 | 插件 | 实证 |
+| 机制族（2026-12-04 起） | 插件 | 实证 |
 |---|---|---|
-| **F1 新 handler（已具备翻译机制）** | BFA、Midnight | `ns.AddTranslations` 实现在 `20:29:.../handler/systems/locale.lua`；`ns.L` 回退在 `32:32:同文件`；handler.xml 已加载 `locale\frFR.lua` 与 `localedump.lua`（`8:18:.../handler/handler.xml`）。两插件的翻译相关文件字节一致。 |
-| **F2 systems 旧 handler（无 locale）** | ClassicCataclysm、MistsOfPandariaTreasures、TreasureHunter | `systems.xml` 只有 `class/formatting/conditions/...`，没有 `locale.lua`（`6:19:.../handler/systems/systems.xml`）；`handler.xml` 没有 `locale\frFR.lua` 行（`4:19:.../handler/handler.xml`）。Classic 与 TreasureHunter handler 文件树一致；Mists 有 10 个同名文件哈希不同，不能盲覆盖。 |
-| **F3 旧扁平 handler（无 locale）** | BurningCrusade、DragonflightTreasures、LegionTreasures、ShadowlandsTreasures、WarWithin、WrathOfTheLichKing | 六个 handler 目录逐文件哈希一致；`handler.xml` 无 systems/locale/localedump（`4:28:.../handler/handler.xml`）。界面文案硬编码，例如 `304:319:.../handler/handler.lua` 的 `CreateButton("Create waypoint", ...)` / `CreateButton("Hide this point", ...)`，`465:465:.../handler/conditions.lua` 的 `return "Outdoors"`。 |
-| **F4 独立 AceLocale** | Directions | 无 handler；`14:14:.../Directions.lua` 用 `LibStub("AceLocale-3.0"):GetLocale("HandyNotes_Directions", true)`；`15:17:.../HandyNotes_Directions.toc` 直接加载 `enUS.lua`/`koKR.lua`/`zhCN.lua`。 |
+| **NATIVE（官方已具备翻译机制）** | BFA、Midnight、BC、ClassicCataclysm、DragonflightTreasures、LegionTreasures、MistsOfPandariaTreasures、ShadowlandsTreasures、TreasureHunter | 新版 handler 自带 `handler/systems/locale.lua`（`ns.AddTranslations` / `ns.L`）、`handler/locale/frFR.lua`、`handler/localedump.lua`；`handler.xml` 已登记 frFR 与 localedump；`render_string()` 已含 `ns.translate` 分支，界面文本已包 `L["..."]`。上游 CHANGELOG 明确写出 "Translation support for the map button menu, options, and loot tooltips"。 |
+| **LEGACY（旧扁平 handler）** | WarWithin、WotLK | 仍无 `systems/` 目录、无 `locale.lua`；`handler.xml` 无语言文件登记。沿用本项目此前的 `locale.lua` / `localedump.lua` / `render_string()` 注入与接口文本包裹补丁。WotLK 镜像目录已含我方此前注入文件，构建保持幂等。 |
 
-结论：手册描述的“共享 handler 一份译文服务所有插件”在当前 12 个源码副本中**只覆盖 2 个**（BFA、Midnight）；其余 10 个要么 handler 版本旧，要么完全是另一套 AceLocale。
+历史分类（2026-11-30 首轮实施时）：F1=BFA/Midnight；F2=Classic/Mists/TreasureHunter；F3=BC/DF/Legion/SL/WarWithin/WotLK；F4=Directions。2026-12-04 上游把 F1 的机制下放到原 F2/F3 的 8 个插件，F4 按用户指令退出，故收敛为 NATIVE/LEGACY 两族。手册描述的“共享 handler 一份译文服务所有插件”现已覆盖 9 个插件。
 
 ### 1.3 新 handler 的 note/label 自动翻译钩子可用
 
@@ -66,25 +58,25 @@
 
 ### 1.4 中文现状
 
-- 12 个插件中只有 Directions 有 `zhCN.lua`，且严重残缺：`1:7:.../HandyNotes_Directions/zhCN.lua` 只有 4 个键，其中 `Class` 在 `enUS.lua` 与源码中均无对应引用；对照 `1:22:.../enUS.lua` 的 17 个键，缺 14 个。`koKR.lua` 也有缺键与注释键。
-- 源码侧全部 12 个插件**无 zhTW 文件**（全目录检索零命中）。
-- 游戏镜像 `z-ref_retail_Interface_AddOns` 中**未安装这 12 个 Kemayo 插件**；Glob `HandyNotes_*Treasures` 零命中。镜像中现有的 `HandyNotes_*` 是 Xinhuan 系列，自带 `core/localization/zhCN.lua` / `zhTW.lua`，键体系不同，不能复用。
-- 因未安装，本子项目暂时无法通过 `zhcn_sync.py` 落盘镜像，也不能做实机 `/reload` 验证；交付形态应为可手动安装的完整成果目录。
+- 首轮实施时 12 个插件中只有 Directions 自带 `zhCN.lua` 且严重残缺（4 键 vs enUS 17 键）；2026-12-04 起 Directions 已退出本项目，其 25 条键（17 基础 + 8 设置项）随主档与成果目录一并删除。
+- 源码侧 11 个插件无 zhTW 文件；镜像侧经 `--sync` 后 11 个插件均已落盘 `locale/{zhCN,zhTW}.lua` 与 `handler/locale/{zhCN,zhTW}.lua`，TOC 与 `handler.xml` 加载行齐备。
+- 镜像中另有 Xinhuan 系列 `HandyNotes_*`，自带 `core/localization/zhCN.lua` / `zhTW.lua`，键体系不同，不能复用。
+- 本子项目不走 `zhcn_sync.py`，改用 `_kemayo_build.py --sync` 落盘镜像；实机 `/reload` 验证仍需用户在游戏内执行。哈希基线将镜像同步差异与上游变更区分：与 `plugins/` 成果逐字节一致的差异放行，其余报错。
 
 ### 1.5 待翻译规模（静态估算，非最终键数）
 
-用一次性静态脚本扫描每个插件数据文件中的 `note = "..."` / `label = "..."` 字面量并去重（排除 `handler/`、`locale/`），得到：
+首轮估算基于静态脚本；2026-12-04 重做后，以提取器产出的 enUS 键表为唯一权威，最终键数如下（Directions 已移除）：
 
-| 插件 | 静态字符串数 | 函数型文本 | 插件 | 静态字符串数 | 函数型文本 |
-|---|---:|---:|---|---:|---:|
-| BattleForAzerothTreasures | 171 | 0 | MistsOfPandariaTreasures | 63 | 0 |
-| BurningCrusade | 45 | 0 | ShadowlandsTreasures | 629 | 8 |
-| ClassicCataclysm | 207 | 0 | TreasureHunter | 371 | 0 |
-| DragonflightTreasures | 332 | 3 | WarWithin | 286 | 2 |
-| LegionTreasures | 332 | 0 | WrathOfTheLichKing | 64 | 0 |
-| MidnightTreasures | 185 | 2 | Directions | 17（AceLocale 键） | — |
+| 插件 | note/label | 动态片段 | 分组名 | 插件 | note/label | 动态片段 | 分组名 |
+|---|---:|---:|---:|---|---:|---:|---:|
+| BattleForAzerothTreasures | 169 | 8 | 2 | MistsOfPandariaTreasures | 58 | 0 | 1 |
+| MidnightTreasures | 135 | 18 | 3 | ShadowlandsTreasures | 520 | 76 | 23 |
+| BurningCrusade | 6 | 0 | 0 | TreasureHunter | 357 | 2 | 2 |
+| ClassicCataclysm | 7 | 0 | 0 | WarWithin | 226 | 5 | 7 |
+| DragonflightTreasures | 264 | 16 | 11 | WrathOfTheLichKing | 10 | 0 | 0 |
+| LegionTreasures | 327 | 2 | 7 | | | | |
 
-合计约 **2685 条静态字符串 + Directions 17 键**。函数型文本需在构建时用与 `localedump.lua` 一致的 `pcall` 策略求值，或在游戏内导出补齐；该数字不能当作最终键表。
+合计 **2079 条 note/label + 127 条动态片段 + 56 条分组名 + 107 条界面文本 = 2369 条主档键**。
 
 ### 1.6 现有工具链边界
 
@@ -123,12 +115,11 @@ wow_Locales_zhCN/Kemayo_HandyNotes/
 
 ### 2.2 分插件实施方案
 
-| 族 | 插件 | 方案 |
+| 族 | 插件 | 方案（2026-12-04 起） |
 |---|---|---|
-| F1 | BFA、Midnight | 复用现成机制：新增 `handler/locale/zhCN.lua`、`handler/locale/zhTW.lua` 与插件 `locale/zhCN.lua`、`locale/zhTW.lua`；在 `handler.xml` 与插件 TOC 登记加载行；不需要改数据文件。 |
-| F2 | ClassicCataclysm、MistsOfPandariaTreasures、TreasureHunter | 向各自 `handler/systems/` 加入 `locale.lua`、`localedump.lua`；在 `systems.xml` 登记 `locale.lua`，在 `handler.xml` 登记语言文件与 `localedump.lua`；向 `systems/formatting.lua` 的 `render_string()` 注入 `ns.translate` 查询；handler 界面文本包 `L[...]`。Mists 需单独核对与 Classic 的 10 处 handler 差异，禁止直接套用同一补丁。 |
-| F3 | BurningCrusade、DragonflightTreasures、LegionTreasures、ShadowlandsTreasures、WarWithin、WrathOfTheLichKing | 六个 handler 文件树一致，可共用一套补丁：新增 `handler/locale.lua`、`handler/localedump.lua`、`handler/locale/{zhCN,zhTW}.lua`；在 `handler.xml` 按新机制顺序登记；把旧 `formatting.lua:264-267` 的 `render_string()` 升级为带 `ns.translate` 的版本；把界面文本硬编码包 `L[...]`。 |
-| F4 | Directions | 保留 AceLocale：按 `enUS.lua` 17 键重建 `zhCN.lua`，新建 `zhTW.lua`，TOC 已有加载行无需改；`Class` 孤儿键先用源码扫描确认无引用后移除。 |
+| NATIVE | BFA、Midnight、BC、ClassicCataclysm、DragonflightTreasures、LegionTreasures、MistsOfPandariaTreasures、ShadowlandsTreasures、TreasureHunter | 官方 handler 已自带翻译机制与接口包裹；只新增 `handler/locale/{zhCN,zhTW}.lua` 与插件 `locale/{zhCN,zhTW}.lua`，登记 `handler.xml` 与插件 TOC 加载行，给 `systems/formatting.lua` 补 `local raw = ns.translate(s)` 原文直查；不注入 `locale.lua`、不重包接口文本、不改数据文件。 |
+| LEGACY | WarWithin、WotLK | 旧扁平 handler：沿用 F3 补丁，新增 `handler/locale.lua`、`handler/localedump.lua`、`handler/locale/{zhCN,zhTW}.lua`，升级 `handler/formatting.lua` 的 `render_string()`，包裹接口文本与 `GROUP`；WotLK 镜像已含此前注入版本，补丁幂等。 |
+| 已移除 | Directions | 不再维护：master 主档、成果目录、enUS 键表、哈希基线、工具链登记与文档引用全部删除；镜像目录未写入我方文件。 |
 
 ### 2.3 翻译键与标记规则
 
@@ -142,73 +133,82 @@ wow_Locales_zhCN/Kemayo_HandyNotes/
 
 ## 三、阶段划分
 
-### P0 基线与提取器（不翻译）
+### P0 基线与提取器（不翻译）— 已完成，2026-12-04 重做
 
-- 冻结 12 个源码目录的逐文件哈希清单，写入子项目 `_README.md`，作为“上游是否变化”的基线。
-- 实现 `_kemayo_extract.py`：按族提取界面文本键、note/label 静态键、函数型文本候选、标记/占位符清单。
-- 输出每个插件的 `keys.enUS.txt`，人工抽检 BFA/Midnight 是否与游戏内导出模板一致。
-- 验收：12 个插件全部产出键表；BFA/Midnight 静态提取结果与现有 `locale/frFR.lua` 键无冲突；提取器对 `handler/systems/locale.lua` 注释假键零误报。
+- 源码哈希基线 536 条，路径带 `mirror/` / `snapshot/` 前缀，记录 11 个插件的混合来源。
+- `_kemayo_extract.py` 按 NATIVE/LEGACY 提取界面文本键、note/label 静态键、动态片段与分组名；`FAMILIES` / `MIRROR_SOURCES` 是范围与来源的唯一登记点。
+- 验收：11 个插件全部产出 enUS 键表；同源词（如 DF 的 `Titan Chest`）在 `expect_keys()` 中去重；界面文本 107 键被全部插件覆盖。
 
-### P1 简体主档
+### P1 简体主档 — 已完成，2026-12-04 增量更新
 
-- 按插件建立 `master/<AddonName>/zhCN.lua`，按 handler 家族建立 `master/interface/zhCN.lua`。
-- 逐条翻译约 2685 条静态字符串 + Directions 17 键；函数型文本单独复核。
+- 主档共 2369 条；本次仅新增 Dragonflight 1 条 note、替换 Shadowlands 1 条 note，其余译文保留。
 - 术语入库：地图/资料片/成就相关名词走 `wow_dict`，不臆造官方译名；存疑条目留空而不是猜。
-- 验收：每个主档键数与提取表一致，空串仅在“明确留待确认”清单中；标记与占位符校验 0 失败。
+- 验收：简繁主档与提取表逐键齐平；标记与占位符校验 0 失败。
 
-### P2 源码级机制改造
+### P2 源码级机制改造 — 已完成，2026-12-04 改为 NATIVE/LEGACY 两族
 
-- 按 F1/F2/F3/F4 四族实施 2.2 的方案；每次只改一个族，生成对应 `plugins/<AddonName>/` 成果目录。
-- 改动限定为：新增语言文件、新增/修改 `handler.xml` 与 `.toc` 加载行、向 `formatting.lua` 注入翻译查询、界面文本包 `L[...]`；不重排数据文件、不改坐标与 ID。
-- 验收：每个成果目录 Lua 语法检查通过；TOC/handler.xml 加载顺序静态检查通过；英文客户端加载时因 `GetLocale()` 守卫不生效、显示原英文。
+- NATIVE 9 个只注入语言文件、加载行与原文直查；LEGACY 2 个保留完整注入补丁。
+- 改动限定为：新增语言文件、新增/修改 `handler.xml` 与 `.toc` 加载行、`formatting.lua` 补丁；不重排数据文件、不改坐标与 ID。
+- 验收：11 个成果目录 Lua 语法检查通过；TOC/handler.xml 加载顺序静态检查通过；英文客户端因 `GetLocale()` 守卫仍显示英文。
 
-### P3 繁体主档与成果
+### P3 繁体主档与成果 — 已完成，2026-12-04 重生成
 
-- 从已校验简体主档生成 `master/**/zhTW.lua` 候选，按官方繁体术语、技能/地图/成就名、标记规则逐条复核。
+- 从已校验简体主档重新生成 `master/**/zhTW.lua`，沿用繁体参考命中与术语覆盖。
 - 重新运行 `plugins/` 生成，使每个插件同时包含 zhCN/zhTW 语言文件。
 - 验收：简繁键一一对应；繁体文件无简体残留术语；标记与占位符零破坏。
 
-### P4 校验与交付
+### P4 校验与交付 — 已完成，2026-12-04
 
-- `_kemayo_verify.py` 统一执行：Lua 语法、键齐平、标记/占位符、加载清单、成果目录与 `master/` 一致性、构建幂等性。
-- 更新 `_Locales_zhCN_README.md`：新增“Kemayo HandyNotes 子项目”条目，记录 12 个插件版本、文件落点、工具链和安装/重装步骤。
-- 验收：12 个成果目录全部通过校验；`git diff --check` 通过；不修改 `_temp` 源快照；不写入 `z-ref_*`。
+- `_kemayo_verify.py` 统一执行：Lua 语法、键齐平、标记/占位符、加载清单、构建幂等；镜像同步差异按「与成果逐字节一致」放行，其余视为上游变更。
+- `_kemayo_build.py --sync` 把本地化改动写入镜像中已安装的 11 个插件；Midnight 14 个、WarWithin 19 个文件实写，其余插件镜像已含一致内容。
+- 更新 `_Locales_zhCN_README.md` 与本计划，记录 11 个插件版本、混合来源、工具链与镜像同步流程。
+- 验收：11 个成果目录全部通过校验，578 个产物文件连续构建哈希差异 0；`_temp` 快照未改动；Directions 全部项目产物已删除。
 
-### P5 实机验证（需先安装插件）
+### P5 实机验证（待用户执行）
 
-当前镜像未安装这些插件，本阶段只能在用户把成果目录手动安装进 AddOns 后执行：
+镜像已安装 11 个插件且本地化文件已同步，请在游戏内验证：
 
 - 中文客户端 `/reload`，逐个打开地图，检查选项/右键菜单/tooltip/notes/labels 是否显示中文。
 - 英文客户端把语言文件两处代码临时改 `enUS` 预览，确认英文不受影响，发回前改回。
-- 对 BFA/Midnight 执行 `/battleforazerothtreasureskeys`、`/midnighttreasureskeys`，确认导出模板与 `master/` 键表一致；F2/F3 改造后同样验证新增命令。
+- 执行 `/battleforazerothtreasureskeys`、`/midnighttreasureskeys` 等导出命令，确认模板与 `master/` 键表一致。
 - 验证 `{npc:...}`、`{spell:...}`、`{gc:red:...}` 在游戏内正确替换为名称/颜色，而不是显示成中文误译。
+- Directions 不再验证。
 
 ---
 
 ## 四、验收标准
 
-1. 12 个插件全部具备 zhCN 与 zhTW 语言文件，且 TOC / `handler.xml` 加载清单齐备。
-2. 每个插件的界面文本与 note/label 键表均有 enUS 基准，zhCN/zhTW 缺失键为 0；刻意留空项必须列入清单。
+1. 11 个插件全部具备 zhCN 与 zhTW 语言文件，且 TOC / `handler.xml` 加载清单齐备；镜像同步后逐插件复查通过。
+2. 每个插件的界面文本与 note/label 键表均有 enUS 基准，zhCN/zhTW 缺失键为 0；无刻意留空项。
 3. 语言文件中所有 `{...}` 标记与 `%s`/`%d`/`%1$s`/`%2$s` 与英文键一致，0 破坏。
 4. 不翻译生物、物品、法术、区域、成就名；不把标记内的 ID 当文本翻译。
-5. 成果目录 Lua 语法 0 错误；构建脚本重复运行产物一致；源快照 `_temp/_Map_Addons_Kemayo/` 未被改动。
+5. 成果目录 Lua 语法 0 错误；构建脚本重复运行产物一致；`_temp` 快照未被改动；镜像差异只能来自 `--sync` 的本地化改动。
 6. 不把 zhTW 当简体中译源，也不从 Xinhuan 镜像繁体文件套键。
-7. README 与子项目说明记录版本基线、安装步骤、重装重打清单与上游更新流程。
+7. README 与子项目说明记录版本基线、混合来源、安装/同步步骤、重装重打清单与上游更新流程；Directions 零残留。
 
 ## 五、风险与约束
 
-1. **镜像未安装**：无法登记 `zhcn_sync.py`，也无法做实机验证；交付物是可手动安装的成果目录。若用户希望纳入现有 `zhcn_*` 三脚本同步，需要先安装这些插件到镜像。
-2. **旧 handler 差异大**：F3 六插件一致、F2 中 Mists 与 Classic 有 10 处文件差异；已决定走“最小翻译钩子移植”，不整包替换 handler，实施时仍须逐族核对差异。
-3. **繁体质量**：`wow_dict` 有繁体字段但现有工具链无 zhTW 语言文件流程；已决定走“简体转繁候选 + 人工术语复核”，不直接交付纯机器转换结果。
-4. **函数型 note/label**：静态提取无法覆盖全部运行时文本；P0/P1 需以游戏内导出或 `pcall` 求值补漏，未导出前键数只能视为估算。
+1. **镜像作为源码会被同步污染**：8 个升级插件的权威源码就是镜像，`--sync` 写入后基线哈希会变化；校验器以「与 `plugins/` 成果逐字节一致」放行我方同步，其他差异仍报错。上游再次更新时需先把官方版覆盖到镜像并重跑 `--extract`。
+2. **LEGACY 仅剩 2 个**：WarWithin、WotLK 保留旧注入补丁；WotLK 镜像已含此前注入版本，构建幂等即可，不需要重复打补丁。
+3. **繁体质量**：继续走“简体转繁候选 + 人工术语复核”，不直接交付纯机器转换结果。
+4. **函数型 note/label**：127 条动态片段已纳入键表并由构建脚本包裹；游戏内 `/keys` 导出若发现遗漏，需回到主档手工补。
 5. **多客户端 TOC**：部分插件 TOC 同时包含 retail 与 classic interface 号；改造必须保留 `AllowLoadGameType` 与旧客户端 guard，不能因引入 12.x API 破坏 classic 加载。
 
 ---
 
-## 六、已确认决策（2026-11-30）
+## 六、已确认决策
+
+### 2026-11-30 首轮
 
 - **技术路线**：采用“最小翻译钩子移植 + 成果目录”。保留旧 handler 主体，只按 F2/F3 文件结构注入 `ns.translate`、`localedump.lua` 与界面文本 `L[...]`；不整包替换 handler，不做 D 类外挂补丁。
 - **繁体产出**：采用“简转繁候选 + 人工术语复核”。简体主档先完成并校验，再生成繁体候选，按暴雪官方繁体术语与标记规则逐条复核；术语写入 `wow_dict` 的 `--zh-tw` 字段。
-- **交付形态**：先以可手动安装的 `plugins/<AddonName>/` 成果目录交付，不修改 `_temp` 源快照与 `z-ref_retail_Interface_AddOns` 镜像；待插件实际安装进镜像后，再评估是否纳入 `zhcn_*` 同步流程。
+- **交付形态**：以可手动安装的 `plugins/<AddonName>/` 成果目录交付，不修改 `_temp` 源快照。
 
-以上三项已获用户确认并落地；P0–P4 产物与校验记录见 `Kemayo_HandyNotes/_README.md`。
+### 2026-12-04 官方更新重做（用户确认）
+
+- **范围**：删除 `HandyNotes_Directions` 的全部汉化支持；其余 11 个插件按官方最新版重做，范围不含 Xinhuan 系列。
+- **源码基线**：8 个升级插件取 `z-ref_retail_Interface_AddOns` 镜像，Midnight / WarWithin 取 `_temp` 快照，WotLK 沿用镜像中已注入我方文件的版本；不修改 `_temp`。
+- **机制**：9 个插件走官方原生翻译机制，只注入语言文件与加载行；WarWithin / WotLK 保留 LEGACY 补丁。
+- **镜像同步**：用户要求把本地化改动写回镜像，由 `_kemayo_build.py --sync` 完成；不走 `zhcn_sync.py`。
+
+以上决策已获用户确认并落地；P0–P4 产物与校验记录见 `Kemayo_HandyNotes/_README.md`。

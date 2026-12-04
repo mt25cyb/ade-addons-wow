@@ -82,6 +82,7 @@ ns.AddTranslations("zhTW", {
     ["Find {item:199067} in other treasures"] = "在其他寶藏中找到 {item:199067}",
     ["Find {item:199068} in other treasures"] = "在其他寶藏中找到 {item:199068}",
     ["Find {item:199069} nearby"] = "在附近找到 {item:199069}",
+    ["Finish {quest:75935} questline, then:\n*Get a {item:208449} from {npc:204990}\n*Use it by {npc:203769}\nBuy {item:208448}\n*Drink it here then (quickly!) use the clock"] = "完成 {quest:75935} 任務線，然後：\n*從 {npc:204990} 處獲取 {item:208449}\n*在 {npc:203769} 旁使用它\n購買 {item:208448}\n*在此飲下它，然後（迅速！）使用時鐘",
     ["First, get the {item:202042} from  {item:202102} from {npc:191608} (Ohn'ahran @ 82,73). It's a lot of fishing, so have fun.\n"] = "首先，從 {item:202102} 獲得 {item:202042}，後者來自 {npc:191608}（歐恩哈拉平原 @ 82,73）。要釣很多次，祝你玩得開心。\n",
     ["Flashfrozen Enclave, in frozen cave system."] = "霜凍飛地，冰凍洞穴系統中。",
     ["Flying"] = "飛行中",

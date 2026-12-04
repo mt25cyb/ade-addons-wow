@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""从 _temp 源快照生成带 zhCN/zhTW 的 Kemayo HandyNotes 成果目录。"""
+"""从混合源码基线生成带 zhCN/zhTW 的 Kemayo HandyNotes 成果目录。
+
+2026-12-04 上游更新后，9 个插件的 handler 已原生支持翻译（NATIVE），
+只需注入语言文件与加载行；WarWithin / WotLK 仍是旧扁平 handler（LEGACY），
+保留翻译机制注入。--sync 把本地化改动同步回游戏镜像。
+"""
+import argparse
 import json
 import re
 import shutil
@@ -9,25 +15,12 @@ from pathlib import Path
 import _kemayo_extract as kx
 
 ROOT = Path(__file__).resolve().parents[3]
-SRC = ROOT / "_temp/_Map_Addons_Kemayo"
 SUB = ROOT / "wow_Locales_zhCN/Kemayo_HandyNotes"
 MASTER = SUB / "master"
 PLUGINS = SUB / "plugins"
+MIRROR = kx.MIRROR
 
-FAMILIES = {
-    "HandyNotes_BattleForAzerothTreasures": "F1",
-    "HandyNotes_MidnightTreasures": "F1",
-    "HandyNotes_ClassicCataclysm": "F2",
-    "HandyNotes_MistsOfPandariaTreasures": "F2",
-    "HandyNotes_TreasureHunter": "F2",
-    "HandyNotes_BurningCrusade": "F3",
-    "HandyNotes_DragonflightTreasures": "F3",
-    "HandyNotes_LegionTreasures": "F3",
-    "HandyNotes_ShadowlandsTreasures": "F3",
-    "HandyNotes_WarWithin": "F3",
-    "HandyNotes_WrathOfTheLichKing": "F3",
-    "HandyNotes_Directions": "F4",
-}
+FAMILIES = kx.FAMILIES
 
 OLD_RENDER = re.compile(r"local function render_string\(s, context\)\n.*?\nend\n", re.S)
 QUOTED = re.compile(r'"((?:[^"\\\n]|\\.)*)"|\'((?:[^\'\\\n]|\\.)*)\'')
@@ -110,7 +103,7 @@ def add_plugin_toc_lines(toc_path, family):
     if "locale\\zhCN.lua" in text:
         return
     addition = "locale\\zhCN.lua\nlocale\\zhTW.lua"
-    if family == "F1" and "locale\\frFR.lua" in text:
+    if "locale\\frFR.lua" in text:
         anchor = "locale\\frFR.lua"
     else:
         anchor = "handler\\handler.xml"
@@ -131,18 +124,6 @@ def patch_raw_lookup(fmt):
                         "        if raw then return render_tokens(raw) end\n"
                         "        local info = parsed[s]\n", 1)
     write(fmt, text)
-
-
-def patch_f1(handler, dest):
-    locale_dir = handler / "locale"
-    locale_dir.mkdir(parents=True, exist_ok=True)
-    for locale in ("zhCN", "zhTW"):
-        shutil.copy2(MASTER / "interface" / (locale + ".lua"), locale_dir / (locale + ".lua"))
-    xml = read(handler / "handler.xml")
-    xml = insert_after(xml, '<Script file="locale\\frFR.lua"/>',
-                       '<Script file="locale\\zhCN.lua"/>\n<Script file="locale\\zhTW.lua"/>')
-    write(handler / "handler.xml", xml)
-    patch_raw_lookup(handler / "systems/formatting.lua")
 
 
 def patch_handler_translation(handler, systems):
@@ -183,18 +164,6 @@ def patch_handler_translation(handler, systems):
     if "localedump.lua" not in xml:
         xml = xml.replace("</Ui>", '<Script file="localedump.lua"/>\n</Ui>', 1)
     write(handler / "handler.xml", xml)
-
-
-DIRECTIONS_OPTION_KEYS = [
-    "Directions",
-    "These settings control the look and feel of the icon. Note that HandyNotes_Directions does not come with any precompiled data, when you ask a guard for directions, it will automatically add the data into your database.",
-    "Icon Scale",
-    "The scale of the icons",
-    "Icon Alpha",
-    "The alpha transparency of the icons",
-    "Minimap",
-    "Show on the minimap",
-]
 
 
 def patch_dynamic_literals(dest, addon):
@@ -279,33 +248,6 @@ def replace_glyphs_global(dest):
         write(f, "\n".join(out) + "\n")
 
 
-def patch_directions(dest):
-    lua = dest / "Directions.lua"
-    lines = read(lua).splitlines()
-    in_options = False
-    out = []
-    for line in lines:
-        if line.strip() == "local options = {":
-            in_options = True
-        elif in_options and line.strip() == "}":
-            in_options = False
-        if in_options:
-            m = re.match(r"^(\s*(?:name|desc)\s*=\s*)\"((?:[^\"\\]|\\.)*)\"(\s*,?)$", line)
-            if m and kx.unescape(m.group(2)) in DIRECTIONS_OPTION_KEYS:
-                line = m.group(1) + 'L["' + m.group(2) + '"]' + m.group(3)
-        out.append(line)
-    write(lua, "\n".join(out) + "\n")
-
-    enus = dest / "enUS.lua"
-    text = read(enus)
-    additions = []
-    for key in DIRECTIONS_OPTION_KEYS:
-        if f'L["{key}"]' not in text:
-            additions.append("L[" + kx.lua_quote(key) + "] = true")
-    if additions:
-        write(enus, text.rstrip("\n") + "\n" + "\n".join(additions) + "\n")
-
-
 def replace_group_global(handler):
     for f in sorted(handler.rglob("*.lua")):
         rel = f.relative_to(handler).as_posix()
@@ -347,6 +289,14 @@ def wrap_interface(handler, interface):
             if line.strip().startswith("--"):
                 out.append(line)
                 continue
+            masks = []
+
+            def mask(m):
+                masks.append(m.group(0))
+                return f"__KEMAYO_MASK_{len(masks) - 1}__"
+
+            masked = re.sub(r'L\["(?:[^"\\]|\\.)*"\]', mask, line)
+
             def repl(m):
                 nonlocal hit
                 raw = m.group(1) if m.group(1) is not None else m.group(2)
@@ -364,7 +314,9 @@ def wrap_interface(handler, interface):
                 if trail:
                     parts.append(" .. " + kx.lua_quote(trail))
                 return "".join(parts)
-            replaced = QUOTED.sub(repl, line)
+            replaced = QUOTED.sub(repl, masked)
+            for n, original in enumerate(masks):
+                replaced = replaced.replace(f"__KEMAYO_MASK_{n}__", original)
             group_hit = re.search(r"(?<![\w.])GROUP(?![\w])", replaced)
             if group_hit:
                 hit += 1
@@ -378,9 +330,47 @@ def wrap_interface(handler, interface):
     return changed
 
 
-def build(addon):
+def patch_native(handler):
+    """原生 handler 已自带 locale.lua / localedump / 接口包裹，仅登记语言文件并补原文直查。"""
+    locale_dir = handler / "locale"
+    locale_dir.mkdir(parents=True, exist_ok=True)
+    for locale in ("zhCN", "zhTW"):
+        shutil.copy2(MASTER / "interface" / (locale + ".lua"), locale_dir / (locale + ".lua"))
+    xml = read(handler / "handler.xml")
+    xml = insert_after(xml, '<Script file="locale\\frFR.lua"/>',
+                       '<Script file="locale\\zhCN.lua"/>\n<Script file="locale\\zhTW.lua"/>')
+    write(handler / "handler.xml", xml)
+    patch_raw_lookup(handler / "systems/formatting.lua")
+
+
+def changed_files(src, dest):
+    """返回成果目录相对源码新增或内容不同的文件（相对路径）。"""
+    out = []
+    for f in sorted(dest.rglob("*")):
+        if not f.is_file():
+            continue
+        rel = f.relative_to(dest).as_posix()
+        other = src / rel
+        if not other.exists() or other.read_bytes() != f.read_bytes():
+            out.append(rel)
+    return out
+
+
+def sync_mirror(addon, changed):
+    target = MIRROR / addon
+    if not target.is_dir():
+        print(f"镜像同步 {addon}: 目录不存在，跳过")
+        return
+    for rel in changed:
+        dst = target / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(PLUGINS / addon / rel, dst)
+    print(f"镜像同步 {addon}: {len(changed)} 个文件")
+
+
+def build(addon, do_sync=False):
     family = FAMILIES[addon]
-    src = SRC / addon
+    src = kx.source_dir(addon) / addon
     dest = PLUGINS / addon
     if dest.exists():
         shutil.rmtree(dest)
@@ -389,37 +379,30 @@ def build(addon):
         raw = f.read_bytes()
         if raw.startswith(b"\xef\xbb\xbf"):
             f.write_bytes(raw[3:])
-    if family != "F4":
-        copy_masters(addon, dest)
-        add_plugin_toc_lines(dest / (addon + ".toc"), family)
-    if family == "F1":
-        patch_f1(dest / "handler", dest)
+    copy_masters(addon, dest)
+    add_plugin_toc_lines(dest / (addon + ".toc"), family)
+    if family == "NATIVE":
+        patch_native(dest / "handler")
         replace_group_global(dest / "handler")
-    elif family in ("F2", "F3"):
-        patch_handler_translation(dest / "handler", family == "F2")
+    else:
+        patch_handler_translation(dest / "handler", False)
         interface = set(json.loads(read(MASTER / "keys/interface.enUS.json")))
         wrap_interface(dest / "handler", interface)
-    elif family == "F4":
-        patch_directions(dest)
-        for locale in ("zhCN", "zhTW"):
-            src_lua = MASTER / addon / (locale + ".lua")
-            if src_lua.exists():
-                shutil.copy2(src_lua, dest / (locale + ".lua"))
-        toc = dest / (addon + ".toc")
-        text = read(toc)
-        if "zhTW.lua" not in text:
-            text = text.replace("zhCN.lua", "zhCN.lua\nzhTW.lua", 1)
-        write(toc, text)
     replace_glyphs_global(dest)
     replace_bag_filter_junk(dest)
     patch_dynamic_literals(dest, addon)
+    if do_sync:
+        sync_mirror(addon, changed_files(src, dest))
     print(f"生成 {addon} ({family})")
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sync", action="store_true", help="把本地化改动同步回游戏镜像")
+    args = ap.parse_args()
     PLUGINS.mkdir(parents=True, exist_ok=True)
     for addon in FAMILIES:
-        build(addon)
+        build(addon, args.sync)
     print("全部成果目录已生成")
 
 

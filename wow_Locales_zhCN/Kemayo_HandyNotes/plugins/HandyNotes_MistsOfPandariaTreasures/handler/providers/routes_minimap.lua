@@ -42,8 +42,13 @@ function dataProvider:RefreshAllData()
     if not uiMapID then return end
     if not ns.points[uiMapID] then return end
 
+    -- Route coords belong to the map the point was registered on, so a point
+    -- translated here from elsewhere can't draw them. And a point registered
+    -- at several coords only wants its routes drawn once.
+    local drawn = {}
     for coord, point in pairs(ns.points[uiMapID]) do
-        if point.routes and ns.should_show_point(coord, point, uiMapID, true) then
+        if point.routes and point._uiMapID == uiMapID and not drawn[point] and ns.should_show_point(coord, point, uiMapID, true) then
+            drawn[point] = true
             for _, route in ipairs(point.routes) do
                 self:DrawRoute(route, point, uiMapID)
             end
@@ -79,6 +84,9 @@ function dataProvider:ReleaseAllPins()
     self.pinPool:ReleaseAll()
 end
 
+-- Read on every CVAR_UPDATE rather than keyed on the variable's name, because
+-- this is asked every frame and the event is rare.
+local rotating = GetCVar("rotateMinimap") == "1"
 local f = CreateFrame("Frame")
 f:RegisterEvent("MINIMAP_UPDATE_ZOOM")
 f:RegisterEvent("CVAR_UPDATE")
@@ -86,14 +94,15 @@ f:SetScript("OnEvent", function(self, event, ...)
     if event == "MINIMAP_UPDATE_ZOOM" then
         dataProvider:UpdateMinimapRoutes()
     elseif event == "CVAR_UPDATE" then
-        local varname = ...
-        if varname == "ROTATE_MINIMAP" then
+        local now = GetCVar("rotateMinimap") == "1"
+        if now ~= rotating then
+            rotating = now
             dataProvider:UpdateMinimapRoutes()
         end
     end
 end)
 f:SetScript("OnUpdate", function(self)
-    if GetCVar("rotateMinimap") == "1" then
+    if rotating then
         local facing = GetPlayerFacing()
         if facing ~= dataProvider.facing then
             dataProvider.facing = facing
