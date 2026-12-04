@@ -1,7 +1,7 @@
 # ADE v7 代码风格公约
 
 > - v7 第一版 **（历史文档）** 本文描述基于 `!LibAdeKit` 的 v7-r001 架构，该架构已于 2026-12-03 整体备份至 `_backup/ADEv7-v1-2026-12-03/` 并删除，不再执行。
-> - v7 第二版（v7-r002+）改用碎片化 `adeUtilKit`，新公约见 `_docs/ADE-v7r2-CodeStyle-Convention.md`，首个插件见 `adeTimePanel/`。
+> - v7 第二版（v7-r002+）改用碎片化 `adeUtilKit`，新公约见 `_docs/ADE-v7.2-CodeStyle-Convention.md`，首个插件见 `adeTimePanel/`。
 
 
 > 适用范围：本仓库所有 ADE v7 插件（`!LibAdeKit` 与 `ade*` 宿主插件）的新建、移植与后续开发。

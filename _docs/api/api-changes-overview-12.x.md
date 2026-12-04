@@ -2,7 +2,7 @@
 
 > 来源：`z-ref_wow-dev-doc/wow_API_wiki.gg/_3-5_API_changes_Patch*.md`（提取自 warcraft.wiki.gg《Patch x.x/API changes》）。
 > **版本表达**：本文档覆盖整个 **12.x** 大版本，文件名固定为 `api-changes-overview-12.x.md`，**新增补丁不改名、不另起新文档**。
-> 基线 = **12.0.0（TOC 120000）**，按补丁号升序逐层叠加；**当前收录至 12.1.5（TOC 120105）**，后续 12.1.7、12.2.0 等补丁直接追加到「逐版本明细」。当前客户端目标版本为 **12.1.5**（随客户端升级同步更新本行）。
+> 基线 = **12.0.0（TOC 120000）**，按补丁号升序逐层叠加；**当前收录至 12.1.7（TOC 120107）**，后续 12.2.0 等补丁直接追加到「逐版本明细」。当前客户端目标版本为 **12.1.7**（随客户端升级同步更新本行）。
 > 本文档只做「整理与导航」，**详细定义以原始文档为准**；引用 API 前必须能在原始文档或本文档中找到依据。
 
 ---
@@ -201,6 +201,17 @@
 | `PickupTradeMoney` | `C_TradeInfo.PickupTradeMoney` | DeprecatedTradeInfo |
 
 > 完整清单（含 socket、LFG、glue 等）以 `_3-5_API_changes_Patch1215.md`「Deprecated API」章节为准。
+
+---
+
+### 12.1.7（TOC 120107）
+
+来源：warcraft.wiki.gg《Patch 12.1.7/API changes》（用户 2026-12-03 提供网址，在线查阅；本地 `z-ref_wow-dev-doc/` 尚无对应提取文件，后续按约定补齐）。
+
+- **TOC：`120107`**（EUI 10.0.7 的 `EllesmereUIMinimap.toc:1` 已含 `120107`）。
+- **GUID 混淆化**：cast / creature / vehicle / pet / game object 的 GUID 中 server ID 与 spawn ID 段替换为混淆值；仅在当前客户端会话稳定唯一，跨客户端不可比、重启后不可持久化。GUID 字符串格式不变。（未来 build 生效）
+- **TOC 指令不再展开变量**：如 `[Game]` / `[Family]` 变量所在行被整体跳过；含条件表达式的指令（如 `[AllowLoadGameType ...]`）继续正常。
+- **本插件影响评估**：无 `C_*` API 移除或签名变化；`MinimapBackdrop.ExternalEventURLButton` 的「活动」按钮隐藏采用 `UnregisterAllEvents()` + `btn.UpdateTransform = function() end` + `Hide()`（掐断 `EXTERNAL_EVENT_URL_CHANGED` 与 `Minimap.OnScaleUpdated` EventRegistry 回调），属于 widget 事件处理，不受本节变更影响。
 
 ---
 
