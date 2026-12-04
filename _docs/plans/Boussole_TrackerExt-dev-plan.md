@@ -613,3 +613,125 @@ BTE 主插件选定图钉: 无
 - 四件套同步：`.toc` `## Version: 1.2.0`、`README.md` 当前版本、`CHANGELOG.md` 新增 1.2.0 正式发布条目（整合 1.1.1–1.1.8 摘要）、本索引表新增发布行。
 - 发布包：`_release_package/Boussole_TrackerExt_1.2.0.zip`（下划线命名，沿用 1.1.0/1.1.1 既有约定；顶层为 `Boussole_TrackerExt/`）。开发计划文档不入包。
 
+## 原 README 归档（Boussole_TrackerExt）
+
+> 插件目录 README 已精简；本节保留原文完整信息。
+
+# 罗盘追踪扩展 (Boussole TrackerExt)
+
+**当前版本：1.2.0（2026-11-15）**
+
+**Compass（宿主文件夹名为 Boussole）的扩展子插件**，为其罗盘补齐 **CompassHUD** 式的超追踪能力。
+
+Compass 本体只负责用三角指向超级追踪目标，缺少目标身份（图标 / 名称 / 距离）与超出视野时的边缘指示。本插件参考经典的 CompassHUD 思路，把「超追踪目标上罗盘」所需的一整套信息层搬进 Compass 的罗盘：追踪层图标（世界任务 / 奖励目标 / 任务 / POI / 飞行点 / Vignette / 用户航点）、刻度下方名称与距离块、超出视野的贴边指针、罗盘刻度数字，以及对追踪目标的放大与高亮强调。增强层完全依附于 Compass、不改动其本体；Boussole 内部层不可用时仅降级运行。
+
+## 功能
+
+- **目标源**：与 CompassHUD 显示的目标范围一致——普通任务、世界任务/奖励目标、任务奖励标记、区域 POI、飞行点、Vignette（事件）、用户航点，以及未列出的新类型（内容追踪等）经系统航点兜底；无超级追踪时显示主插件选定图钉，两者冲突以超级追踪为准。
+- **追踪扩展信息**：在刻线附近额外绘制「图标 + 名称 + 距离」块，默认贴近刻线；**位置每帧随朝向平滑重算**（不再 0.12s 一步跳），转向时无卡顿。仅当本块会与原生「罗盘信息」水平重叠时，原生信息条件性上移到罗盘图标上方给本块让位，不重叠时原生信息仍在三角下方、本块不动。
+- **贴边指针（PointerStay）**：目标超出罗盘可视半角时，**材质**钳在罗盘左右边缘常显，文本与材质同心锚在其下方；材质本身是方向箭头时原地旋转，否则在外侧补方向箭头（`bag-arrow` 等原生朝向不是「朝上」的 atlas 会自动叠加基准角）。
+- **图标来源**：复刻 CompassHUD「Modern」纹理预设——世界任务 / 奖励目标用奖励物品或货币图标（圆形遮罩 + 头像边框），其余按任务分类取 `MiniMap-QuestArrow` / `Rotating-MinimapGuideArrow` / `MiniMap-VignetteArrow` 等，POI / 飞行点 / 事件用其自身 atlas。
+- **图标处理**：奖励贴图走 `SetTexture` 铺满；atlas 不裁切（只按原始宽高比等比缩放，长条 atlas 铺满正方形），避免 texcoord 反推裁切取到相邻图素。
+- **罗盘刻度数字**：仿 CompassHUD，在罗盘上叠加 30° 间隔的方位读数（复用主插件刻度投影，受罗盘宽度裁剪），宿主本身只显示刻度线；紧凑模式与关闭开关时隐藏。
+- **跨图处理**：三级换算——系统转换点（可关）→ 宿主世界坐标换算 → 地图坐标投影；覆盖同大陆不同子图与跨大陆（可隐藏）。
+- **追踪强调**：放大比例（0.8–2.5）、高亮颜色、光晕透明度可配。
+
+## 设置
+
+- 游戏内 `系统 → 设置 → 插件 → Compass → 罗盘追踪扩展`（挂进 Compass 设置树；采用暴雪 12.x 原生设置控件：`Settings.RegisterVerticalLayoutSubcategory` + `Settings.CreateCheckbox/Slider/Dropdown/ColorSwatch`，即金勾选框、原生下拉、带菱形滑块与颜色取样）。
+- 命令：`/bte` 查看能力探测状态，`/bte options` 打开设置，`/bte debug`（`/bte 调试`）打印当前追踪目标的类型与解析结果。
+
+## 依赖
+
+- **硬依赖**：Boussole（内部层探测失败时仅保留降级能力并以聊天框提示）。
+- 设置页挂在 Boussole 根设置分类下（`Options._internal.panels.root.category`），使用暴雪官方 AddOn 设置 API 创建原生控件。
+
+## 兼容性
+
+- 客户端：12.1.5（TOC 120105）
+- Boussole 内部层（`Compass._internal`）为非文档接口，启动时逐字段探测；结构变更时增强层自动禁用，不影响 Boussole 本体。
+
+## 开发
+
+规划与实施记录见 [_docs/plans/Boussole_TrackerExt-dev-plan.md](../_docs/plans/Boussole_TrackerExt-dev-plan.md)。
+
+<!-- README-ARCHIVE -->
+
+
+## 完整变更记录（原 CHANGELOG 合并归档）
+
+> 本节为插件目录原 `CHANGELOG.md` 的完整归档（Boussole_TrackerExt）；插件目录不再保留 CHANGELOG。
+
+# Changelog
+
+> 深度记录（现象 / 根因 / 修法 / 验证）见 `_docs/plans/Boussole_TrackerExt-dev-plan.md` §七。
+
+## 1.2.0 - 2026-11-15
+
+**正式发布（stable）：整合 1.1.1–1.1.8 全部修复与精简——彻底修复「点击可接任务（QuestOffer）扩展信息不显示 / 点其它目标也失效」的解析层 + 渲染层双重回归（task API 取真实坐标 + `positionBelow` 渲染回归修复），并完成死代码精简；全功能游戏内验证通过，静态 LuaLS 0 ERROR。**
+
+## 1.1.8 - 2026-11-15
+
+**1.1.7 验证通过后的代码精简：删除 1.1.6 遗留的死代码（世界地图 offer pin 读取 + 坐标缓存 + `SUPER_TRACKING_CHANGED` 事件捕获，约 60 行，其覆盖已被 1.1.7 task API + questline 兜底完全包含）；勘正过时注释、`ResolveCurrent` 恒真条件简化。行为与 1.1.7 一致（§7.18）。**
+
+## 1.1.7 - 2026-11-15
+
+**真正修复「点击可接任务扩展信息不显示」：1.1.5/1.1.6 连败的真根因是 QuestOffer 分支从未调用含 task API 的 `questPosition()`，且误判 CompassHUD 靠鼠标位置——实为它用 `GetSuperTrackedQuestID()`+`C_TaskQuest.GetQuestZoneID/GetQuestLocation`（用户实测 94790：zoneID=2405、loc=(0.5259,0.7290) 有效；暴雪 WorldQuestDataProvider 同款）。QuestOffer 分支改加 task API 为首选坐标源，与 CompassHUD OnEvent 同源（§7.17）。**
+
+## 1.1.6 - 2026-11-15
+
+**（无效，被 1.1.7 取代）曾改为读世界地图 `QuestOfferPinTemplate` pin 自身坐标 + 缓存 + 事件捕获，但对 94790 仍取不到。**
+
+## 1.1.5 - 2026-11-15
+
+**（无效，被 1.1.6 取代）曾改用 `C_QuestLine.GetQuestLineInfo` 单源取坐标，但对 pinID=94790 仍取不到、扩展信息依旧不显示（task 源 offer / 跨地图）。`_debug.log` 的 taint 报错属宿主 Boussole，与本插件无关（§7.15）。**
+
+## 1.1.4 - 2026-11-15
+
+**真正修复「点可接任务后再点其它目标扩展块不再显示」的渲染层回归：`Emphasis.positionBelow` 误以 `belowFrame:IsShown()` 作为前置条件——`hideBelow()` 隐藏过一次后，`res` 重新有效也永远走不到 `Show()`，块无法重现（§7.14）。改为只判 frame 是否存在 + 新增 `active` 标志约束 `PositionTick`，避免 nil 帧把块重新顶出。**
+
+## 1.1.3 - 2026-11-15
+
+**（方向偏差，被 1.1.4 取代）曾据诊断在解析层加 `resolveTrackedQuest()` 兜底（Offer 顶在超追踪位时退显 tracked 任务），但真正回归在渲染层（§7.14），该改动对「地图点击追踪的 POI」场景无效，保留为无害兜底。`/bte debug` 首行加插件本地化名 + 版本号已并入。**
+
+## 1.1.2 - 2026-11-15
+
+**（半修复）「可接任务」本身不再显示旧图钉/航点顶替（回退守卫改用 `GetHighestPrioritySuperTrackingType()` 判定候选；`QuestOffer` 无坐标不显示；`buildGeneric` 仅兜底未列出类型），但「点其它目标也失效」仍在——根因是渲染层回归而非解析层（§7.14）。**
+
+## 1.1.1 - 2026-11-15
+
+**（无效）尝试修复「可接任务」失效，但回退守卫误用 `IsSuperTrackingAnything()`（可接任务被超追踪时返回 false，回退仍触发旧图钉），且未堵住系统航点坐标顶替，故无效；刷新事件（`QUEST_ACCEPTED`/`WAYPOINT_UPDATE`/`PLAYER_ENTERING_WORLD`）已补齐并保留。**
+
+## 1.1.0 - 2026-11-15
+
+**正式发布（stable）：整合 1.0.6 代码精简与「贴边箭头样式」下拉真实材质图标（`|A`/`|T` 纹理转义）显示；所有增强层（追踪图标、名称/距离块、贴边指针、刻度数字、强调、跨图）经游戏内验证无报错，静态 LuaLS 0 ERROR。**
+
+## 1.0.6 - 2026-11-15
+
+**代码精简与一致性修正：「贴边箭头样式」下拉项嵌入真实材质图标（`CreateAtlasMarkup`/`CreateSimpleTextureMarkup`，与 `Emphasis.ApplyIcon` 同解析）；移除未使用的 `nativeBottom` 版式字段与 `ON_OFF` 文案；修正 `NativeInfo` 紧凑模式字段（`CI.compact`→`CI.compactMode`）；去除 `Overlay` 箭头定位重复代码；`Emphasis` 复用已算版式。**
+
+## 1.0.5 - 2026-11-15
+
+**转向卡顿修复（位置每帧随朝向重算）；原生信息条件性上移让位（仅重叠时移到图标上方，否则留在三角下方）；新增罗盘刻度数字（仿 CompassHUD，30° 间隔）；默认值抽离到独立 InitDB.lua。**
+
+## 1.0.4 - 2026-11-15
+
+**贴边箭头 `bag-arrow` 补 -90° 基准角；追踪扩展信息文本与材质同心；罗盘信息上移改为贴住刻度内容顶边；插件图标对齐主插件。**
+
+## 1.0.3 - 2026-11-15
+
+**修正贴边箭头左右指向；取消按宽高比反推的 texcoord 裁切；贴边改以材质为主体；复刻 CompassHUD 奖励图标（圆形遮罩 + 头像边框）；新增「罗盘信息位置」选项。**
+
+## 1.0.2 - 2026-11-15
+
+**修复颜色取样（8 位 AARRGGBB）与滑条步长；版式贴近刻线 + 与原生信息重叠下移让位；图标三分支等比处理；目标解析复刻 CompassHUD 全类型 + 跨图三级换算；支持主插件选定图钉；新增 `/bte debug`。**
+
+## 1.0.1 - 2026-11-15
+
+**设置改用暴雪 12.x 原生控件；修复追踪标识变形（保宽高比）；任务追踪改用 C_Navigation 同源航点；贴边指针参考主插件选中钉实现（钉环高度 + 边缘 clamp）。**
+
+## 1.0.0 - 2026-11-15
+
+**首版：地图 / 任务追踪超追踪目标上罗盘、用户航点追踪、刻度下方追踪层、贴边指针（PointerStay）、跨大陆隐藏 / 地图转换、放大比例与高亮颜色可配；设置页挂载 Compass 设置树并复用原生控件。**
+
+<!-- CHANGELOG-ARCHIVE -->
