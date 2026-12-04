@@ -23,12 +23,14 @@ World of Warcraft 插件开发仓库。**ADE v7 全线仅支持 12.x 正式服**
 
 | 计划 | 内容 |
 |---|---|
-| [`ADEv7-LibAdeKit-dev-plan.md`](_docs/plans/ADEv7-LibAdeKit-dev-plan.md) | LibAdeKit 文件清单、模块契约、S0–S6 阶段、SideTabs 四向定位 / SideTabsExtATT 的 ATT 专业与拍卖行双目标兼容、完整变更记录 |
-| [`ADEv7-adeProfHelper-dev-plan.md`](_docs/plans/ADEv7-adeProfHelper-dev-plan.md) | adeProfHelper 功能范围、存档结构（profile / 角色隔离）、P0–P5 阶段、验证清单、完整变更记录 |
+| [`ADEv7.2-adeMinimapPlus-dev-plan.md`](_docs/plans/ADEv7.2-adeMinimapPlus-dev-plan.md) | 小地图按钮组收纳、定位/增长方向、资料片避让、Plumber 兼容 |
+| [`ADEv7.2-adeTimePanel-dev-plan.md`](_docs/plans/ADEv7.2-adeTimePanel-dev-plan.md) | 时钟 HUD、设置面板、碎片库 |
+| [`ADEv7.2-adeMacroAssistant-dev-plan.md`](_docs/plans/ADEv7.2-adeMacroAssistant-dev-plan.md) | 宏助手功能、存档、阶段 |
+| [`ADEv7.2-adeUtilKit-FragmentRefactor-dev-plan.md`](_docs/plans/ADEv7.2-adeUtilKit-FragmentRefactor-dev-plan.md) | adeUtilKit 碎片拆分明细 |
 
-另有不属于 ADE 生态的开发计划留在原位：[`Boussole_TrackerExt-dev-plan.md`](_docs/plans/Boussole_TrackerExt-dev-plan.md)、[`idTipExt-dev-plan.md`](_docs/plans/idTipExt-dev-plan.md)。
+其余插件（含非 ADE 生态）计划同在 [`_docs/plans/`](_docs/plans/)；v7 第一版（r001）历史计划已归档至 `_backup/ADEv7-v1-2026-12-03/plans/`（前缀 `ADEv7.1-`）。
 
-**文档纪律**：每个插件必须有自己的开发计划且包含**完整 CHANGELOG**（现象 / 根因 / 修法 / 验证明细）；插件内 `CHANGELOG.md` 只保留「版本头 + 粗体摘要一行」，`README.md` 只保留最精简的功能与入口说明。v7 插件尚未创建，先以计划文档为准。
+**文档纪律**：每个插件目录**不保留 CHANGELOG**，只留极简 README（插件名、一句话定位、版本、使用入口、开发计划链接）；完整信息（功能、根因、修法、验证、完整变更记录）统一放各自开发计划文档。
 
 ## 项目目录说明
 
@@ -63,8 +65,7 @@ World of Warcraft 插件开发仓库。**ADE v7 全线仅支持 12.x 正式服**
 ```
 <AddonName>/
 ├── <AddonName>.toc
-├── CHANGELOG.md        # 精简：版本头 + 粗体摘要一行
-├── README.md           # 精简：功能与入口
+├── README.md           # 极简：定位 / 版本 / 入口 / 计划链接（无 CHANGELOG）
 ├── InitDB.lua          # settings.* 默认存档
 ├── Core.lua / Data/ / UI/ / Locales/ ...
 └── Libs/               # 仅按需单文件拷贝的 LibAdeKit 文件
