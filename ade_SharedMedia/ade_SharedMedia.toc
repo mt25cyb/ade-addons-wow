@@ -1,0 +1,32 @@
+## Interface: 120105
+## Title: |cff00AAFF[ADE]|r SharedMedia
+## Title-zhCN: |cff00AAFF[ADE]|r 共享媒体库
+## Title-zhTW: |cff00AAFF[ADE]|r 共用媒體庫
+## Author: ADE 阿德
+## Version: v7-r002-b001
+## Category: -|cff00D9FF ade |r-
+## Notes: Shared media library for the ADE suite. Registers fonts, statusbars, borders, backgrounds and sounds into LibSharedMedia-3.0. Code only; assets live in Interface\CustomMaterials\ADE.
+## Notes-zhCN: ADE 套件共享媒体库：向 LibSharedMedia-3.0 注册字体、状态条、边框、背景与声音。仅含代码，材质位于 Interface\CustomMaterials\ADE。
+## Notes-zhTW: ADE 套件共用媒體庫：向 LibSharedMedia-3.0 註冊字型、狀態條、邊框、背景與音效。僅含程式碼，材質位於 Interface\CustomMaterials\ADE。
+## IconTexture: Interface\AddOns\ade_SharedMedia\ade_64.tga
+## X-License: MIT
+
+Libs\LibStub.lua
+Libs\CallbackHandler-1.0.lua
+Libs\LibSharedMedia-3.0.lua
+Libs\Locale.lua
+Locales\enUS.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+Core.lua
+Font_Blizzlike.lua
+Font_ElvUI.lua
+Font_mMT.lua
+Font_Mono.lua
+Font_ToriWhite.lua
+Font_Visitor.lua
+Media_Blizzlike.lua
+Media_ElvUI.lua
+Media_mMT.lua
+Media_TBD.lua
+Media_ToriWhite.lua
