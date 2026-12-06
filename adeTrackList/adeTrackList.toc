@@ -1,0 +1,33 @@
+## Interface: 120105
+## Title: |cff00AAFF[ADE]|r TrackList
+## Title-zhCN: |cff00AAFF[ADE]|r 清单追踪
+## Title-zhTW: |cff00AAFF[ADE]|r 清單追蹤
+## Author: ADE 阿德
+## Version: v7-r002-b008
+## Category: -|cff00D9FF ade |r-
+## Notes: Checklist-style tracker for events and profession knowledge points.
+## Notes-zhCN: 清单式追踪面板：事件追踪与专业知识点。
+## Notes-zhTW: 清單式追蹤面板：事件追蹤與專業知識點。
+## IconAtlas: poi-workorders
+## SavedVariables: ADEDB_TRACKLIST
+
+Libs\embeds.xml
+Locales\enUS.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+InitDB.lua
+Core.lua
+Modules\Media.lua
+Modules\ProfKnowledge_Env.lua
+Modules\ProfKnowledge_Utils.lua
+Modules\ProfKnowledge_Item.lua
+Modules\ProfKnowledge_Profession.lua
+Modules\ProfKnowledge_Currency.lua
+Modules\ProfKnowledge_Requirement.lua
+Modules\ProfKnowledge_Data.lua
+Modules\EventTracker.lua
+Modules\ProfKnowledge.lua
+UI\RightClickMenu.lua
+UI\Panel.lua
+UI\WorldMapOverlay.lua
+UI\Settings.lua
