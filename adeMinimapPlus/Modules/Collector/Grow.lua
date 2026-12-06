@@ -3,34 +3,25 @@ local ns = _G.adeMinimapPlus or {}
 _G.adeMinimapPlus = ns
 local F = ns.Collector
 
-F.Grow = {
-    edge = {
-        left  = { "TOPRIGHT",   "TOPLEFT",    -4, 0 },
-        right = { "TOPLEFT",    "TOPRIGHT",    4, 0 },
-        up    = { "BOTTOMLEFT", "TOPLEFT",     0, 4 },
-        down  = { "TOPLEFT",    "BOTTOMLEFT",  0, -4 },
-    },
-    center = {
-        left  = { "RIGHT",  "LEFT",   -4, 0 },
-        right = { "LEFT",   "RIGHT",   4, 0 },
-        up    = { "BOTTOM", "TOP",     0, 4 },
-        down  = { "TOP",    "BOTTOM",  0, -4 },
-    },
-    tt = { left = "left", right = "right", up = "above", down = "below" },
+-- A4：edge/center 两表合为一张「缘/中」对表，避免重复键表。
+local DIRS = {
+    left  = { edge = { "TOPRIGHT",   "TOPLEFT",    -4, 0 }, center = { "RIGHT",  "LEFT",   -4, 0 }, tt = "left" },
+    right = { edge = { "TOPLEFT",    "TOPRIGHT",    4, 0 }, center = { "LEFT",   "RIGHT",   4, 0 }, tt = "right" },
+    up    = { edge = { "BOTTOMLEFT", "TOPLEFT",     0, 4 }, center = { "BOTTOM", "TOP",     0, 4 }, tt = "above" },
+    down  = { edge = { "TOPLEFT",    "BOTTOMLEFT",  0, -4 }, center = { "TOP",    "BOTTOM",  0, -4 }, tt = "below" },
 }
-
-function F.Grow.Dir()
+F.Grow = {}
+local function Dir()
     local s = ns.db and ns.db.settings
     local g = (s and s.collectorGrowDir) or "auto"
     if g ~= "auto" then return g end
-    -- EUI auto：竖直行（左下/右上定位）→ left，水平行（右下/左上定位）→ down。
     local anchor = (s and s.btnGroupAnchor) or "BL"
     if anchor == "BL" or anchor == "TR" then return "left" end
     return "down"
 end
-
-function F.Grow.TT() return F.Grow.tt[F.Grow.Dir()] or "left" end
-function F.Grow.Edge() return F.Grow.edge[F.Grow.Dir()] or F.Grow.edge.left end
-function F.Grow.Center() return F.Grow.center[F.Grow.Dir()] or F.Grow.center.left end
+F.Grow.Dir = Dir
+function F.Grow.TT() return DIRS[Dir()].tt end
+function F.Grow.Edge() return DIRS[Dir()].edge end
+function F.Grow.Center() return DIRS[Dir()].center end
 
 return F

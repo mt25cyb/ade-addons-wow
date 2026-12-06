@@ -67,6 +67,7 @@ ns.AM_SPRINT_SPELL_ARRAY = {
     58875,  -- 幽魂步 (萨满)      Spirit Walk (enh Shaman)
     108843, -- 炽热疾速 (法师)    Blazing Speed (Mage)
     1850,   -- 急奔 (德鲁伊)      Dash (Druid)
+    195072, -- 邪能冲撞 (恶魔猎手)  Fel Rush (Demon Hunter)
     358267, -- 悬空 (唤魔师)      Hover (Evoker)
 }
 

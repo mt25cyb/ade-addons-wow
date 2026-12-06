@@ -312,3 +312,10 @@
 **ADE v7.2 移植：零硬依赖 + 内置 adeUtilKit 碎片；自绘三选项页设置窗（标题栏下极简标签行，单页时隐藏释放空间）；存档迁至 ADEDB_MACROASSISTANT.settings；ShareString / ContextMenu / TabBar / Edit 碎片化；保留 7 类自动宏、宏界面双布局与搜索栏。**
 
 <!-- CHANGELOG-ARCHIVE -->
+
+## 兜底清理（v7-r002-b024，2026-12-04）
+
+**清除 L.KEY or 中文兜底与 ns.L or {} 静默兜底，缺失文案直接暴露；三语键已核对 100% 覆盖。**
+
+- 清除前核对三语键齐全，清除后 100% `L.KEY` 引用有定义。
+- 138 个 Lua 语法通过；adeMinimapPlus 严格桩加载零失败。

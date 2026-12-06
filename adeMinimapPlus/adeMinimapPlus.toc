@@ -3,7 +3,7 @@
 ## Title-zhCN: |cff00AAFF[ADE]|r 微缩地图增强
 ## Title-zhTW: |cff00AAFF[ADE]|r 微縮地圖增強
 ## Author: ADE 阿德
-## Version: v7-r002-b018
+## Version: v7-r002-b020
 ## IconAtlas: poi-islands-table
 ## Notes: Blizzard-style minimap button row, icon flyout and tooltips, one-to-one ported from EllesmereUI.
 ## Notes-zhCN: 暴雪样式小地图按钮行、图标收纳与 tooltip，一比一复刻 EllesmereUI。

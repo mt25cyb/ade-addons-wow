@@ -55,7 +55,7 @@ function mod.Tooltip(anchor)
     local T = ns.Tooltip
     if not T then return end
     local tt = T.Begin(anchor)
-    T.Title(tt, ns.L and ns.L.TT_VAULT or "Great Vault", 0.9, 0.9, 0.9)
+    T.Title(tt, ns.L and ns.L.TT_VAULT, 0.9, 0.9, 0.9)
     local left, right = BuildLine("Raid", ACTIVITY_TYPES.Raid, true)
     T.DoubleLine(tt, left, right, 0.812, 0.592, 0.212, 1, 1, 1)
     left, right = BuildLine("Mythic+", ACTIVITY_TYPES.Activities, false)

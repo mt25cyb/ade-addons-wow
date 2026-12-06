@@ -7,7 +7,7 @@ local ns = _G.adeMacroAssistant or {}
 _G.adeMacroAssistant = ns
 ns.name = addonName
 
-local L = ns.L or {}
+local L = ns.L
 ns.L = L
 
 local MergeDefaults = ns.MergeDefaults

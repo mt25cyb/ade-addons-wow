@@ -59,6 +59,63 @@ function F.StripButtonDecorations(btn)
     end
 end
 
+F.capturedButtons = F.capturedButtons or {}
+
+--- 释放所有被收纳按钮（禁用收纳时调用）。
+function F.ReleaseAllButtons()
+    for btn in pairs(F.capturedButtons) do
+        F.ReleaseButton(btn)
+    end
+end
+
+--- 收纳前捕获完整外部状态（父级/锚点/strata/level/scale/拖拽/alpha），供 Release 还原。
+--- 借鉴 MinimapButtonDrawer Core.lua:666-678 的 Capture/Release 对称设计。
+function F.CaptureButtonPlacement(btn)
+    local d = GetFFD(btn)
+    if d.capturedPlacement then return end
+    local pts = {}
+    for i = 1, btn:GetNumPoints() do pts[i] = { btn:GetPoint(i) } end
+    -- alpha：HideMinimapChild 会先把按钮 alpha 置 0，此时捕获到的 0 是「收纳导致」而非用户本意。
+    -- 用 _addonVisible（收纳前记录的原始显隐）还原真实 alpha。
+    local alpha = btn:GetAlpha()
+    if alpha == 0 and F._addonVisible[btn] ~= false then alpha = 1 end
+    F.capturedButtons[btn] = true
+    d.capturedPlacement = {
+        parent = btn:GetParent(),
+        strata = btn:GetFrameStrata(), level = btn:GetFrameLevel(),
+        scale = btn:GetScale(), alpha = alpha,
+        movable = btn:IsMovable(),
+        dragStart = btn:GetScript("OnDragStart"), dragStop = btn:GetScript("OnDragStop"),
+        points = pts,
+    }
+end
+
+--- 释放收纳：把按钮还原到捕获时的父级与状态（B3）。
+function F.ReleaseButton(btn)
+    F.RestoreButtonDecorations(btn)
+    local d = GetFFD(btn)
+    local cap = d.capturedPlacement
+    if not cap then return end
+    d.capturedPlacement = nil
+    F.capturedButtons[btn] = nil
+
+    btn:SetParent(cap.parent)
+    btn:ClearAllPoints()
+    for _, pt in ipairs(cap.points) do
+        btn:SetPoint(pt[1], pt[2], pt[3], pt[4], pt[5])
+    end
+    btn:SetFrameStrata(cap.strata)
+    btn:SetFrameLevel(cap.level)
+    btn:SetScale(cap.scale)
+    btn:SetAlpha(cap.alpha)
+    btn:SetMovable(cap.movable)
+    btn:RegisterForDrag("LeftButton")
+    btn:SetScript("OnDragStart", cap.dragStart)
+    btn:SetScript("OnDragStop", cap.dragStop)
+    F.ClearCollectorName(btn)
+    d.collectorX, d.collectorY = nil, nil
+end
+
 function F.RestoreButtonDecorations(btn)
     local saved = F.collectorSavedRegions[btn]
     if not saved then return end

@@ -91,7 +91,7 @@ function mod.Tooltip(anchor)
     local showNotes = s and s.friendsShowNotes
 
     local tt = T.Begin(anchor)
-    T.Title(tt, ns.L and ns.L.SECTION_FRIENDS or "Friends Online", 0.9, 0.9, 0.9)
+    T.Title(tt, ns.L and ns.L.SECTION_FRIENDS, 0.9, 0.9, 0.9)
 
     local sections = {
         { title = "Favorites", list = fav },

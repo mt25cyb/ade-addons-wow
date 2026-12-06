@@ -6,13 +6,13 @@ local addonName = ...
 local ns = _G.adeMacroAssistant or {}
 _G.adeMacroAssistant = ns
 local S = ns.SettingsUI
-local L = ns.L or {}
+local L = ns.L
 local Set = ns.Settings
 
 local PAGES = {
-    { key = "resize", text = L.TAB_RESIZE or "Macro UI" },
-    { key = "auto", text = L.TAB_AUTOMACRO or "Auto Macro" },
-    { key = "importexport", text = L.TAB_IMPORTEXPORT or "Import/Export" },
+    { key = "resize", text = L.TAB_RESIZE },
+    { key = "auto", text = L.TAB_AUTOMACRO },
+    { key = "importexport", text = L.TAB_IMPORTEXPORT },
 }
 local currentPage = "resize"
 
@@ -39,15 +39,15 @@ end
 
 local function LayoutItems()
     return {
-        { value = "vertical", text = L.LAYOUT_VERTICAL or "Vertical" },
-        { value = "horizontal", text = L.LAYOUT_HORIZONTAL or "Horizontal" },
+        { value = "vertical", text = L.LAYOUT_VERTICAL },
+        { value = "horizontal", text = L.LAYOUT_HORIZONTAL },
     }
 end
 
 local PLACEHOLDER_COLOR = "|cffEEE4AE"   -- 淡金色（ADE 主题色 #EEE4AE）
 local function BodyDesc(typeKey)
     local body = (ns.defaults and ns.defaults.settings.automacro[typeKey] or {}).body or ""
-    local hint = L.HINT_TOKEN_ONE or "HINT_TOKEN_ONE"
+    local hint = L.HINT_TOKEN_ONE
     local lines, seen = {}, {}
     for token in body:gmatch("([A-Z][A-Z0-9_]*_SPELL)") do
         if not seen[token] then
@@ -104,7 +104,7 @@ local function BuildResizePage()
           set = function(v) S.SetValue("macrosearch.includeBody", v); SearchAfter() end },
     }, { 1, 1 })
     S.ExecuteRow({
-        { label = L.BTN_RESET_LAYOUT or "Reset layout", onClick = function()
+        { label = L.BTN_RESET_LAYOUT, onClick = function()
             local mode = (ns.MacroUIResize and ns.MacroUIResize.GetMode and ns.MacroUIResize.GetMode()) or "vertical"
             local d = ns.defaults.settings.macroresize
             local key = "macroresize." .. mode
@@ -136,9 +136,9 @@ local function BuildAutoPage()
             local prefix = "automacro." .. typeKey
             S.Subheading(label)
             S.SideBySide({
-                { kind = "Toggle", key = prefix .. ".enabled", label = (L.ENABLE_TYPE or "%s"):format(label), desc = Tip("DESC_TYPE", label),
+                { kind = "Toggle", key = prefix .. ".enabled", label = (L.ENABLE_TYPE):format(label), desc = Tip("DESC_TYPE", label),
                   set = function(v) ApplyValue(prefix .. ".enabled", v) end },
-                { kind = "Execute", label = L.BTN_RESET_MACRO or "Reset macro", onClick = function()
+                { kind = "Execute", label = L.BTN_RESET_MACRO, onClick = function()
                     local d = ns.defaults and ns.defaults.settings.automacro[typeKey]
                     if not d or not ns.db then return end
                     local cfg = ns.db.settings.automacro[typeKey]
@@ -150,10 +150,10 @@ local function BuildAutoPage()
                 end },
             }, { 3, 1 })
             -- 宏名：无标题，整行填满，空内容时原生 Instructions 显示暗灰「宏名称」。
-            S.Edit({ key = prefix .. ".base", noLabel = true, placeholder = L.NAME_TYPE or "Macro name",
+            S.Edit({ key = prefix .. ".base", noLabel = true, placeholder = L.NAME_TYPE,
                 set = function(v) ApplyValue(prefix .. ".base", v) end })
             -- 宏体：灰色小字「宏命令内容」标题在框上方。
-            S.Multiline({ key = prefix .. ".body", label = L.LABEL_MACRO_COMMAND or "Macro commands",
+            S.Multiline({ key = prefix .. ".body", label = L.LABEL_MACRO_COMMAND,
                 labelSmall = true, labelColor = { 0.72, 0.72, 0.72, 1 }, height = 96,
                 set = function(v) ApplyValue(prefix .. ".body", v) end })
             S.Note(BodyDesc(typeKey))
@@ -171,12 +171,12 @@ local exportPlain = false   -- 「导出为明文」勾选，默认取消（Base
 local function ShareErr(err) return L[err] or tostring(err) end
 
 local function BuildImportExportPage()
-    S.Note(L.EXPORT_HINT or "")
-    S.Multiline({ label = L.BTN_EXPORT or "Export", height = 80,
+    S.Note(L.EXPORT_HINT)
+    S.Multiline({ label = L.BTN_EXPORT, height = 80,
         get = function() return exportText end, set = function(v) exportText = v or "" end,
         onEditBox = function(edit) exportEdit = edit end })
     S.SideBySide({
-        { kind = "Execute", label = L.BTN_EXPORT_GEN or "Generate export string", onClick = function()
+        { kind = "Execute", label = L.BTN_EXPORT_GEN, onClick = function()
             if not Set then return end
             local codec = ns.ConfigShare
             if not codec then ns:Print(ShareErr("SHARE_NO_CODEC")); return end
@@ -186,18 +186,18 @@ local function BuildImportExportPage()
                 exportEdit:SetText(str)
                 exportEdit:HighlightText()
                 exportEdit:SetFocus()
-                ns:Print(L.EXPORT_OK or "Export string generated (Ctrl+C).")
+                ns:Print(L.EXPORT_OK)
             else
                 ns:Print("|cffff5555" .. ShareErr(err or "SHARE_ENCODE_FAILED"))
             end
         end },
-        { kind = "Toggle", label = L.LABEL_EXPORT_PLAIN or "Export as plain text",
+        { kind = "Toggle", label = L.LABEL_EXPORT_PLAIN,
           get = function() return exportPlain end,
           set = function(v) exportPlain = v == true end },
     }, { 1, 3 })
 
-    S.Note(L.IMPORT_HINT or "")
-    S.Multiline({ label = L.IMPORT_BOX_LABEL or "Import string", height = 80,
+    S.Note(L.IMPORT_HINT)
+    S.Multiline({ label = L.IMPORT_BOX_LABEL, height = 80,
         get = function() return importText end, set = function(v) importText = v or "" end,
         onEditBox = function(edit) importEdit = edit end,
         onTextChanged = function(edit, userChanged)
@@ -216,22 +216,22 @@ local function BuildImportExportPage()
                 local data, err = codec.Decode(text, Set.SHARE_SPEC)
                 if data then
                     pendingImportData, importDisabled = data, false
-                    importStatus = "|cff44ff44" .. (L.IMPORT_VALID or "String is valid") .. "|r"
+                    importStatus = "|cff44ff44" .. (L.IMPORT_VALID) .. "|r"
                 else
-                    importStatus = "|cffff5555" .. (L.IMPORT_INVALID or "Invalid string") .. ": " .. ShareErr(err)
+                    importStatus = "|cffff5555" .. (L.IMPORT_INVALID) .. ": " .. ShareErr(err)
                 end
             end
             if ns.RefreshOptions then ns:RefreshOptions() end
         end })
-    S.Execute({ label = L.BTN_IMPORT_DO or "Import macros", onClick = function()
+    S.Execute({ label = L.BTN_IMPORT_DO, onClick = function()
         if not pendingImportData or not Set then return end
         if Set.ApplyPayload(pendingImportData) then
-            ns:Print(L.MSG_IMPORT_OK or "Auto macros imported.")
+            ns:Print(L.MSG_IMPORT_OK)
             pendingImportData, importDisabled, importStatus, importText = nil, true, "", ""
             if importEdit then importEdit:SetText("") end
             if ns.RefreshOptions then ns:RefreshOptions() end
         else
-            ns:Print("|cffff5555" .. (L.IMPORT_INVALID or "Invalid string"))
+            ns:Print("|cffff5555" .. (L.IMPORT_INVALID))
         end
     end })
     S.Note(function() return importStatus end)

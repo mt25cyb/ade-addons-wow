@@ -9,7 +9,6 @@ ns.Collector = F
 F._addonVisible = {}
 F.cachedAddonButtons = {}
 F.collectorOwnedFrames = {}
-F.collectorSavedParents = {}
 F.collectorSavedRegions = {}
 F.addonButtonHooks = {}
 F._freeMoveHooked = {}

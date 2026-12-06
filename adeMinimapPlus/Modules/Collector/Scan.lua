@@ -4,10 +4,24 @@ _G.adeMinimapPlus = ns
 local F = ns.Collector
 
 local FOLIO_REPLACEMENT_BUTTONS = { "PlumberLandingPageMinimapButton" }
-local collectorBlacklist = {
-    MinimapZoomIn = true, MinimapZoomOut = true, MinimapBackdrop = true,
-    GameTimeFrame = true, ExpansionLandingPageMinimapButton = true, AddonCompartmentFrame = true,
+-- 暴雪原生小地图帧一律不收纳（截图反馈：系统时钟 TimeManagerClockButton 被误收）。
+-- 名单取三款参考插件共识：BetterMinimapButtons:8-17 / MinimapButtonDrawer Core.lua:131-140 / KiwiMBC:81-83。
+local BLIZZARD_MINIMAP_FRAMES = {
+    -- 地图容器/缩放/方向
+    "Minimap", "MinimapCluster", "MinimapBackdrop", "MinimapCompassTexture", "MinimapNorthTag", "HybridMinimap",
+    "MinimapZoomIn", "MinimapZoomOut", "MinimapBorder", "MinimapBorderTop", "MiniMapPing",
+    -- 系统按钮（时钟/日历/追踪/邮件/队列/世界地图）
+    "TimeManagerClockButton", "GameTimeFrame", "MiniMapTracking", "MiniMapTrackingButton",
+    "MiniMapMailFrame", "MiniMapMailIcon", "QueueStatusButton", "QueueStatusMinimapButton", "MiniMapWorldMapButton",
+    "MinimapZoneTextButton", "MinimapZoneText", "MiniMapToggleButton",
+    -- 难度/资料片/活动
+    "MiniMapInstanceDifficulty", "GuildInstanceDifficulty", "MiniMapChallengeMode",
+    "ExpansionLandingPageMinimapButton", "GarrisonLandingPageMinimapButton", "AddonCompartmentFrame",
+    "MiniMapBattlefieldFrame", "MiniMapLFGFrame", "MiniMapCraftingOrderFrame", "MiniMapRecordingButton",
+    "MiniMapVoiceChatFrame", "FeedbackUIButton",
 }
+local collectorBlacklist = {}
+for _, name in ipairs(BLIZZARD_MINIMAP_FRAMES) do collectorBlacklist[name] = true end
 for _, name in ipairs(FOLIO_REPLACEMENT_BUTTONS) do collectorBlacklist[name] = true end
 
 local collectorPinPatterns = {
@@ -38,9 +52,15 @@ end
 function F.GatherMinimapButtons()
     wipe(F.cachedAddonButtons)
     if not Minimap then return end
-    local sources = { Minimap }
-    if F.collectorPanel then sources[2] = F.collectorPanel end
+    -- B1：补齐参考插件共用的多容器扫描（MinimapButtonDrawer Core.lua:952-965）。
+    -- 部分插件把按钮挂在 MinimapBackdrop / MinimapCluster / Cluster.MinimapContainer 下，只扫 Minimap 会漏收。
+    local sources = { Minimap, MinimapBackdrop, MinimapCluster,
+                      MinimapCluster and MinimapCluster.MinimapContainer }
+    if F.collectorPanel then sources[#sources + 1] = F.collectorPanel end
+    local seen = {}
     for _, source in ipairs(sources) do
+        if source and not seen[source] then
+        seen[source] = true
         for _, child in ipairs({ source:GetChildren() }) do
             if not F.collectorOwnedFrames[child] then
                 local name = child:GetName()
@@ -58,6 +78,7 @@ function F.GatherMinimapButtons()
                     end
                 end
             end
+        end
         end
     end
     local solo, count = nil, 0

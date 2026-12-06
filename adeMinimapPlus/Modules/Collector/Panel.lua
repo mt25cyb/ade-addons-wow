@@ -89,9 +89,8 @@ function F.LayoutCollectorButtons()
 
     local s = ns.db and ns.db.settings
     local btnSize = (s and s.addonBtnSize) or COLLECTOR_BTN_SIZE
-    -- 暴雪样式：boxes=false → ring + margin 8
-    local boxes = false
-    local margin = boxes and COLLECTOR_PADDING or 8
+    -- A2：固定暴雪样式（无 boxes 分支），margin 8
+    local margin = 8
     local names = s and s.collectorAsList
     local nameW = 0
     if names then
@@ -106,13 +105,7 @@ function F.LayoutCollectorButtons()
     F.collectorPanel:SetSize(pw, ph)
 
     for i, btn in ipairs(buttons) do
-        if not F.collectorSavedParents[btn] then
-            local p1, rel, p2, ox, oy = btn:GetPoint(1)
-            F.collectorSavedParents[btn] = {
-                parent = btn:GetParent(), strata = btn:GetFrameStrata(),
-                point = p1, relTo = rel, relPoint = p2, x = ox, y = oy,
-            }
-        end
+        F.CaptureButtonPlacement(btn)
         local col = (i - 1) % cols
         local row = math.floor((i - 1) / cols)
         local xOff = margin + col * (btnSize + COLLECTOR_PADDING)
@@ -142,13 +135,8 @@ function F.LayoutCollectorButtons()
         F.StripButtonDecorations(btn)
         if names then btn:SetHitRectInsets(0, -(COLLECTOR_NAME_GAP + nameW), 0, 0)
         else F.ClearCollectorName(btn) end
-        if not boxes and GetFFD(btn).ungroupBg then GetFFD(btn).ungroupBg:Hide() end
-        if boxes and GetFFD(btn).collectorRing then GetFFD(btn).collectorRing:Hide() end
+        if GetFFD(btn).ungroupBg then GetFFD(btn).ungroupBg:Hide() end
         if btn._ungroupRing then btn._ungroupRing:Hide() end
-        for _, child in ipairs({ btn:GetChildren() }) do
-            child:SetFrameStrata("DIALOG")
-            child:SetFrameLevel(F.collectorPanel:GetFrameLevel() + 6)
-        end
         if not GetFFD(btn).lateChildHook then
             GetFFD(btn).lateChildHook = true
             if btn:HasScript("OnClick") then btn:HookScript("OnClick", F.RaiseLateCollectorChildren) end
@@ -163,24 +151,15 @@ function F.LayoutCollectorButtons()
             end
         end
         if icon then
-            local inset = boxes and 3 or 2
+            local inset = 2
             icon:ClearAllPoints()
             icon:SetPoint("TOPLEFT", btn, "TOPLEFT", inset, -inset)
             icon:SetPoint("BOTTOMRIGHT", btn, "BOTTOMRIGHT", -inset, inset)
             pcall(icon.SetTexCoord, icon, 0.05, 0.95, 0.05, 0.95)
         end
-        if boxes then
-            F.ShowAddonBtnBox(btn)
-        else
-            if not GetFFD(btn).collectorRing then
-                local ring = btn:CreateTexture(nil, "OVERLAY", nil, 7)
-                ring:SetAtlas("AdventureMap-combatally-ring")
-                ring:SetPoint("TOPLEFT", btn, "TOPLEFT", -3, 3)
-                ring:SetPoint("BOTTOMRIGHT", btn, "BOTTOMRIGHT", 3, -3)
-                GetFFD(btn).collectorRing = ring
-            end
-            GetFFD(btn).collectorRing:Show()
-        end
+        -- A2 精简：去掉 ring 圆环装饰，统一尺寸 + 背板即可。
+        if not boxes and GetFFD(btn).ungroupBg then GetFFD(btn).ungroupBg:Hide() end
+        if btn._ungroupRing then btn._ungroupRing:Hide() end
     end
 end
 
@@ -212,18 +191,24 @@ function F.EnsureCollectorPanel()
     panel:SetClampedToScreen(true)
     F.collectorOwnedFrames[panel] = true
     panel:Hide()
+    -- A3：0.1s ticker 替代每帧 OnUpdate（借鉴 MinimapButtonDrawer），降开销。
+    local closeTicker = nil
     panel:HookScript("OnShow", function(self)
-        self:SetScript("OnUpdate", function(m)
+        if closeTicker then return end
+        closeTicker = C_Timer.NewTicker(0.1, function()
+            if not self:IsShown() then return end
             if IsMouseButtonDown("LeftButton")
-               and not m:IsMouseOver()
+               and not self:IsMouseOver()
                and not (F.collectorToggle and F.collectorToggle:IsMouseOver())
-               and not F.MouseOverCollectorChild(m)
+               and not F.MouseOverCollectorChild(self)
                and not F.AnyDropdownOpen() then
-                m:Hide()
+                self:Hide()
             end
         end)
     end)
-    panel:HookScript("OnHide", function(self) self:SetScript("OnUpdate", nil) end)
+    panel:HookScript("OnHide", function()
+        if closeTicker then closeTicker:Cancel(); closeTicker = nil end
+    end)
     F.collectorPanel = panel
 end
 
