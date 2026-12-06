@@ -148,6 +148,74 @@ for _m in _SUITE_MODULES:
         "zhcn": f"Altoholic/{_m}_zhCN.lua",
     }
 
+
+# AltViewerLog / ViewerLog 两系：enUS 为表构造 KEY = "value"（bare 模式）
+ADDONS["AltViewerLog"] = {
+    "enus": "z-ref_retail_Interface_AddOns/AltViewerLog/locales/Locales_enUS.lua",
+    "zhcn": "AltViewerLog_zhCN.lua",
+    "enus_mode": "bare",
+}
+ADDONS["AltViewerLog_Graph"] = {
+    "enus": "z-ref_retail_Interface_AddOns/AltViewerLog_Graph/locales/Locales_enUS.lua",
+    "zhcn": "AltViewerLog_Graph_zhCN.lua",
+    "enus_mode": "bare",
+}
+ADDONS["AltViewerLog_GuildeLog"] = {
+    "enus": "z-ref_retail_Interface_AddOns/AltViewerLog_GuildeLog/locales/Locales_enUS.lua",
+    "zhcn": "AltViewerLog_GuildeLog_zhCN.lua",
+    "enus_mode": "bare",
+}
+ADDONS["AltViewerLog_Inventory"] = {
+    "enus": "z-ref_retail_Interface_AddOns/AltViewerLog_Inventory/locales/Locales_enUS.lua",
+    "zhcn": "AltViewerLog_Inventory_zhCN.lua",
+    "enus_mode": "bare",
+}
+ADDONS["AltViewerLog_Professions"] = {
+    "enus": "z-ref_retail_Interface_AddOns/AltViewerLog_Professions/locales/Locales_enUS.lua",
+    "zhcn": "AltViewerLog_Professions_zhCN.lua",
+    "enus_mode": "bare",
+}
+ADDONS["AltViewerLog_Reput"] = {
+    "enus": "z-ref_retail_Interface_AddOns/AltViewerLog_Reput/locales/Locales_enUS.lua",
+    "zhcn": "AltViewerLog_Reput_zhCN.lua",
+    "enus_mode": "bare",
+}
+ADDONS["ViewerLog"] = {
+    "enus": "z-ref_retail_Interface_AddOns/ViewerLog/locales/Locales_enUS.lua",
+    "zhcn": "ViewerLog_zhCN.lua",
+    "enus_mode": "bare",
+}
+ADDONS["ViewerLog_Guild"] = {
+    "enus": "z-ref_retail_Interface_AddOns/ViewerLog_Guild/locales/Locales_enUS.lua",
+    "zhcn": "ViewerLog_Guild_zhCN.lua",
+    "enus_mode": "bare",
+}
+ADDONS["ViewerLog_Housing"] = {
+    "enus": "z-ref_retail_Interface_AddOns/ViewerLog_Housing/locales/Locales_enUS.lua",
+    "zhcn": "ViewerLog_Housing_zhCN.lua",
+    "enus_mode": "bare",
+}
+ADDONS["ViewerLog_Monnaie"] = {
+    "enus": "z-ref_retail_Interface_AddOns/ViewerLog_Monnaie/locales/Locales_enUS.lua",
+    "zhcn": "ViewerLog_Monnaie_zhCN.lua",
+    "enus_mode": "bare",
+}
+ADDONS["ViewerLog_Professions"] = {
+    "enus": "z-ref_retail_Interface_AddOns/ViewerLog_Professions/locales/Locales_enUS.lua",
+    "zhcn": "ViewerLog_Professions_zhCN.lua",
+    "enus_mode": "bare",
+}
+ADDONS["ViewerLog_Recette"] = {
+    "enus": "z-ref_retail_Interface_AddOns/ViewerLog_Recette/locales/Locales_enUS.lua",
+    "zhcn": "ViewerLog_Recette_zhCN.lua",
+    "enus_mode": "bare",
+}
+ADDONS["ViewerLog_Reminder"] = {
+    "enus": "z-ref_retail_Interface_AddOns/ViewerLog_Reminder/locales/Locales_enUS.lua",
+    "zhcn": "ViewerLog_Reminder_zhCN.lua",
+    "enus_mode": "bare",
+}
+
 # SEGMENT 模式：项目侧文件 = 镜像侧文件（整文件覆盖，段在文件内部）
 SEGMENT_FILES = [
     f"VanasKoS/{rel}" for rel in

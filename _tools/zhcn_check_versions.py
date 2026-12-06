@@ -51,7 +51,22 @@ HEADER_FILES = {
     "TLDRMissions": "TLDRMissions_zhCN.lua",
     "VanasKoS": "VanasKoS/VanasKoS_Locale.lua",
     "Fitter": "Fitter_zhCN.lua",
+    "AltViewerLog": "AltViewerLog_zhCN.lua",
+    "AltViewerLog_Graph": "AltViewerLog_Graph_zhCN.lua",
+    "AltViewerLog_GuildeLog": "AltViewerLog_GuildeLog_zhCN.lua",
+    "AltViewerLog_Inventory": "AltViewerLog_Inventory_zhCN.lua",
+    "AltViewerLog_Professions": "AltViewerLog_Professions_zhCN.lua",
+    "AltViewerLog_Reput": "AltViewerLog_Reput_zhCN.lua",
+    "ViewerLog": "ViewerLog_zhCN.lua",
+    "ViewerLog_Guild": "ViewerLog_Guild_zhCN.lua",
+    "ViewerLog_Housing": "ViewerLog_Housing_zhCN.lua",
+    "ViewerLog_Monnaie": "ViewerLog_Monnaie_zhCN.lua",
+    "ViewerLog_Professions": "ViewerLog_Professions_zhCN.lua",
+    "ViewerLog_Recette": "ViewerLog_Recette_zhCN.lua",
+    "ViewerLog_Reminder": "ViewerLog_Reminder_zhCN.lua",
+
 }
+
 
 # 套件逐模块登记（与 zhcn_sync.py / zhcn_diff_keys.py 的口径一致）
 for _m in ["Altoholic", "Altoholic_Achievements", "Altoholic_Agenda", "Altoholic_Characters",

@@ -1,0 +1,12 @@
+-- ViewerLog_Reput 1.0.0 · zhCN 本地化（基准 enUS 1.0.0；E 类源码内嵌多语言表）
+-- 落点：ViewerLog_Reput/ui/BlizzReputTooltip.lua 的 local LOCALES 表。
+-- 上游更新或重装后按下方补丁段重新应用（zhcn_sync.py 的 TABLE_INJECT 机制）。
+-- 键：BEST_CHAR / CHAR
+
+--@@ patch LOCALES：新增 zhCN 分支
+--@@ old
+--    enUS = { BEST_CHAR = "Most advanced:", CHAR = "%s (%s)" },
+--@@ new
+--    enUS = { BEST_CHAR = "Most advanced:", CHAR = "%s (%s)" },
+--    zhCN = { BEST_CHAR = "进度最高：", CHAR = "%s（%s）" },
+--@@ end

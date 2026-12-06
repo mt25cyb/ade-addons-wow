@@ -169,6 +169,47 @@ ADDONS = {
     "Fitter": [
         ("Fitter_zhCN.lua", "Fitter/Locales/zhCN.lua"),
     ],
+    # AltViewerLog / ViewerLog 两系（A 类自建注册表，表构造 enUS，独立 zhCN 文件）
+    "AltViewerLog": [
+        ("AltViewerLog_zhCN.lua", "AltViewerLog/locales/Locales_zhCN.lua"),
+    ],
+    "AltViewerLog_Graph": [
+        ("AltViewerLog_Graph_zhCN.lua", "AltViewerLog_Graph/locales/Locales_zhCN.lua"),
+    ],
+    "AltViewerLog_GuildeLog": [
+        ("AltViewerLog_GuildeLog_zhCN.lua", "AltViewerLog_GuildeLog/locales/Locales_zhCN.lua"),
+    ],
+    "AltViewerLog_Inventory": [
+        ("AltViewerLog_Inventory_zhCN.lua", "AltViewerLog_Inventory/locales/Locales_zhCN.lua"),
+    ],
+    "AltViewerLog_Professions": [
+        ("AltViewerLog_Professions_zhCN.lua", "AltViewerLog_Professions/locales/Locales_zhCN.lua"),
+    ],
+    "AltViewerLog_Reput": [
+        ("AltViewerLog_Reput_zhCN.lua", "AltViewerLog_Reput/locales/Locales_zhCN.lua"),
+    ],
+    "ViewerLog": [
+        ("ViewerLog_zhCN.lua", "ViewerLog/locales/Locales_zhCN.lua"),
+    ],
+    "ViewerLog_Guild": [
+        ("ViewerLog_Guild_zhCN.lua", "ViewerLog_Guild/locales/Locales_zhCN.lua"),
+    ],
+    "ViewerLog_Housing": [
+        ("ViewerLog_Housing_zhCN.lua", "ViewerLog_Housing/locales/Locales_zhCN.lua"),
+    ],
+    "ViewerLog_Monnaie": [
+        ("ViewerLog_Monnaie_zhCN.lua", "ViewerLog_Monnaie/locales/Locales_zhCN.lua"),
+    ],
+    "ViewerLog_Professions": [
+        ("ViewerLog_Professions_zhCN.lua", "ViewerLog_Professions/locales/Locales_zhCN.lua"),
+    ],
+    "ViewerLog_Recette": [
+        ("ViewerLog_Recette_zhCN.lua", "ViewerLog_Recette/locales/Locales_zhCN.lua"),
+    ],
+    "ViewerLog_Reminder": [
+        ("ViewerLog_Reminder_zhCN.lua", "ViewerLog_Reminder/locales/Locales_zhCN.lua"),
+    ],
+
 }
 
 # E 类（多语言表注入型）：多语言字段内嵌在功能代码中（本例为 local STR = {...}，STR 只是
@@ -189,6 +230,7 @@ TABLE_INJECT = {
             "head": "local STR = {",
         },
     ],
+
 }
 
 # D 类（外挂式汉化补丁）：整插件目录，主库存于 wow_Locales_zhCN/Patches/<名>/，
