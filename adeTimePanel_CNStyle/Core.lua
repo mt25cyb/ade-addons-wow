@@ -3,7 +3,7 @@
 local addonName = ...
 local ns = _G.ADE_TimePanel or {}
 _G.ADE_TimePanel = ns
-local L = ns.L or {}
+local L = ns.L
 local TF = ns.TimeFormat
 local S = ns.SettingsUI
 

@@ -5,7 +5,7 @@ local addonName = ...
 local ns = _G.ADE_TimePanel or {}
 _G.ADE_TimePanel = ns
 local S = ns.SettingsUI
-local L = ns.L or {}
+local L = ns.L
 
 local P = S.P
 local ReadPath = S.ReadPath
@@ -52,7 +52,7 @@ local function WeekdayStyleItems()
     if ns.TimeFormat and ns.TimeFormat.CNStyle and ns.TimeFormat.CNStyle.WeekdayLocal then
         local ok, rendered = pcall(ns.Clock.FormatWeekday, "LOCAL_SHORT")
         table.insert(out, 2, { value = "LOCAL_SHORT",
-            text = (L.WEEKDAY_LOCAL_SHORT or "LOCAL_SHORT") .. "（" .. (ok and rendered or "") .. "）" })
+            text = (L.WEEKDAY_LOCAL_SHORT) .. "（" .. (ok and rendered or "") .. "）" })
     end
     return out
 end

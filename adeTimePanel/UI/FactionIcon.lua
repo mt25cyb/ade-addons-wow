@@ -42,11 +42,11 @@ end
 --- 右键菜单：暴雪原生菜单系统（Blizzard_Menu/MenuUtil.lua:151 CreateContextMenu）。
 --- 时钟面板相关项：锁定时间面板、打开设置、关闭；不含 adeTimerHUD 的记录/其它面板入口。
 function M.OpenContextMenu(owner)
-    local L = ns.L or {}
+    local L = ns.L
     MenuUtil.CreateContextMenu(owner, function(_, root)
-        root:CreateTitle(L.MENU_TITLE or "Time Panel")
+        root:CreateTitle(L.MENU_TITLE)
         root:CreateDivider()
-        root:CreateCheckbox(L.MENU_CLOCK_LOCK or "Lock time panel", function()
+        root:CreateCheckbox(L.MENU_CLOCK_LOCK, function()
             local s = Settings()
             return s and s.frameLocked == true
         end, function()
@@ -56,7 +56,7 @@ function M.OpenContextMenu(owner)
             if ns.Clock and ns.Clock.ApplyLock then ns.Clock.ApplyLock() end
             ns.RefreshSettings()
         end)
-        root:CreateButton(L.MENU_SETTINGS or "Settings", function()
+        root:CreateButton(L.MENU_SETTINGS, function()
             if ns.ToggleSettings then ns.ToggleSettings() end
         end)
         -- 原生菜单按 ESC / 点击外部即关闭，无需自建「关闭」项。
@@ -89,7 +89,7 @@ local function Build()
     end)
 --- 共用 tooltip 内容行；标题行由 MinimapButton 碎片统一设置为插件名。
 function M.AppendTooltip(owner)
-    GameTooltip:AddLine(ns.L and ns.L.ICON_TIP or "Left-click: settings | Right-click: menu")
+    GameTooltip:AddLine(ns.L and ns.L.ICON_TIP)
     -- 时间数据 tooltip：服务器/本地时间（自 EnhanceQoL Stream_Time 移植，排除副本与重置行）。
     local s = Settings() or {}
     if ns.TimeTooltip and ns.TimeTooltip.Append then

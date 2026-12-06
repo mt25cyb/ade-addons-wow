@@ -246,3 +246,10 @@ TOC 声明 `## Dependencies: adeTimePanel`，主插件先加载。本插件无 `
 **首个版本：从 adeTimePanel 剥离的中国传统计时法、AM/PM 中文格式、中文星期文本三项能力；通过 RegisterCNStyle 与 RegisterRows 接入主插件，复用主插件存档。**
 
 <!-- CHANGELOG-ARCHIVE -->
+
+## 兜底清理（v7-r002-b009，2026-12-04）
+
+**清除 L.KEY or 中文兜底与 ns.L or {} 静默兜底，缺失文案直接暴露；三语键已核对 100% 覆盖。**
+
+- 清除前核对三语键齐全，清除后 100% `L.KEY` 引用有定义。
+- 138 个 Lua 语法通过；adeMinimapPlus 严格桩加载零失败。

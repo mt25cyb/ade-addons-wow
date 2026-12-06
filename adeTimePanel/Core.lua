@@ -6,7 +6,7 @@ local ns = _G.ADE_TimePanel or {}
 _G.ADE_TimePanel = ns
 ns.name = addonName
 
-local L = ns.L or {}
+local L = ns.L
 ns.L = L
 
 function ns:Print(msg)
@@ -80,8 +80,8 @@ SlashCmdList["ADETIMEPANEL"] = function(msg)
         ns.ToggleSettings()
     elseif cmd == "reset" then
         ns.Clock.ResetPosition()
-        ns:Print(L.MSG_RESET_POSITION or "Clock position and scale reset.")
+        ns:Print(L.MSG_RESET_POSITION)
     else
-        ns:Print(L.CMD_HELP or "Commands: /atp, /atp options, /atp reset")
+        ns:Print(L.CMD_HELP)
     end
 end

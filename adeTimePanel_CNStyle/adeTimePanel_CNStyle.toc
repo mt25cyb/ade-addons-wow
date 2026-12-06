@@ -7,7 +7,7 @@
 ## Notes-zhCN: 中式时间风格扩展，支持传统计时、农历日期、传统纪年。
 ## Notes-zhTW: 中式時間風格擴展，支持傳統計時、農曆日期、傳統紀年。
 ## Author: ADE 阿德
-## Version: v7-r002-b008
+## Version: v7-r002-b009
 ## IconAtlas: islands-queue-prop-compass
 ## Dependencies: adeTimePanel
 

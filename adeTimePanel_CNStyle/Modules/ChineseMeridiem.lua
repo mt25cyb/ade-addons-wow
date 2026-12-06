@@ -63,7 +63,7 @@ end
 function M.Styles()
     return {
         { value = "INTERNATIONAL", text = "AM/PM" },
-        { value = "CHINESE", text = L.MERIDIEM_CHINESE or "Chinese periods" },
+        { value = "CHINESE", text = L.MERIDIEM_CHINESE },
     }
 end
 
