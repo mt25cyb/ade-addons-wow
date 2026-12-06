@@ -1,0 +1,41 @@
+## Interface: 120105
+## Version: 1.1.7
+## X-License: MIT
+## Title: ATT-Nearby Report Ext
+## Title-zhCN: |cff00AAFF[ATT]|r 附近内容报告扩展
+## Title-zhTW: |cff00AAFF[ATT]|r 附近內容報告擴充
+## Notes: Displays AllTheThings nearby content as SilverDragon-style popup buttons.
+## Notes-zhCN: 将 ATT「报告附近的内容」以类似 SilverDragon 的弹出按钮显示在屏幕上。
+## Notes-zhTW: 將 ATT「報告附近的內容」以類似 SilverDragon 的彈出按鈕顯示在畫面上。
+
+## Author: ADE 阿德
+## SavedVariables: ATTNEARBYREPORTEXT_DB
+## AddonCompartmentFunc: ATTNearbyReportExt_OnAddonCompartmentClick
+## IconAtlas: nameplates-icon-elite-silver
+## Dependencies: AllTheThings
+## Group: AllTheThings
+
+# https://warcraft.wiki.gg/wiki/Addon_Categories
+## Category: Collections
+## Category-deDE: Kriegsmeutesammlungen
+## Category-esES: Colecciones de banda guerrera
+## Category-esMX: Colecciones de tropa
+## Category-frFR: Collections du bataillon
+## Category-itIT: Collezioni della Brigata
+## Category-koKR: 전투부대 수집품
+## Category-ptBR: Coleções do Bando de Guerra
+## Category-ruRU: Коллекции отряда
+## Category-zhCN: 战团藏品
+## Category-zhTW: 戰隊收藏
+
+Libs\embeds.xml
+Locales\enUS.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+InitDB.lua
+Data.lua
+Popup.lua
+List.lua
+Minimap.lua
+Settings.lua
+Core.lua
