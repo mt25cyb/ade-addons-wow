@@ -46,7 +46,7 @@ function F.CreateCollectorToggle()
         if F.collectorPanel and F.collectorPanel:IsShown() then return end
         if not GetFFD(self).freeMoveJustDragged then
             GameTooltip:SetOwner(self, "ANCHOR_" .. string.upper(F.Grow.TT()))
-            GameTooltip:SetText(ns.L and ns.L.SECTION_FLYOUT or "Addon Buttons", 1, 1, 1)
+            GameTooltip:SetText(ns.L and ns.L.SECTION_FLYOUT, 1, 1, 1)
             GameTooltip:Show()
         end
     end)

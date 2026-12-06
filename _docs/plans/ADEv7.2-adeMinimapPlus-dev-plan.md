@@ -1,6 +1,6 @@
 # ADE v7.2 adeMinimapPlus 开发计划（v4 完整一比一复刻版）
 
-> 制定：2026-12-03　状态：**b016 模块结构重构（收纳/按钮组 + tooltip 模板）已落地（v7-r002-b016），待进游戏复验**
+> 制定：2026-12-03　状态：**b019 排除系统时钟等暴雪原生按钮已落地（v7-r002-b020），待进游戏复验**
 > 客户端：12.1.7 / Interface 120107
 > 铁律：一切基于真实代码与文档；禁止臆想 API；过程信息一律简体中文。
 
@@ -417,3 +417,44 @@ ADE v7.2 微缩地图增强插件。**v4 完整一比一复刻** EUI「微缩地
 **首版：按钮收纳、信息文字、额外按钮、视图功能落地；EUI 暴雪样式功能与外观一比一复刻，设置窗用 ADE v7.2 风格。**
 
 <!-- CHANGELOG-ARCHIVE -->
+
+## 十二、b018 收纳精简与优化（A+B，2026-12-03）
+
+基于 5 个参考插件（BetterMinimapButtons / KiwiMBC / MBBe / MinimapButtonButton / MinimapButtonDrawer）机制对比分析，用户确认 A+B 同步落地。
+
+### A 精简
+- **A1 死代码**：删 `collectorSavedParents`（State 初始化 + Panel 写入，全仓无读取）。
+- **A2 装饰简化**：删 ring 圆环装饰与子帧 strata 递归；`boxes` 恒 false 分支简化为固定 margin 8。**保留** `collectorAsList` 列表模式的 name 功能（有效设置项）。
+- **A3 轮询降频**：面板关闭从每帧 `OnUpdate` 改为 `C_Timer.NewTicker(0.1)`，OnHide 时 Cancel。
+- **A4 方向表合并**：Grow.lua 的 edge/center 两表合为一张 DIRS 参数表。
+
+### B 补强
+- **B1 扫描源**：`Scan.lua:43-45` 补齐 MinimapBackdrop / MinimapCluster / Cluster.MinimapContainer，并加 seen 去重。
+- **B2 图标创建回调**：`Init.lua` 用 `LibStub("LibDBIcon-1.0"):RegisterCallback(poll, "LibDBIcon_IconCreated", fn)`——核实参考插件用库自身回调而非 EventRegistry（KiwiMBC.lua:918 / MinimapButtonDrawer Core.lua:1165-1168）。
+- **B3 Release 还原**：借鉴 MinimapButtonDrawer Capture/Release 对称设计；`Decorations.lua` 新增 `CaptureButtonPlacement`/`ReleaseButton`/`ReleaseAllButtons`，捕获父级/锚点/strata/level/scale/拖拽/alpha，禁用收纳时还原。alpha 特殊处理：`HideMinimapChild` 先置 0，捕获时用 `_addonVisible` 推导真实 alpha，避免还原后不可见。
+
+### 验证
+48 Lua 语法通过；严格桩加载零失败；针对性验证：Grow 新表值、Capture/Release 对称、扫描函数存在、死代码清零。
+
+## 十三、b019 排除系统时钟等暴雪原生按钮（2026-12-04）
+
+用户截图反馈：`TimeManagerClockButton`（显示 18:09 的系统时钟）被收进收纳盒，此功能不需要。
+
+### 依据与处理
+- 当前 `Scan.lua` 黑名单只有 6 项，无 `TimeManagerClockButton`；该帧是 Button、宽度达标、名字不以数字结尾，故被收录。
+- 三款参考插件均排除它：BetterMinimapButtons:12、MinimapButtonDrawer Core.lua:134、KiwiMBC:83。
+- 按「挖掘同类」要求，`Scan.lua:6-25` 把暴雪原生小地图帧名单补全为 40 项（地图容器/缩放/方向、时钟/日历/追踪/邮件/队列/世界地图、难度/资料片/活动），参考上述三插件共识；不含参考插件自身按钮。
+- `AdeMinimapButton_TimePanel`（adeTimePanel 的小地图按钮）**保留收录**——用户只明确要排除系统时钟，未要求排除自己插件的按钮。
+
+### 验证
+48 Lua 语法通过；严格桩加载零失败；黑名单覆盖核对：9 个抽样帧中 8 个原生帧已排除、`AdeMinimapButton_TimePanel` 保留。
+
+### 进游戏复验
+`/reload` 后确认系统时钟显示在原位、不在收纳盒内；其余第三方按钮收纳不受影响。
+
+## 兜底清理（v7-r002-b020，2026-12-04）
+
+**清除 L.KEY or 中文兜底与 ns.L or {} 静默兜底，缺失文案直接暴露；三语键已核对 100% 覆盖。**
+
+- 清除前核对三语键齐全，清除后 100% `L.KEY` 引用有定义。
+- 138 个 Lua 语法通过；adeMinimapPlus 严格桩加载零失败。
