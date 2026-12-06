@@ -1,0 +1,12 @@
+## Interface: 120105
+## Title: Gridlines
+## Notes: Display alignment grid lines with red center lines. /gline
+## Author: ADE 阿德
+## Version: 1.1.2
+## SavedVariables: GRIDLINES_DB
+
+Locales\enUS.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+Widget.lua
+Core.lua
