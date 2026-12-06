@@ -1,10 +1,43 @@
-<mxfile host="Electron">
-  <diagram id="5hAno-BcI5BRdP4dYj5s" name="第 1 页">
-    <mxGraphModel dx="8558" dy="5008" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="1080" background="#ffffff" math="0" shadow="0">
-      <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-      </root>
-    </mxGraphModel>
-  </diagram>
+<mxfile host="65bd71144e">
+    <diagram id="5hAno-BcI5BRdP4dYj5s" name="第 1 页">
+        <mxGraphModel dx="395" dy="282" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="1080" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#666666;strokeColor=#23445d;fontStyle=1;fontSize=16;" parent="1" vertex="1">
+                    <mxGeometry x="10" y="10" width="20" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="5" value="16&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;×16&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CCCCCC;strokeColor=#23445d;fontStyle=1;fontSize=16;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="10" width="80" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="6" value="32&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;×32&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CCCCCC;strokeColor=#23445d;fontStyle=1;fontSize=16;" parent="1" vertex="1">
+                    <mxGeometry x="110" y="10" width="80" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="7" value="64&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;×64&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CCCCCC;strokeColor=#23445d;fontStyle=1;fontSize=16;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="10" width="80" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="8" value="128&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;×128&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CCCCCC;strokeColor=#23445d;fontStyle=1;fontSize=16;" parent="1" vertex="1">
+                    <mxGeometry x="270" y="10" width="80" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="9" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;glass=0;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
+                    <mxGeometry x="10" y="70" width="320" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="10" value="&amp;lt;图标&amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=16;shadow=1;" vertex="1" parent="1">
+                    <mxGeometry x="30" y="90" width="60" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="11" value="&amp;lt;名称&amp;gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontStyle=1;fontColor=#FFFF33;fontSize=18;" vertex="1" parent="1">
+                    <mxGeometry x="100" y="90" width="140" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="12" value="×" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;aspect=fixed;fontColor=#FF0000;fontStyle=1;fontSize=24;shadow=1;textShadow=1;" vertex="1" parent="1">
+                    <mxGeometry x="308" y="72" width="20" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="13" value="&amp;lt;种类&amp;gt;" style="text;html=1;align=right;verticalAlign=top;whiteSpace=wrap;rounded=0;fontStyle=1;fontColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+                    <mxGeometry x="240" y="90" width="70" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="14" value="&amp;lt;信息&amp;gt;" style="text;html=1;align=left;verticalAlign=bottom;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=16;fontColor=#FFFFFF;" vertex="1" parent="1">
+                    <mxGeometry x="100" y="120" width="230" height="30" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
 </mxfile>
