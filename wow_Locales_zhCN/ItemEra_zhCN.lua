@@ -1,4 +1,4 @@
--- ItemEra 3.1.0 · zhCN 本地化（基准 enUS 3.1.0）
+-- ItemEra 3.1.1 · zhCN 本地化（基准 enUS 3.1.1）
 
 local addonName = ...
 local L = LibStub("AceLocale-3.0"):NewLocale(addonName, "zhCN")

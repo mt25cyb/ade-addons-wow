@@ -22,7 +22,7 @@ MIRROR_DIR = TOOLS_DIR.parent / "z-ref_retail_Interface_AddOns"
 
 # 无首行版本头的套件（如 VanasKoS 的 AceLocale 分段文件）在此手工登记基线版本。
 BASELINE_OVERRIDE = {
-    "VanasKoS": "12.1.5.1",
+    "VanasKoS": "12.1.5.3",
 }
 
 # 插件名 -> 项目侧代表文件（用于读首行版本头）

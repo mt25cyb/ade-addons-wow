@@ -1,4 +1,4 @@
--- CooldownManagerCentered 6.0.0 · zhCN 本地化（基准 enUS 6.0.0）
+-- CooldownManagerCentered 6.0.1 · zhCN 本地化（基准 enUS 6.0.1）
 -- 译文底子：社区汉化（5.12.1），新增 5 条为 5.12.2 的编辑模式锚定/可见性提示（自译）
 local L = LibStub:GetLibrary("AceLocale-3.0"):NewLocale("CooldownManagerCentered", "zhCN")
 

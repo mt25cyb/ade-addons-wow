@@ -120,6 +120,7 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
   更常用「图钉」）。
 - 尺寸档：Tiny → `特小号`（对齐既有 Small=小号 / Default=默认 / Large=大号）。
 - 已完成文件：`MapPinEnhanced_zhCN.lua`（同步至镜像 `locales/zhCN.lua`）。
+- **2026-12-07 重装恢复**：版本仍 4.0.2，镜像 zhCN 被上游覆盖，键集合 600=600 不变，已回同步主档。
 
 ### ParchmentReader（A-①：RegisterLocale 注册表 + 白名单/TOC 双改镜像，2026-11-23）
 
@@ -273,7 +274,7 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
 
 ### VanasKoS（B-多文件：每个 `*_Locale.lua` 内含全部语种段，AceLocale）
 
-- 基线 `12.1.5.1`。语言文件共 **15 个**：根目录 `VanasKoS_Locale.lua` + `modules/` 下 14 个；
+- 基线 `12.1.5.3`。语言文件共 **15 个**：根目录 `VanasKoS_Locale.lua` + `modules/` 下 14 个；
   项目子目录 `VanasKoS/` 结构与插件完全一致，同步时**整体覆盖**这 15 个文件（TOC 无需改动）。
 - 机制：`LibStub("AceLocale-3.0"):NewLocale("<模块名>", "<语种>")` 按模块注册，
   同一文件里依次写 enUS / frFR / … / zhCN / zhTW 等段；enUS 段多为 `L["key"] = true`（值即 key 本身）。
@@ -290,6 +291,9 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
 - 上游 enUS 段自带的重复 key（后值覆盖前值、无功能影响）属上游打包问题，**不改动上游 enUS 段**。
 - 校验：`zhcn_diff_keys.py --addon VanasKoS`（同文件切段比对），当前 15 个文件缺失 0。
 - 已完成文件：`VanasKoS/` 下 15 个文件（已覆盖同步至镜像）。
+- **2026-12-07 重装恢复**：镜像 `12.1.5.1 → 12.1.5.3`，15 个 zhCN 段全部被上游覆盖；
+  `zhcn_diff_keys.py` 逐一核对 0 缺失（34 条「多余」仍为已知预期，见踩坑 #2），已整体回同步，
+  `BASELINE_OVERRIDE` 同步 bump 至 12.1.5.3。
 
 ### Krowi_AchievementFilter_Khamuls_ExpMetaAchievementFilter（A-①：AceLocale，机翻精修；2026-11-30 升级 3.1.0）
 
@@ -325,6 +329,7 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
 - 原有 13 处 `--[[Translation missing --]]`（值仍英文），已全部填充（化石密文提示、边框样式/颜色/粗细/
   按钮位置/现代边框自定义等）并移除缺失标记；主文件 **322 键**与 enUS 齐平、占位符一致。
 - **2026-11-24 例行更新核对**：镜像 `12.1.2 → 12.1.3`，键集合不变（322=322 缺失 0），仅版本头 bump。
+- **2026-12-07 重装核对**：镜像 `12.1.3 → 12.1.5`，键集合不变（322=322 缺失 0），zhCN 被上游覆盖后已回同步，版本头 bump 至 12.1.5。
 - 已完成文件：`MinimalArchaeology_zhCN.lua`（同步至镜像 `addon/locales/ZhCN.lua`）。
 
 ### MouseoverActionSettings（A-①：zhCN 是空壳，全量自译）
@@ -337,6 +342,7 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
 - 已完成文件：`MouseoverActionSettings_zhCN.lua`（188 键齐平，同步至镜像 `Locales/zhCN.lua`）。
 - **2026-11-30 重装恢复**：镜像 zhCN 被上游重装成 5 行空壳，补译新增 4 键
   （`DamageMeter`、`weapon_drawn_update_delay_timer_name/name/desc`）后回同步主档；现 188/188 齐平。
+- **2026-12-07 重装恢复**：TOC 仍无版本号，镜像 zhCN 再次被覆盖，188/188 键集合不变，已回同步主档。
 
 ### TLDRMissions（2026-11-13 卸载，2026-11-24 重装恢复维护）
 
@@ -344,6 +350,7 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
   插件被卸载（整个目录消失），主文件保留以备重装。
 - **2026-11-24 重装**：版本 `12.1-003`（分客户端 TOC 有版本号，主 TOC 仍无），90=90 缺失 0
   （此版本仅微调，键集合不变），版本头已 bump 并恢复同步。
+- **2026-12-07 重装**：版本 `12.1-004`，90=90 键集合仍不变，zhCN 被覆盖后已回同步，版本头 bump。
 
 ### Altoholic / DataStore 套件（已安装并同步，2026-11-13）
 
@@ -599,6 +606,7 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
 - 已完成文件：`CooldownManagerCentered_zhCN.lua`（同步至镜像 `locales/zhCN.lua`）。
 - **2026-11-26 术语同步**：`Hide Pandemic Glow` 由「隐藏刷新窗口发光」改为「隐藏恶疾发光」——
   Pandemic 官译为「恶疾」（Forever 服技能 spellID=427712，见 BBF/BBP 条目）。
+- **2026-12-07 重装核对**：镜像 `6.0.0 → 6.0.1`，zhCN 被覆盖，键集合 527=527 不变，已回同步并 bump 版本头。
 
 ### Questwise（已停止支持，2026-11-13）
 
@@ -684,8 +692,8 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
   客户端提示，均因缺键回退英文，现已补齐。
 - 刻意保留：插件名 `ItemEra`、第三方名 `Baganator` / `Bagnon` / `Discord`、API 名
   `C_Item.GetItemInfo`、命令 `/reload`、颜色码与多行文本结构。
-- 工具登记：sync（落点 `ItemEra/Locales/zhCN.lua`）/ check_versions / diff_keys；版本 3.1.0 MATCH；
-  95/95，缺失 0 / 多余 0。
+- 工具登记：sync（落点 `ItemEra/Locales/zhCN.lua`）/ check_versions / diff_keys；版本 3.1.1 MATCH；
+  95/95，缺失 0 / 多余 0（2026-12-07 镜像 3.1.0 → 3.1.1 且重装被抹，键集合未变，回同步并 bump 版本头）。
 
 ### AltViewerLog / ViewerLog 两系（A 类自建注册表 + 1 个 E 类，2026-12-05）
 
@@ -801,3 +809,20 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
 - 新登记 **CooldownManagerCentered**（见上文条目）；
 - 其余（QuestPrism / ReputationGuide / Krowi 元成就 / MinimalArchaeology / TLDRMissions / VanasKoS /
   Altoholic + DataStore 17 模块）全部 EQUAL 无需动作。
+
+
+## 2026-12-07 插件更新/重装复查小结
+
+- `zhcn_check_versions.py` 发现 5 个插件版本升高：ItemEra `3.1.0 → 3.1.1`、MinimalArchaeology `12.1.3 → 12.1.5`、
+  CooldownManagerCentered `6.0.0 → 6.0.1`、VanasKoS `12.1.5.1 → 12.1.5.3`、TLDRMissions `12.1-003 → 12.1-004`
+  （主 TOC 仍无版本号，按分客户端 TOC 判断）。
+- `zhcn_sync.py --dry-run` 发现 7 个插件的 zhCN 被上游重装覆盖：上述 5 个 + MapPinEnhanced（版本未变）
+  + MouseoverActionSettings（版本未变）；VanasKoS 15 个语言文件全部被抹。
+- `zhcn_diff_keys.py` 对 7 个插件逐一核对：**全部 0 缺失**。VanasKoS 的 34 条「多余」是 AceLocale 已知预期
+  （见踩坑记录 #2），未删除。因此只更新版本头并回同步，不补键、不删键。
+- 已逐个执行 `zhcn_sync.py --plugin <名>` 回同步；`zhcn_check_versions.py` 的基线已同步更新
+  （含 VanasKoS 的 `BASELINE_OVERRIDE`）。
+- Retrace 补丁目录在镜像中缺失（`PATCH->NEW`），未擅自重新落盘；若确认要恢复，
+  执行 `zhcn_sync.py --plugin Retrace_LocalesPatch`。
+- 未安装插件（ParchmentReader / RCT / QuestPrism / AuctionMaster / BBF / BBP / TipTac 三件套 / Fitter /
+  EmberLedger）按规则跳过。
