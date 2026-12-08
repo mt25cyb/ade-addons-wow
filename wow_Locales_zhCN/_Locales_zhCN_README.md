@@ -691,11 +691,23 @@ AceLocale 分段套件（VanasKoS）无独立首行版本头，基线版本登�
 
 - **规模**：18 个目录中 14 个需处理——AltViewerLog 系 6 个（核心 + Graph / GuildeLog / Inventory / Professions / Reput）、ViewerLog 系 7 个（核心 + Guild / Housing / Monnaie / Professions / Recette / Reminder），共 **516 键**；另有 ViewerLog_Reput 2 键为 E 类源码内嵌。ViewerLog_CharState / ViewerLog_Items（纯数据采集无文案）、ViewerLog_Tooltip（借核心 9 个 `TT_*`，已含在核心 89 键内）无需独立语言包。
 - **机制**：两系统一为 A 类自建注册表——`ns.locales["enUS"] = { KEY = "value" }`（表构造、固定大写 key、值才是英文原文）；`frFR.lua` 定义 `L(key)` 查找函数并先加载，`enUS.lua` 后加载只填表；TOC 无条件同时加载 frFR 与 enUS，无 GetLocale 加载守卫，`GetLang()` 运行时按 `settings.lang` 或 `GetLocale()` 选表；无缺键回退元表，回退靠 `or key` / `or "[TAG:KEY]"` 标记——**GuildeLog / Professions / Reput 的 zhCN 必须全量覆盖，缺键会露出 `[GL:/PROF:/REPUT:KEY]`**。
-- **落地**：每插件主档 `{插件}_zhCN.lua`（版本头 `-- <插件> 1.0.0 · zhCN 本地化（基准 enUS 1.0.0）` + `ns.locales["zhCN"] = {...}`），同步至镜像 `<插件>/locales/Locales_zhCN.lua`，**各 TOC 在 `Locales_enUS.lua` 后追加一行 `Locales_zhCN.lua`**（A-① 加载清单改动，插件重装后需重打）。
-- **ViewerLog_Reput（E 类）**：`ui/BlizzReputTooltip.lua:7-10` 内嵌 `local LOCALES = { frFR=..., enUS=... }`，加 `zhCN = { BEST_CHAR = "进度最高：", CHAR = "%s（%s）" }`；主档 `ViewerLog_Reput_zhCN.lua` 存 `--@@` 补丁段供重装后手动重打（2 键，未登记 TABLE_INJECT——该机制要求整块表替换，与本例「表内加一行」不符）。
+- **落地**：每插件主档 `AltViewerLog/{插件}_zhCN.lua`（版本头 `-- <插件> 1.0.0 · zhCN 本地化（基准 enUS 1.0.0）` + `ns.locales["zhCN"] = {...}`），同步至镜像 `<插件>/locales/Locales_zhCN.lua`，**各 TOC 在 `Locales_enUS.lua` 后追加一行 `Locales_zhCN.lua`**（A-① 加载清单改动，插件重装后需重打）。
+- **ViewerLog_Reput（E 类）**：`ui/BlizzReputTooltip.lua:7-10` 内嵌 `local LOCALES = { frFR=..., enUS=... }`，加 `zhCN = { BEST_CHAR = "进度最高：", CHAR = "%s（%s）" }`；主档 `AltViewerLog/ViewerLog_Reput_zhCN.lua` 存 `--@@` 补丁段供重装后手动重打（2 键，未登记 TABLE_INJECT——该机制要求整块表替换，与本例「表内加一行」不符）。
 - **工具登记**：13 个 A 类插件登记进 zhcn_sync 的 `ADDONS`、zhcn_diff_keys 的 `ADDONS`（`"enus_mode": "bare"`，注意 bare 模式的 enUS 路径须带 `z-ref_retail_Interface_AddOns/` 前缀——脚本用 `TOOLS_DIR.parent / enus` 而非 `MIRROR_DIR`）、zhcn_check_versions 的 `HEADER_FILES`。
 - **校验**：13 插件各 `enUS = zhCN`（160/24/20/104/22/37/89/1/33/2/10/6/8），缺失 0 / 多余 0；28 个 Lua 文件语法通过；check_versions 全 MATCH；sync dry-run 全 EQUAL。值相同项均为合理保留（Discord / Blizzard / 命令前缀 `ViewerLog-Event`/`-Mail` / 调试命令串 / `THEME_HYBRID`/`THEME_BLIZZARD` 主题名 / `GOLD_ABBR` 等）。
 - **官方术语**：Warband=战团、Housing=家宅、Expansion=资料片、Profession=专业、Renown=名望、Paragon=巅峰、Reagent=施法材料、Glyph=铭文；职业名用官译（潜行者/死亡骑士/萨满祭司/恶魔猎手/唤魔师等）。家宅木材名按游戏内物品名直译（铁木/奥莱巴木/寒风/影月/幽暗/龙牙/萨拉斯木材等）。
+
+### CraftThis（B 类：单文件 isFR/isZH 三分支，2026-12-07）
+
+- 判定：CraftThis 0.1.4（Sbuuw）为 **B 类**——`Localization.lua` 单文件内 `if isFR then ... else ...` 两分支（`frFR` 与 `enUS` 各 81 key），zhCN 走 else 回退英文；TOC 直接加载 `Localization.lua`，无清单改动。
+- 落地：主档 `CraftThis/Localization.lua`（镜像完整副本 + 版本头）在 FR 段后插入 `elseif isZH then` 分支（81 条全译），头部加 `local isZH = ... == "zhCN"`；整体覆盖同步镜像。三语各 81 key，占位符 `%d`/`%s` 与色码 `|cff00ff00` 零不一致；Lua 运行桩验证三分支各自命中（zhCN=制作队列/商人、enUS=Crafting Queue/Vendor、frFR=File d'attente/PNJ Vendeur）。
+- 刻意保留：`CHOICE_2 = "Alt"`（修饰键官方按键名）、`|cff...|r` 色码结构、全部 `%d`/`%s` 占位符与 `%s` 前导空格。
+- 术语：Trainer=训练师、Reagent=材料、Vendor=商人、Bank=银行、Queue=队列、Recipe=配方（wow_dict confirmed）。
+- **E 类源码改造（2026-12-07 用户追加要求后完成）**：`Data.lua` 的 FR/EN 双语数据补 zhCN 字段——RankUpgrades 三分支、54 textZH + 54 shortZH + 92 zoneZH、143 recipeZH + 143 sourceZH + 143 matsZH（共 629 个 zh 字段）。`Localization.lua` 加 `CT.isZH = isZH`；`Scanner.lua` 10 处 + `UI.lua` 2 处选择点改三级（FR/zhCN/EN）。
+  - **官译来源**：wago DB2 `ItemSparse`（132 条 recipeZH 按 itemID 取官译，如 2862=劣质磨刀石）、`AreaTable`（地名官译）；法文材料名经 `_zh_dict.py` 117 条人工词典转中文（与 itemID 官译交叉验证）。NPC 名（Bengus Deepforge 等）在 DB2 Creature / damijing / wowhead CN 均无 zhCN 数据（L0-L2 全失败），按「取不到就是取不到」红线**保留英文**（中文客户端 NPC 头顶显示官译，不影响识别）。
+  - **校验**：629 zh 字段零法文残留、仅 2 条纯英文（NPC 名 + 已补 Theramore→塞拉摩）；zhCN 端到端取值验证正确（地点/配方/来源/材料/等级）；4 文件 Lua 语法通过；sync 4 文件幂等 EQUAL。
+  - **工具登记**：sync `ADDONS` 含 4 文件（Localization/Data/Scanner/UI），check_versions 仍只核 Localization 版本头；diff_keys 不登记（三分支结构与 SEGMENT 模式不同）。
+- 工具登记：sync `ADDONS`、check_versions `HEADER_FILES`；diff_keys 不登记（同文件三分支结构与 SEGMENT 的 `NewLocale` 模式不同，齐平用一次性脚本比对）；sync 幂等 EQUAL、版本 0.1.4 MATCH。
 
 ## 踩坑记录
 
