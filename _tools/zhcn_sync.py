@@ -36,6 +36,13 @@ ADDONS = {
     "EmberLedger": [
         ("EmberLedger/Localization.lua", "EmberLedger/Localization.lua"),
     ],
+    "CraftThis": [
+        ("CraftThis/Localization.lua", "CraftThis/Localization.lua"),
+        # E 类源码改造产物（Data/Scanner/UI 整文件覆盖，含 zh 数据与三级选择逻辑）
+        ("CraftThis/Data.lua", "CraftThis/Data.lua"),
+        ("CraftThis/Scanner.lua", "CraftThis/Scanner.lua"),
+        ("CraftThis/UI.lua", "CraftThis/UI.lua"),
+    ],
     "Prat-3.0": [
         ("Prat-3.0_zhCN.lua", "Prat-3.0/locales/zhCN.lua"),
     ],
@@ -171,43 +178,43 @@ ADDONS = {
     ],
     # AltViewerLog / ViewerLog 两系（A 类自建注册表，表构造 enUS，独立 zhCN 文件）
     "AltViewerLog": [
-        ("AltViewerLog_zhCN.lua", "AltViewerLog/locales/Locales_zhCN.lua"),
+        ("AltViewerLog/AltViewerLog_zhCN.lua", "AltViewerLog/locales/Locales_zhCN.lua"),
     ],
     "AltViewerLog_Graph": [
-        ("AltViewerLog_Graph_zhCN.lua", "AltViewerLog_Graph/locales/Locales_zhCN.lua"),
+        ("AltViewerLog/AltViewerLog_Graph_zhCN.lua", "AltViewerLog_Graph/locales/Locales_zhCN.lua"),
     ],
     "AltViewerLog_GuildeLog": [
-        ("AltViewerLog_GuildeLog_zhCN.lua", "AltViewerLog_GuildeLog/locales/Locales_zhCN.lua"),
+        ("AltViewerLog/AltViewerLog_GuildeLog_zhCN.lua", "AltViewerLog_GuildeLog/locales/Locales_zhCN.lua"),
     ],
     "AltViewerLog_Inventory": [
-        ("AltViewerLog_Inventory_zhCN.lua", "AltViewerLog_Inventory/locales/Locales_zhCN.lua"),
+        ("AltViewerLog/AltViewerLog_Inventory_zhCN.lua", "AltViewerLog_Inventory/locales/Locales_zhCN.lua"),
     ],
     "AltViewerLog_Professions": [
-        ("AltViewerLog_Professions_zhCN.lua", "AltViewerLog_Professions/locales/Locales_zhCN.lua"),
+        ("AltViewerLog/AltViewerLog_Professions_zhCN.lua", "AltViewerLog_Professions/locales/Locales_zhCN.lua"),
     ],
     "AltViewerLog_Reput": [
-        ("AltViewerLog_Reput_zhCN.lua", "AltViewerLog_Reput/locales/Locales_zhCN.lua"),
+        ("AltViewerLog/AltViewerLog_Reput_zhCN.lua", "AltViewerLog_Reput/locales/Locales_zhCN.lua"),
     ],
     "ViewerLog": [
-        ("ViewerLog_zhCN.lua", "ViewerLog/locales/Locales_zhCN.lua"),
+        ("AltViewerLog/ViewerLog_zhCN.lua", "ViewerLog/locales/Locales_zhCN.lua"),
     ],
     "ViewerLog_Guild": [
-        ("ViewerLog_Guild_zhCN.lua", "ViewerLog_Guild/locales/Locales_zhCN.lua"),
+        ("AltViewerLog/ViewerLog_Guild_zhCN.lua", "ViewerLog_Guild/locales/Locales_zhCN.lua"),
     ],
     "ViewerLog_Housing": [
-        ("ViewerLog_Housing_zhCN.lua", "ViewerLog_Housing/locales/Locales_zhCN.lua"),
+        ("AltViewerLog/ViewerLog_Housing_zhCN.lua", "ViewerLog_Housing/locales/Locales_zhCN.lua"),
     ],
     "ViewerLog_Monnaie": [
-        ("ViewerLog_Monnaie_zhCN.lua", "ViewerLog_Monnaie/locales/Locales_zhCN.lua"),
+        ("AltViewerLog/ViewerLog_Monnaie_zhCN.lua", "ViewerLog_Monnaie/locales/Locales_zhCN.lua"),
     ],
     "ViewerLog_Professions": [
-        ("ViewerLog_Professions_zhCN.lua", "ViewerLog_Professions/locales/Locales_zhCN.lua"),
+        ("AltViewerLog/ViewerLog_Professions_zhCN.lua", "ViewerLog_Professions/locales/Locales_zhCN.lua"),
     ],
     "ViewerLog_Recette": [
-        ("ViewerLog_Recette_zhCN.lua", "ViewerLog_Recette/locales/Locales_zhCN.lua"),
+        ("AltViewerLog/ViewerLog_Recette_zhCN.lua", "ViewerLog_Recette/locales/Locales_zhCN.lua"),
     ],
     "ViewerLog_Reminder": [
-        ("ViewerLog_Reminder_zhCN.lua", "ViewerLog_Reminder/locales/Locales_zhCN.lua"),
+        ("AltViewerLog/ViewerLog_Reminder_zhCN.lua", "ViewerLog_Reminder/locales/Locales_zhCN.lua"),
     ],
 
 }
