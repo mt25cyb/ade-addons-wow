@@ -1,0 +1,34 @@
+## Interface: 120105
+## Title: BagPack
+## Title-zhCN: |cff00AAFF[ADE]|r 背包整理
+## Title-zhTW: |cff00AAFF[ADE]|r 背包整理
+## Notes: 背包/银行（含战团银行）整理与分类排序（v7.2 碎片化库）
+## Author: ADE 阿德
+## Category: -|cff00D9FF ade |r-
+## Version: v7-r002-b001
+## X-License: MIT
+## IconAtlas: bag-main
+## SavedVariables: ADEDB_BACKPACK
+
+# 首行不得为注释（12.0.7 已知 Bug）；v7.2 加载序：embeds → Locales → InitDB → 业务
+Libs\embeds.xml
+Locales/enUS.lua
+Locales/zhCN.lua
+Locales/zhTW.lua
+InitDB.lua
+Core.lua
+Modules/Config.lua
+Modules/Rule.lua
+Modules/Slot.lua
+Modules/Item.lua
+Modules/Bag.lua
+Modules/Group.lua
+Modules/Pack.lua
+Minimap.lua
+Extra/Blizzard.lua
+Extra/Baganator.lua
+Extra/Bagnon.lua
+External.lua
+UI/RuleDialog.lua
+Options.lua
+Debug.lua
