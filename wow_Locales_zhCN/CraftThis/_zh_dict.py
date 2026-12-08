@@ -1,0 +1,103 @@
+"""CraftThis Data.lua 法文数据 -> 简体中文人工词典（官译优先，查不到按通行译名）。
+用于 _build_data_zh.py；NPC 专名在 DB2/damijing/wowhead 均无 zhCN 数据，保留英文（禁止臆造）。
+"""
+
+# 法文材料名 -> 中文（经典旧世通行译名，与 itemID 官译交叉验证）
+MATS = {
+    "Aciérite sauvage": "野生硬铁",
+    "Agate mousse": "苔藓玛瑙",
+    "Aveuglette": "瞎眼草",
+    "Barre d'acier": "钢锭", "Barre d'argent": "银锭", "Barre de bronze": "青铜锭",
+    "Barre de cuivre": "铜锭", "Barre de cuivre (Outil requis !)": "铜锭（需要工具！）",
+    "Barre de fer": "铁锭", "Barre de fer + 1x Charbon": "铁锭 + 1x 煤",
+    "Barre de mithril": "秘银锭", "Barre de thorium": "瑟银锭", "Barre de vrai-argent": "真银锭",
+    "Barres de fer": "铁锭", "Barres de thorium": "瑟银锭",
+    "Bâtonnet en argent": "银棒", "Bâtonnet en cuivre": "铜棒", "Bâtonnet en or": "金棒",
+    "Bâtonnet en vrai-argent": "真银棒",
+    "Caisse en mithril": "秘银外壳", "Chair de crabe": "蟹肉", "Chair de raptor": "迅猛龙肉",
+    "Chair de ver des sables": "沙虫肉", "Citrine": "黄水晶",
+    "Cuir lourd": "重皮", "Cuir léger": "轻皮", "Cuir moyen": "中皮", "Cuir robuste": "硬甲皮",
+    "Cuir épais": "厚皮", "Cuivre + 1x Étain": "铜 + 1x 锡",
+    "Dorépine": "金棘草", "Doulourante": "痛苦药草", "Débris de cuir": "碎革",
+    "Déclencheur": "扳机", "Eglantine": "野玫瑰", "Encre de minuit": "午夜墨水",
+    "Essence magique inférieure": "次级魔法精华", "Essence mystique inférieure": "次级神秘精华",
+    "Etouffante": "窒息草", "Feuillargent": "银叶草", "Fil de cuivre délicat": "精巧的铜线",
+    "Fil de soie": "丝线", "Fil fin": "细线", "Fil grossier": "粗线", "Filigrane en mithril": "秘银丝",
+    "Flux faible": "弱效助熔剂", "Grande opale": "大蛋白石", "Larmes d'Arthas": "阿尔萨斯之泪",
+    "Mage royal": "皇族药草", "Minerai d'argent": "银矿石", "Minerai d'or": "金矿石",
+    "Minerai d'étain": "锡矿石", "Minerai de cuivre": "铜矿石", "Minerai de fer": "铁矿石",
+    "Minerai de mithril": "秘银矿石", "Minerai de thorium": "瑟银矿石", "Minerai de vrai-argent": "真银矿石",
+    "Monture en bronze": "青铜基座", "Monture en thorium": "瑟银基座", "Moustache de Khadgar": "卡德加的胡须",
+    "Oeil de tigre": "虎眼石", "Oeuf de raptor": "迅猛龙蛋", "Oeuf géant": "巨大的蛋",
+    "Pacifique": "宁静药草", "Parchemin": "羊皮纸", "Peau lourde": "重革", "Peau lourde traitée": "熟化重革",
+    "Peau moyenne": "中革", "Perle iridescente": "虹彩珍珠", "Perle noire": "黑珍珠",
+    "Pierre brute": "粗石", "Pierre dense": "致密石", "Pierre grossière": "粗糙石",
+    "Pierre lourde": "重石", "Pierre solide": "坚固石",
+    "Pigment argenté": "银色颜料", "Pigment crépusculaire": "暮色颜料", "Pigment d'albâtre": "雪花石膏颜料",
+    "Pigment doré": "金色颜料", "Pigment néantin": "虚空颜料", "Pigment violet": "紫色颜料",
+    "Pigment émeraude": "翡翠颜料", "Poignée de boulons en cuivre": "一把铜螺栓",
+    "Potion de soins mineure": "初级治疗药水", "Poudre dense": "致密炸药粉", "Poudre grossière": "粗糙炸药粉",
+    "Poudre lourde": "重炸药粉", "Poudre solide": "坚固炸药粉",
+    "Poussière d'âme": "灵魂尘", "Poussière de rêve": "梦之尘", "Poussière de vision": "幻象尘",
+    "Poussière étrange": "奇异之尘", "Rouleau d'étoffe runique": "符文布卷", "Rouleau de laine": "羊毛卷",
+    "Rouleau de lin": "亚麻卷", "Rouleau de soie": "丝绸卷", "Rouleau de tisse-mage": "魔纹布卷",
+    "Sang-royal": "王室之血", "Sansam doré": "黄金参", "Sauge-argent des montagnes": "山鼠草",
+    "Sel": "盐", "Silex à aiguiser grossier": "粗糙砂轮", "Silex à aiguiser lourd": "重砂轮",
+    "Soleillette": "太阳草", "Teinture bleue": "蓝色染料", "Teinture grise": "灰色染料",
+    "Teinture noire": "黑色染料", "Teinture rouge": "红色染料", "Teinture verte": "绿色染料",
+    "Tisse-mage": "魔纹布", "Viande d'ours": "熊肉", "Viande de loup": "狼肉",
+    "Vietérule": "紫莲", "Étoffe de laine": "羊毛布", "Étoffe de lin": "亚麻布",
+    "Étoffe de soie": "丝绸", "Étoffe runique": "符文布",
+}
+
+# 法文来源类别词 -> 中文
+SOURCE_WORDS = {
+    "Maître": "训练师", "Vendeur": "商人", "Livre": "书", "Quête": "任务",
+    "Butin": "掉落", "Docteur": "医生", "Dr": "医生", "Livre Expert": "高级书",
+}
+
+# 法文地名 -> 中文（其余用 DB2 AreaTable 自动替换）
+ZONE_WORDS = {
+    "Astranaar": "阿斯特兰纳", "Ashenvale": "灰谷", "Arathi": "阿拉希", "Arathi Highlands": "阿拉希高地",
+    "Badlands": "荒芜之地", "Berceau-de-l'Hiver": "冬泉谷", "Winterspring": "冬泉谷",
+    "Brackenwall Village": "蕨墙村", "Darnassus": "达纳苏斯", "Désolace": "凄凉之地",
+    "Desolace": "凄凉之地", "Dustwallow": "尘泥沼泽", "Dustwallow Marsh": "尘泥沼泽",
+    "Elwynn": "艾尔文森林", "Elwynn Forest": "艾尔文森林", "Feralas": "费拉斯",
+    "Feathermoon": "羽月要塞", "Forgefer": "铁炉堡", "Gadgetzan": "加基森", "Hammerfall": "锤子岭",
+    "Hillsbrad": "希尔斯布莱德", "Hillsbrad Foothills": "希尔斯布莱德丘陵", "Hurlevent": "暴风城",
+    "Loch Modan": "赤脊山", "Maleterres": "提瑞斯法林地", "Marécage d'Âprefange": "尘泥沼泽",
+    "Orneval": "灰谷", "Pierretourbe": "石爪山", "Proie-de-l'Ombre": "暗影猎 village",
+    "Shadowprey Village": "影影村", "Silithus": "希利苏斯", "Stonard": "石垒",
+    "Stormwind": "暴风城", "Strangleronce": "荆棘谷", "Stranglethorn Vale": "荆棘谷",
+    "Swamp of Sorrows": "悲伤沼泽", "Tanaris": "塔纳利斯", "Tarren Mill": "塔伦米尔",
+    "Terres Ingrates": "荒芜之地", "Thalamore": "塞拉摩", "Theramore Isle": "塞拉摩岛",
+    "Thunder Bluff": "雷霆崖", "Tirisfal": "提瑞斯法", "Tower of Azora": "阿祖拉之塔",
+    "Undercity": "幽暗城", "Uldaman": "乌达曼", "Fossoyeuse": "幽暗城",
+    "Les Hinterlands": "辛特兰", "The Hinterlands": "辛特兰", "Aerie Peak": "峭壁之巅",
+    "Camp Mojache": "莫沙彻营地", "Sun Rock Retreat": "日岩营地", "Stonetalon": "石爪山",
+    "The Drag": "怒焰裂谷", "The Apothecarium": "炼金房", "Magic Quarter": "魔法区",
+    "Trade Quarter": "贸易区", "War Quarter": "军事区", "Rogues' Quarter": "盗贼区",
+    "Valley of Honor": "荣誉谷", "Valley of Spirits": "灵魂谷", "Spirit Rise": "灵魂高台",
+    "Central Rise": "中央高台", "Old Town": "旧城区", "Mage Quarter": "法师区",
+    "Dwarven District": "矮人区", "The Great Forge": "大熔炉", "Great Forge": "大熔炉", "Tinker Town": "工匠镇",
+    "la Grande Forge": "大熔炉", "L'Apothicarium": "炼金房", "La Herse": "怒焰裂谷",
+    "Crystal Hall": "水晶大厅", "Walk of Elders": "长者步道", "Silvermoon City": "银月城",
+    "The Exodar": "埃索达", "Booty Bay": "藏宝海湾", "Ironforge": "铁炉堡",
+    "Orgrimmar": "奥格瑞玛", "Cénarion": "塞纳里奥", "Gangrebois": "费拉斯",
+    "Maleterres": "提瑞斯法林地", "Nid-de-l'Aigle": "峭壁之巅", "Pennelune": "羽月要塞",
+}
+
+# 无 itemID 的 11 条配方（英文 alt）-> 中文
+RECIPE_NOID = {
+    "Enchant Bracer - Minor Health": "附魔护腕 - 初级生命",
+    "Enchant Bracer - Minor Deflect": "附魔护腕 - 初级偏斜",
+    "Enchant Bracer - Minor Stamina": "附魔护腕 - 初级耐力",
+    "Enchant Bracer - Lesser Stamina": "附魔护腕 - 次级耐力",
+    "Enchant Bracer - Spirit": "附魔护腕 - 精神",
+    "Enchant Bracer - Strength": "附魔护腕 - 力量",
+    "Enchant Cloak - Greater Defense": "附魔披风 - 强效防御",
+    "Enchant Chest - Superior Stamina": "附魔胸甲 - 超级耐力",
+    "Enchant Shield - Greater Stamina": "附魔盾牌 - 强效耐力",
+    "Minor / Major Glyphs": "次级 / 主要雕文",
+    "Enchant Bracer - Strength": "附魔护腕 - 力量",
+}
