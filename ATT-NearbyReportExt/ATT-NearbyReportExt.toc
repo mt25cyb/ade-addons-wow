@@ -1,5 +1,5 @@
 ## Interface: 120105
-## Version: 1.1.7
+## Version: 1.1.8
 ## X-License: MIT
 ## Title: ATT-Nearby Report Ext
 ## Title-zhCN: |cff00AAFF[ATT]|r 附近内容报告扩展

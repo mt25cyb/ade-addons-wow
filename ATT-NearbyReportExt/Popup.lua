@@ -411,6 +411,15 @@ end
 -- 队列 / 布局
 --------------------------------------------------------------------------------
 local function Release(btn)
+    if not btn then return end
+    if InCombatLockdown() then
+        -- 竞态：RequestHidePanel 非战斗分支注册的 0.22s 延时回调可能在战斗中触发；
+        -- 此时 secure 弹窗的 ClearAllPoints/SetAttribute 均受保护，
+        -- 与 RequestHidePanel 战斗分支一致，标记后延后到脱战由 FlushCombat 回收。
+        btn.waitingToHide = true
+        combatRelease[#combatRelease + 1] = btn
+        return
+    end
     HideWhenPossible(btn)
     btn:ClearAllPoints()
     btn:SetScript("OnUpdate", nil)

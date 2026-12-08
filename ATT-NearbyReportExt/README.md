@@ -2,7 +2,7 @@
 
 ATT 第三方子插件：以 ATT「报告附近的内容」的聊天输出为数据源，弹出 SilverDragon 式的目标信息面板与最近发现清单（不依赖 SilverDragon）。
 
-- 版本：`v7-r002-b007`
+- 版本：`v7-r002-b008`
 - 依赖：`AllTheThings`（硬依赖，TOC `## Dependencies`）
 - 命令：`/nre list`（清单）、`/nre clear`（清弹窗）、`/nre clearlist`（清清单）、`/nre options`（设置）
 - 入口：小地图按钮（左键清单 / 右键设置 / 拖动移动）、Addon Compartment 图标

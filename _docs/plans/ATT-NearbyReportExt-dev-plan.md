@@ -322,6 +322,13 @@ ATT-NearbyReportExt/
 - 修复：战斗中把宏文本暂存 `pendingTargetMacro`，脱战（PLAYER_REGEN_ENABLED）后补设并清空。非战斗路径不变。
 - 验证：11 Lua 语法通过、5 项逻辑静态验证通过。
 
+## 战斗中 Release 延时回调受保护函数报错（v7-r002-b008，2026-12-08）
+
+- 报错：`ADDON_ACTION_BLOCKED` `ATTNearbyReportExtPopup1:ClearAllPoints()`，调用链 `C_Timer.After(0.22, Release)`（Popup.lua:453）→ Release（:413）→ `ClearAllPoints`（:415）；locals 中 `waitingToHide=true` 印证回调在战斗中触发。
+- 根因：`RequestHidePanel` 非战斗分支注册 0.22s 延时回收；淡出期间进入战斗后，回调里的 `Release` 仍对 secure 弹窗执行受保护的 `ClearAllPoints`(:415) 与 `SetAttribute`(:418)。此前三次同类修复只覆盖 fade 路径与 OnEnter 路径，遗漏了这条延时回调。
+- 修复：`Release` 开头加 `InCombatLockdown()` 守卫——战斗中只标记 `waitingToHide` 并把帧压入 `combatRelease`，直接 return；脱战后由 `FlushCombat` 统一回收（此时非战斗，受保护操作合法）。与 `RequestHidePanel` 战斗分支(446-450)同款策略，且与既有 `combatRelease` 入队路径互斥，不会重复回收。
+- 验证：`lupa` Lua 5.4 语法编译通过；战斗中 `Release` 守卫分支静态复核（ClearAllPoints/SetAttribute 均在守卫之后）通过。
+
 ## 战斗中 UIFrameFadeIn 报错（2026-12-07）
 - 报错：`ADDON_ACTION_BLOCKED ATTNearbyReportExtPopup1:Show()`，调用链 UIFrameFade(mode=IN) → Popup.lua:383 OnEnter。
 - 根因：与上一条淡出（OUT）同类——`UIFrameFadeIn` 的 fade manager 也调 `frame:Show()`，secure 弹窗战斗中受保护。之前只修了 RequestHidePanel 的 FadeOut，遗漏了 OnEnter 的 FadeIn。
