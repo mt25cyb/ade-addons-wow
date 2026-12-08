@@ -315,3 +315,16 @@ ATT-NearbyReportExt/
 - 修复：RequestHidePanel 战斗中跳过 UIFrameFadeOut/C_Timer，改走 HideWhenPossible 标记并把帧压入 combatRelease；FlushCombat 脱战后统一 Release 回池。
 
 验证：11 Lua 语法通过；战斗分支跳过 fade 的静态验证通过。
+
+## 战斗中被保护函数报错（List.lua targetBtn，2026-12-07）
+- 报错：`ADDON_ACTION_BLOCKED ATTNearbyReportExtListTarget:SetAttribute()`，调用链 Data:Insert → Rebuild → ScrollBox InvokeInitializer → RefreshLine（List.lua:85）。
+- 根因：`win.targetBtn` 是 `SecureActionButtonTemplate`，RefreshLine 每次行初始化都调 `SetAttribute("macrotext", ...)`；战斗中该操作受保护（与 Popup.lua 的 Show 报错同类）。行本身是 `InsecureActionButtonTemplate`，其 `:88-89` 的 SetAttribute 不受保护。
+- 修复：战斗中把宏文本暂存 `pendingTargetMacro`，脱战（PLAYER_REGEN_ENABLED）后补设并清空。非战斗路径不变。
+- 验证：11 Lua 语法通过、5 项逻辑静态验证通过。
+
+## 战斗中 UIFrameFadeIn 报错（2026-12-07）
+- 报错：`ADDON_ACTION_BLOCKED ATTNearbyReportExtPopup1:Show()`，调用链 UIFrameFade(mode=IN) → Popup.lua:383 OnEnter。
+- 根因：与上一条淡出（OUT）同类——`UIFrameFadeIn` 的 fade manager 也调 `frame:Show()`，secure 弹窗战斗中受保护。之前只修了 RequestHidePanel 的 FadeOut，遗漏了 OnEnter 的 FadeIn。
+- 修复：OnEnter 战斗中直接 `self:SetAlpha(1)`（alpha 不受保护），非战斗保留 0.1s 淡入动画。
+- 验证：11 Lua 语法通过、3 项逻辑静态验证通过。
+

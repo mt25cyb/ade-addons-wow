@@ -13,6 +13,7 @@ local InCombatLockdown = InCombatLockdown
 local entries = {}
 local win
 local dataProvider
+local pendingTargetMacro   -- 战斗中暂存的 Ctrl+左键目标宏（secure 帧战斗中不可 SetAttribute）
 
 local ROW_H = 36          -- 两行布局（原 26）
 local TEXT_H = 9          -- 原 GameFontNormalSmall 约 13px，缩小 1/3
@@ -80,10 +81,16 @@ local function RefreshLine(frame, entry, index)
     frame.progressText:SetText(Data.StatusText(entry) or "")
     frame.time:SetText(date("%H:%M", entry.time or time()))
     frame.coords:SetText(Data.CoordText(entry) or "")
-    -- 左键 Pin（OnMouseDown 处理）；Ctrl+左键目标走隐藏 secure 宏按钮
+    -- 左键 Pin（OnMouseDown 处理）；Ctrl+左键目标走隐藏 secure 宏按钮。
+    -- targetBtn 是 SecureActionButtonTemplate，战斗中 SetAttribute 受保护 → 暂存，脱战补设。
     if win and win.targetBtn then
-        win.targetBtn:SetAttribute("macrotext", entry.kind == "npc" and entry.name
-            and ("/cleartarget \n/targetexact " .. entry.name) or "")
+        local macro = entry.kind == "npc" and entry.name
+            and ("/cleartarget \n/targetexact " .. entry.name) or ""
+        if InCombatLockdown() then
+            pendingTargetMacro = macro
+        else
+            win.targetBtn:SetAttribute("macrotext", macro)
+        end
     end
     frame:SetAttribute("type", "macro")
     frame:SetAttribute("macrotext1", "/click [mod:ctrl] " .. win.targetBtn:GetName())
@@ -402,8 +409,15 @@ function List.Init()
     local frame = CreateFrame("Frame")
     frame:RegisterEvent("PLAYER_REGEN_ENABLED")
     frame:SetScript("OnEvent", function(_, event)
-        if event == "PLAYER_REGEN_ENABLED" and ns.Setting("listAutoShow") then
-            BuildWindow():Show()
+        if event == "PLAYER_REGEN_ENABLED" then
+            -- 战斗中暂存的 Ctrl+左键目标宏，脱战后补设到 secure 按钮
+            if pendingTargetMacro ~= nil and win and win.targetBtn then
+                win.targetBtn:SetAttribute("macrotext", pendingTargetMacro)
+                pendingTargetMacro = nil
+            end
+            if ns.Setting("listAutoShow") then
+                BuildWindow():Show()
+            end
         end
     end)
 end

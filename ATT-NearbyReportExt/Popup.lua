@@ -380,7 +380,13 @@ local function BuildButton()
     end)
     b:SetScript("OnEnter", function(self)
         self.hover = true
-        UIFrameFadeIn(self, 0.1, self:GetAlpha(), 1)
+        if InCombatLockdown() then
+            -- UIFrameFadeIn 的 fade manager 会调 frame:Show()（protected）；
+            -- 战斗中 alpha 不受保护，直接设值即可（仅悬停反馈，无动画）。
+            self:SetAlpha(1)
+        else
+            UIFrameFadeIn(self, 0.1, self:GetAlpha(), 1)
+        end
         GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
         GameTooltip:SetText(self.entry and self.entry.name or "")
         Data.SetTooltip(GameTooltip, self.entry, "popup")  -- 三段式，含操作说明
