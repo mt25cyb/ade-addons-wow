@@ -1,0 +1,20 @@
+## Interface: 120105
+## Title: adeMapExt - Event Tracker
+## Title-zhCN: adeMapExt - 事件追踪
+## Title-zhTW: adeMapExt - 事件追蹤
+## Notes: Shows recent world events on the world map (max 3 by default, configurable).
+## Notes-zhCN: 在世界地图上显示最近事件（默认最多 3 条，可配置）。
+## Notes-zhTW: 在世界地圖上顯示最近事件（預設最多 3 條，可設定）。
+## Author: ADE 阿德
+## Version: 1.0.0
+## Category: Map
+## Dependencies: adeMapExt
+## SavedVariables: ADEDB_MAPEXT_EVENTTRACKER
+## IconTexture: Interface\AddOns\adeMapExt\assets\textures\ade_128
+
+Locales\enUS.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+InitDB.lua
+Core.lua
+Settings.lua
