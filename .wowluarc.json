@@ -4,17 +4,15 @@
     "retail"
   ],
   "ignore": [
-    "**/Libs/**",
-    "**/libs/**",
     ".git/**",
     ".vscode/**",
     ".codebuddy/**",
-    "wow-textures/**",
-    "z-ref_*/**",
     "_backup/**",
     "_temp/**",
     "_tools/**",
-    "wow_Locales_zhCN/Kemayo_HandyNotes/plugins/**"
+    "**/Libs/**",
+    "wow-textures/**",
+    "z-ref_*/**"
   ],
   "diagnostics": {
     "enable": [
