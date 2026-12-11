@@ -343,7 +343,7 @@ CSV 解析注意：字段含逗号/引号（如 `"Word of Recall (OLD)"`），�
 | 专名解析兜底（词典→DB2→Wowhead） | `_tools/wow_dict/main.py resolve …`（resolve.py 三段式） | ✅ |
 | 语言文件级差异盘点（missing/samecopy…） | `_tools/zhcn_diff_keys.py`（语言文件 key 齐平，四种取词写法） | ✅ 本项目自有 |
 | 语言文件同步 | `_tools/zhcn_sync.py` / `_tools/zhcn_check_versions.py` | ✅ 本项目自有 |
-| 语言文件同构校对（语法 + key + 格式符） | 语法门见 `wow_Locales_zhCN/_Locales_zhCN_External-Locale-Patch-Handbook.md` §10（luaparser）；格式符校验暂并入 `zhcn_diff_keys.py` | ⚠ 部分覆盖，独立校对脚本未建 |
+| 语言文件同构校对（语法 + key + 格式符） | 语法门见 `wow_Locales_zhCN/_Locales_External-Locale-Patch-Handbook.md` §10（luaparser）；格式符校验暂并入 `zhcn_diff_keys.py` | ⚠ 部分覆盖，独立校对脚本未建 |
 | 按命名空间逐条抓取（缓存 + 限速 + 断点续跑） | 原项目 `zgv_fetch_names.py` / `zgv_apply_names.py` / `zgv_core_untranslated.py` / `zgv_build_dicts.py` / `check_locale_pairs.py` / `check_lua_syntax.py` | ❌ 未随迁，需要时回原项目取 |
 
 > 本流程为通用规范：接入新插件时按「0 术语基线 → 1 差异盘点 → 2 批量获取 → 3 校验 → 4 写回 → 5 回归 → 6 待办」执行即可。
