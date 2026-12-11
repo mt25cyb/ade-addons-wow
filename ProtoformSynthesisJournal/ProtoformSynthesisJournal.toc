@@ -1,7 +1,7 @@
 ## Interface: 120105
 ## Title: Protoform Synthesis Journal
 ## Notes: View the battle pets and mounts you can make at the Protoform Synthesis forge and how many reagents are on your person, in your bank and in the warband bank
-## Version: v6-r010
+## Version: v6-r013
 ## Author: ADE 阿德
 ## X-Original-Author: Gello
 ## X-WoWI-ID: 26267

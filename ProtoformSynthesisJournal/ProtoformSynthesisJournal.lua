@@ -5,7 +5,9 @@ local psj = ProtoformSynthesisJournal
 local minimapButton = ProtoformSynthesisJournalMinimapButton
 local settings
 
-ProtoformSynthesisJournalSettings = {}
+-- b011：默认显示小地图按钮。此前 settings 为空表，showMinimapButton 从未设默认值，
+-- UI.lua:274 的 SetShown(nil) 导致按钮永久隐藏（PSJ 自身问题，与收纳盒无关）。
+ProtoformSynthesisJournalSettings = { showMinimapButton = true }
 
 BINDING_HEADER_PROTOFORMSYNTHESISJOURNAL = L["Protoform Synthesis Journal"]
 BINDING_NAME_PROTOFORMSYNTHESISJOURNAL_TOGGLE = L["Toggle Protoform Synthesis Journal"]
@@ -42,6 +44,8 @@ end
 
 function psj:PLAYER_LOGIN()
     settings = ProtoformSynthesisJournalSettings
+    -- b011：存量存档没有该键时补默认，否则 UI.lua:274 SetShown(nil) 永久隐藏。
+    if settings.showMinimapButton == nil then settings.showMinimapButton = true end
     psj.settings = settings
 
     self.TitleText:SetText(L["Protoform Synthesis Journal"])
@@ -87,6 +91,11 @@ function psj:PLAYER_LOGIN()
     end
 
     minimapButton:Update()
+    -- b012：延迟兜底——ADE 收纳盒等插件会在 PLAYER_LOGIN 之后 Hide 小地图按钮
+    -- （OnLibIconCreated 0.1s / ADDON_LOADED 0.3s）。重刷确保 showMinimapButton=true
+    -- 时图标最终可见；只 SetShown，不覆盖用户显式关闭的设置。
+    C_Timer.After(0.5, function() if minimapButton.Refresh then minimapButton:Refresh() end end)
+    C_Timer.After(2, function() if minimapButton.Refresh then minimapButton:Refresh() end end)
 end
 
 function psj:BAG_UPDATE_DELAYED()

@@ -180,3 +180,27 @@ ProtoformSynthesisJournal/
 **基于 Protoform Synthesis Field Journal 1.3.11 适配 12.1.5：重命名为 ProtoformSynthesisJournal，迁移废弃 API，精简三语本地化并清理冗余代码。**
 
 <!-- CHANGELOG-ARCHIVE -->
+
+## 2026-12-08 小地图图标永久隐藏修复
+
+ProtoformSynthesisJournalSettings 原为空表，showMinimapButton 从未设默认值，UI.lua:274 的 SetShown(nil) 导致按钮永久隐藏。补初始默认值与 PLAYER_LOGIN 存量补默认。版本 v6-r011。
+
+## 2026-12-08 v6-r012 PSJ 小地图图标显隐兜底
+
+**用户反馈**：PSJ 小地图未显示（收纳盒中也没有），其他 ADEv7.2 插件无此问题。
+
+**根因（对比实证）**：ADE 系列按钮由 Lua CreateFrame 创建后立即 Refresh()，`ApplyAll` 会反复显式 Show/Hide（adeUtilKit/MinimapButton.lua:12,41-47,89）；PSJ 按钮在 XML 里 hidden=true，只在 PLAYER_LOGIN 调一次 Update()，之后收纳盒等的晚 Hide 盖掉后再无刷新。
+
+**改动（独立插件，不搬 ADE 库）**：UI.lua 给按钮加 `Refresh = Update` 别名（ADE 同款入口）；主文件 PLAYER_LOGIN 末尾加 0.5s/2s 延迟 Refresh 兜底，覆盖收纳盒的 0.1s/0.3s 延迟。存档 showMinimapButton 已为 true（用户已勾选），Refresh 会显示图标。版本 v6-r012。
+
+**验证**：Lua 5.1 语法 57 文件通过。进游戏复验：PSJ 小地图图标显示且不被收纳盒延迟 Hide 盖掉。
+
+## 2026-12-08 v6-r013 按 ADE 机制重写小地图图标
+
+**用户要求**：PSJ 图标仍不显示，按 ADE 系列机制重写，但不搬 ADE 库。
+
+**对比根因**：ADE 按钮 Lua CreateFrame 后立即 Refresh（Show/Hide+Place），收纳盒收纳后在盒内 SetAlpha(1)；PSJ XML hidden=true、只 PLAYER_LOGIN 调一次 Update、Refresh 不 SetAlpha(1)——收纳盒 Hide+SetAlpha(0) 后只 Show 仍透明，且 _addonVisible=false 让它不在盒内→两边都不显示。
+
+**改动**：① XML 按钮去掉 hidden=true；② UI.lua 精简自写 PlaceOrbit/AngleFromCursor（照 MinimapOrbit.lua:29-56 算法，不搬库），Refresh 显式 SetAlpha(1)+SetShown+Place，Update=Refresh；③ 加载末尾立即 PlaceOrbit(225) 避免闪位；④ 保留 PLAYER_LOGIN 的 0.5s/2s 延迟 Refresh。版本 v6-r013。
+
+**验证**：Lua 5.1 语法 8 文件通过。进游戏复验：PSJ 图标显示（小地图或收纳盒内）、拖动/点击/tooltip 正常。

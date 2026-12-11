@@ -268,11 +268,36 @@ function psj:OnMouseUp()
     psj.settings.windowHeight = self:GetHeight()
 end
 
-function minimapButton:Update()
-    local angle = psj.settings.minimapPosition or 160
-    self:SetPoint("CENTER", Minimap, "CENTER", 105 * cos(angle), 105 * sin(angle))
-    self:SetShown(psj.settings.showMinimapButton and true)
+-- b013：照 ADE 系列 MinimapButton 机制重写——精简轨道算法（不搬库，照
+-- adeUtilKit/Function/MinimapOrbit.lua:29-56 的 Place + AngleFromCursor）。
+local PSJ_MINIMAP_RADIUS = 5
+local function PlaceOrbit(btn, angle)
+    local a = math.rad(angle or 225)
+    local x, y = math.cos(a), math.sin(a)
+    local w = (Minimap:GetWidth() / 2) + PSJ_MINIMAP_RADIUS
+    local h = (Minimap:GetHeight() / 2) + PSJ_MINIMAP_RADIUS
+    btn:ClearAllPoints()
+    btn:SetPoint("CENTER", Minimap, "CENTER", x * w, y * h)
 end
+local function AngleFromCursor()
+    local mx, my = Minimap:GetCenter()
+    local cx, cy = GetCursorPosition()
+    local scale = Minimap:GetEffectiveScale()
+    cx, cy = cx / scale, cy / scale
+    local angle = math.deg(math.atan2(cy - my, cx - mx))
+    if angle < 0 then angle = angle + 360 end
+    return angle
+end
+
+--- 显式显隐入口（ADE 同款）：收纳盒等插件晚 Hide/SetAlpha(0) 后，调此恢复。
+function minimapButton:Refresh()
+    local show = psj.settings and psj.settings.showMinimapButton == true
+    self:SetAlpha(1)   -- 关键：收纳盒 Hide 会 SetAlpha(0)，只 Show 不够，必须显式恢复
+    self:SetShown(show)
+    if show then PlaceOrbit(self, psj.settings.minimapPosition or 160) end
+end
+
+function minimapButton:Update() self:Refresh() end
 
 function minimapButton:OnEnter()
     GameTooltip:SetOwner(self, "ANCHOR_LEFT")
@@ -308,9 +333,10 @@ function minimapButton:OnDragStop()
 end
 
 function minimapButton:OnDragUpdate()
-    local x, y = GetCursorPosition()
-    local scale = Minimap:GetEffectiveScale()
-    local minX, minY = Minimap:GetCenter()
-    psj.settings.minimapPosition = math.deg(math.atan2(y / scale - minY, x / scale - minX))
+    psj.settings.minimapPosition = AngleFromCursor()
     self:Update()
 end
+
+-- b013：加载后立即按默认角度定位（settings 尚未就绪，只定位不改显隐），
+-- 避免 XML 去 hidden 后按钮闪在 (0,0)。PLAYER_LOGIN 的 Refresh 再定最终显隐。
+PlaceOrbit(minimapButton, 225)

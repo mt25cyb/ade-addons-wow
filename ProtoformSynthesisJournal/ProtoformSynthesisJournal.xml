@@ -1,6 +1,6 @@
 <Ui>
 
-    <Button name="ProtoformSynthesisJournalMinimapButton" parent="Minimap" toplevel="true" hidden="true">
+    <Button name="ProtoformSynthesisJournalMinimapButton" parent="Minimap" toplevel="true">
         <Size x="31" y="31"/>
         <Layers>
             <Layer level="BACKGROUND">
