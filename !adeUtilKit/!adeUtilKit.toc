@@ -2,7 +2,7 @@
 ## Title: adeUtilKit
 ## Notes: ADE v7-r002 碎片化共享基础库（源码权威 / 全集清单）。
 ## Author: ADE 阿德
-## Version: v7-r002-b001
+## Version: v7-r002-b002
 ## X-NoLoad: 1
 
 # 本插件不作为独立 AddOn 加载，仅作源码权威与同步比对。

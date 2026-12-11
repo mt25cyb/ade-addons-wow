@@ -20,6 +20,7 @@
 | `FramePosition.lua` | 窗口定位、钳制、拖拽（9 个方法，零依赖） | 暴雪原生 |
 | `MergeDefaults.lua` | 存档默认值深合并 | 纯 Lua |
 | `Metadata.lua` | 从 TOC 元数据拼装标题图标+标题文本 | `C_AddOns` |
+| `Function/DateFormat.lua` | 成就完成日期格式化（7 预设 + custom，`LocalizeDateFormat` / `FormatDate`） | 纯 Lua |
 | `SettingsUI/Constants.lua` | 设置界面常量与共享状态 `ns.SettingsUI` | 无 |
 | `SettingsUI/Path.lua` | `P/ReadPath/WritePath/Apply/SetValue` | Constants |
 | `SettingsUI/Label.lua` | 行内标签文本工厂 | Constants |
@@ -54,7 +55,7 @@ Libs\adeUtilKit\Widgets\Checkbox.lua
 
 ## 来源
 
-大部分碎片由 `_backup/ADEv6-2026-12-01/ADE_TimePanel/` 的 v6 代码拆分而来；`TimeTooltip.lua` 自 `_temp/_EQoL/EnhanceQoL/Core/Streams/Stream_Time.lua:57-90,259-308` 移植（排除保存副本与重置行），首个应用插件为 `adeTimePanel/`（v7-r002-b001）。拆分时保持原逻辑一比一，仅做以下必要改造：
+大部分碎片由 `_backup/ADEv6-2026-12-01/ADE_TimePanel/` 的 v6 代码拆分而来；`TimeTooltip.lua` 自 `_temp/_EQoL/EnhanceQoL/Core/Streams/Stream_Time.lua:57-90,259-308` 移植（排除保存副本与重置行），首个应用插件为 `adeTimePanel/`（v7-r002-b002）。拆分时保持原逻辑一比一，仅做以下必要改造：
 
 - local 辅助函数改为挂在共享表 `S`（`ns.SettingsUI`）上，供跨文件调用：`S._MakeCheckbox`、`S._MakeDropdown`、`S._MakeColorSwatch`、`S._MakeButton`、`S._OpenColorPicker`。
 - 元数据拼装抽为纯函数 `ns.Metadata.Title(addonName)`，返回 `iconText, metaTitle`，控件创建留宿主。
