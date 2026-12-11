@@ -39,7 +39,7 @@ ns.Locale.Register("enUS", {
     HINT_RESIZE = "Changes preview live only while the Macro Frame is open; reverts when closed.",
     BTN_REFRESH = "Refresh Macros Now",
     BTN_APPLY_RESIZE = "Apply UI Resize",
-    LABEL_MINIMAP_ICON = "Minimap icon",
+    LABEL_MINIMAP_ICON = "Show Minimap Icon",
     BTN_RESET_MACRO = "Reset macro",
     BTN_RESET_LAYOUT = "Reset Current Layout",
     BTN_RESET_NATIVE = "Restore Native Macro UI",

@@ -39,7 +39,7 @@ ns.Locale.Register("zhTW", {
     HINT_RESIZE = "調整僅在巨集介面（Macro Frame）打開時即時預覽；關閉後還原。",
     BTN_REFRESH = "立即重新整理巨集",
     BTN_APPLY_RESIZE = "套用介面尺寸",
-    LABEL_MINIMAP_ICON = "小地圖圖示",
+    LABEL_MINIMAP_ICON = "顯示小地圖圖示",
     BTN_RESET_MACRO = "重設巨集",
     BTN_RESET_LAYOUT = "重設目前版面",
     BTN_RESET_NATIVE = "重設為原生巨集介面",

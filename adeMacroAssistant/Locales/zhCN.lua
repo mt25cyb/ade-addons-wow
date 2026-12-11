@@ -39,7 +39,7 @@ ns.Locale.Register("zhCN", {
     HINT_RESIZE = "调整仅在宏界面（Macro Frame）打开时实时预览；关闭后还原。",
     BTN_REFRESH = "立即刷新宏",
     BTN_APPLY_RESIZE = "应用界面尺寸",
-    LABEL_MINIMAP_ICON = "小地图图标",
+    LABEL_MINIMAP_ICON = "显示小地图图标",
     BTN_RESET_MACRO = "重置宏",
     BTN_RESET_LAYOUT = "重置当前布局",
     BTN_RESET_NATIVE = "重置为原生宏界面",

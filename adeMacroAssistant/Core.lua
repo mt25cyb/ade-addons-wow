@@ -70,5 +70,5 @@ local function ToggleSettings()
 end
 
 _G.SLASH_ADEMACROASSISTANT1 = "/adeMacroAssistant"
-_G.SLASH_ADEMACROASSISTANT2 = "/ama"
+_G.SLASH_ADEMACROASSISTANT2 = "/adema"
 SlashCmdList["ADEMACROASSISTANT"] = ToggleSettings

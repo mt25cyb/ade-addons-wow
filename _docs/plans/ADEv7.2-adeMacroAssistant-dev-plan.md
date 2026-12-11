@@ -319,3 +319,11 @@
 
 - 清除前核对三语键齐全，清除后 100% `L.KEY` 引用有定义。
 - 138 个 Lua 语法通过；adeMinimapPlus 严格桩加载零失败。
+
+## 2026-12-08 小地图图标选项统一
+
+文案统一为「显示小地图图标 / Show Minimap Icon / 顯示小地圖圖示」，功能统一为勾选=显示。adeStatPlus 的 minimap.hide 存档键加 get/set 反转；adeMinimapPlus 补缺失开关并新增本地化键 LABEL_MINIMAP_ICON。版本 v7-r002-b025。
+
+## 2026-12-08 滑动条值编辑框字号
+
+Widgets/Range.lua 值编辑框由 NumberFont_Shadow_Small（12px ARIALN+阴影）改为 SetFont("Fonts\ARIALN.TTF", 10, "OUTLINE")，字号 12→10（用户选小两号）。SetFont 不支持阴影，改用 OUTLINE。主库 !adeUtilKit 与 6 个内嵌副本共 7 份同步。版本 v7-r002-b026。
