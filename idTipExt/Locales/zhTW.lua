@@ -48,6 +48,7 @@ for key, label in pairs(kindLabels) do
 end
 
 ns.L.Enabled = "啟用"
+ns.L.HideInCombat = "不在戰鬥時顯示"
 ns.L.Types = "類型"
 ns.L.Style = "顯示風格"
 ns.L.BlankLineBeforeFirst = "首行資訊前加一空行"
@@ -102,8 +103,8 @@ ns.L.MountInfo = {
 	MountPrefix = "坐騎:",
 	SpeedPrefix = "速度:",
 	CollectedPrefix = "收藏狀態:",
-	Collected = "已收藏",
-	NotOwned = "未擁有",
+	Collected = " 已收藏",
+	NotOwned = " 未擁有",
 	SourcePrefix = "來源:",
 	LorePrefix = "故事背景:",
 }

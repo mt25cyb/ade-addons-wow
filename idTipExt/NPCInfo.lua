@@ -131,6 +131,7 @@ end
 
 local function onUnitTooltip(tooltip)
 	if ns.diagOff("npc") then return end -- 临时诊断开关
+	if ns.hideInCombat() then return end
 	if ns.inPetBattle and ns.inPetBattle() then return end
 	local unit, guid = unitInfoFromTooltip(tooltip)
 	if not guid then return end
@@ -158,6 +159,7 @@ end
 
 local function onObjectTooltip(tooltip)
 	if ns.diagOff("npc") then return end -- 临时诊断开关
+	if ns.hideInCombat() then return end
 	if not db().npcInfoEnabled or not db().npcObjectEnabled then return end
 	if not allowedByModifier() then return end
 	local guid = objectGUID()
@@ -184,6 +186,7 @@ local phaseFrame = CreateFrame("Frame")
 phaseFrame:RegisterEvent("CONSOLE_MESSAGE")
 phaseFrame:SetScript("OnEvent", function(_, _, message)
 	if not phaseReady or not db().npcPhaseEnabled then return end
+	if ns.hideInCombat() then return end
 	if type(message) ~= "string" or not string.find(message, "new connection") then return end
 	_G.DEFAULT_CHAT_FRAME:AddMessage("|cff9BFFA8 # " .. date("%H:%M") .. " New Connection|r")
 end)

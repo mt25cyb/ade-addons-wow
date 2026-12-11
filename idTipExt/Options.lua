@@ -125,8 +125,9 @@ local function registerOptions()
 		end
 	end
 
-	-- 基础：总开关 / 显示风格 / 前缀颜色（原生同行控件）/ 信息颜色
+	-- 基础：总开关 / 不在战斗时显示 / 显示风格 / 前缀颜色（原生同行控件）/ 信息颜色
 	registerCheckbox(category, "enabled", L.Enabled)
+	registerCheckbox(category, "hideInCombat", L.HideInCombat)
 	registerDropdown(category, "style", L.Style, {
 		{ "double", L.StyleDouble }, { "single", L.StyleSingle },
 	}, L.Tooltips.style)

@@ -218,8 +218,18 @@ ns.inPetBattle = inPetBattle
 ----------------------------------------------------------------------------
 -- 写入管线（源自 idTip 12.1.10，去 classic 分支）
 ----------------------------------------------------------------------------
+-- 「不在战斗时显示」：选项开启且处于战斗锁定时，所有 ID 行一律不写。
+-- 判定实时调用，玩家在战斗中切换选项立即生效。
+local function hideInCombat()
+	if not idTipExtDB or not idTipExtDB.hideInCombat then return false end
+	return InCombatLockdown and InCombatLockdown() or false
+end
+ns.hideInCombat = hideInCombat
+
 local function isEnabled(kind)
-	return not idTipExtDB or (idTipExtDB.enabled and idTipExtDB[ns.configKey(kind)])
+	if not idTipExtDB then return true end
+	if hideInCombat() then return false end
+	return idTipExtDB.enabled and idTipExtDB[ns.configKey(kind)]
 end
 ns.isEnabled = isEnabled
 
@@ -480,6 +490,7 @@ local function addExpansionInfo(tooltip, expansionId)
 	if type(expansionId) ~= "number" or expansionId < 0 or expansionId > 11 then return false end
 	local settings = idTipExtDB
 	if not settings or not settings.enabled then return false end
+	if hideInCombat() then return false end
 	if itemEraExpansionActive() then return false end
 
 	local icon = settings.expansionIconEnabled and " " .. expansionIconMarkup(expansionId) or ""

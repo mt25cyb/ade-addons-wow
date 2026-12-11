@@ -11,11 +11,12 @@ local ns = _G[addonName]
 ns.DB_DEFAULTS = {
 	-- 基础
 	enabled = true,                     -- 启用（总开关）
+	hideInCombat = true,                -- 不在战斗时显示（战斗中不写入任何 ID 信息）
 	style = "double",                   -- 显示风格：两段式显示 "double" / 单段式显示 "single"
 	blankLineBeforeFirst = true,        -- 首行信息前加一空行做分隔（提示框中本插件的第一行）
 	prefixClassColorEnabled = true,     -- 前缀显示职业颜色（启用时同行「前缀颜色」色板禁用，不可点击）
-	prefixColor = "ff17C864",         -- 前缀颜色（前缀显示职业颜色启用时禁用）
-	valueColor = "ff3399FF",          -- 信息颜色（ID 值默认色，不含前缀）
+	prefixColor = "ff17C864",           -- 前缀颜色（前缀显示职业颜色启用时禁用）
+	valueColor = "ff3399FF",            -- 信息颜色（ID 值默认色，不含前缀）
 	version = 5,                        -- 内部字段：存档版本（非选项）
 
 	-- 物品装备

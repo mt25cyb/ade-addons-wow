@@ -12,6 +12,7 @@ if not ns then return end
 -- ns.kinds 的英文标签已在 Core.lua 定义，默认语言无需覆盖
 
 ns.L.Enabled = "Enabled"
+ns.L.HideInCombat = "Don't Show in Combat"
 ns.L.Types = "Types"
 ns.L.Style = "Display Style"
 ns.L.BlankLineBeforeFirst = "Blank Line Before First Info"
@@ -66,8 +67,8 @@ ns.L.MountInfo = {
 	MountPrefix = "Mount:",
 	SpeedPrefix = "Speed:",
 	CollectedPrefix = "Collection:",
-	Collected = "Collected",
-	NotOwned = "Not Owned",
+	Collected = " Collected",
+	NotOwned = " Not Owned",
 	SourcePrefix = "Source:",
 	LorePrefix = "Lore:",
 }
