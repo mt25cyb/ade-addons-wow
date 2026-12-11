@@ -1,0 +1,27 @@
+## Interface: 120105
+## Title: |cff00AAFF[ADE]|r MapExt
+## Title-zhCN: |cff00AAFF[ADE]|r 地图扩展
+## Title-zhTW: |cff00AAFF[ADE]|r 地圖擴充
+## Notes: 地理监视面板与世界地图信息面板（位面/地图/副本/区域 ID）
+## Author: ADE 阿德
+## Version: v7-r002-b002
+## Category: -|cff00D9FF ade |r-
+## Globe-Main: ADE
+## IconAtlas: perks-maintenance
+## SavedVariables: ADEDB_MAPEXT
+## X-Localizations: enUS, zhCN, zhTW
+## X-License: MIT
+
+# adeUtilKit 碎片化共享库先加载
+Libs\embeds.xml
+
+Locales\enUS.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+InitDB.lua
+
+# 插件业务
+Core.lua
+Panel.lua
+Options.lua
+Slash.lua
