@@ -1,6 +1,6 @@
 # adeBagPack（ADE 背包整理）
 
-v7.2 体系 `v7-r002-b001`（碎片化自写库；旧 adeBackpack 移植重构）：背包 / 银行（含战团银行）分类整理与排序，可选接入 Dejunk / ItemEra / Baganator。不包含垃圾出售 / 摧毁与一键修理（旧功能已裁剪）。
+v7.2 体系 `v7-r002-b003`（碎片化自写库；旧 adeBackpack 移植重构）：背包 / 银行（含战团银行）分类整理与排序，可选接入 Dejunk / ItemEra / Baganator。不包含垃圾出售 / 摧毁与一键修理（旧功能已裁剪）。
 
 ## 功能
 

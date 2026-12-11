@@ -75,7 +75,7 @@ ns.Locale.Register("enUS", {
     ["LABEL_MESSAGE_FRAME"] = "Message output",
     ["MSG_CHAT"] = "Chat frame",
     ["MSG_ERRORS"] = "Screen (UI errors frame)",
-    ["LABEL_MINIMAP_HIDE"] = "Show minimap icon",
+    ["LABEL_MINIMAP_HIDE"] = "Show Minimap Icon",
     ["DESC_MINIMAP_HIDE"] = "Show the minimap packing button.",
     ["LABEL_MINIMAP_POS"] = "Minimap button position",
     ["DESC_MINIMAP_POS"] = "Angle of the minimap button around the minimap (0-360).",

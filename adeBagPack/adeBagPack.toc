@@ -5,7 +5,7 @@
 ## Notes: 背包/银行（含战团银行）整理与分类排序（v7.2 碎片化库）
 ## Author: ADE 阿德
 ## Category: -|cff00D9FF ade |r-
-## Version: v7-r002-b001
+## Version: v7-r002-b003
 ## X-License: MIT
 ## IconAtlas: bag-main
 ## SavedVariables: ADEDB_BACKPACK

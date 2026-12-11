@@ -215,7 +215,7 @@ frame:SetScript("OnEvent", function(_, event, arg1)
         ABP:Init()
         frame:UnregisterEvent("ADDON_LOADED")
         if ABP.db then
-            print(("|cff00AAFF[ADE]|r %s v%s 已加载 - /adebp"):format(tostring(ABP.title), tostring(ABP.version)))
+            print(("|cff00AAFF[ADE]|r %s v%s 已加载 - /abp"):format(tostring(ABP.title), tostring(ABP.version)))
         end
     end
 end)
