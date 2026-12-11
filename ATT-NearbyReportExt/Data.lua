@@ -6,6 +6,7 @@ local ns = _G.ATTNearbyReportExt or {}
 _G.ATTNearbyReportExt = ns
 local D = {}
 ns.Data = D
+local L = ns.L
 
 local pairs, type, tonumber = pairs, type, tonumber
 
@@ -72,15 +73,70 @@ function D.Enrich(entry)
     return entry
 end
 
---- Pin：原生 waypoint + 超级追踪（ATT Vignette.lua:35-40 同款）。
+-- 已知支持「路点带名称」的 /way 实现（SlashCmdList key）。只委托这些，避免落到无名称实现。
+-- 背景：玩家常同时装 MapPinEnhanced（SLASH_MAPPINENHANCED3="/way"，带名称）与
+-- adeMapTab_Delve（SLASH_ADEDELVEWAY1="/way"，本地实现、无名称通道）。若「取遍历到的第一个 /way」，
+-- pairs(_G) 的顺序会随全局键增删变化（进/出副本会创建销毁大量全局变量），于是有时选中 Delve 的
+-- 无名称实现 → Pin 没名字；重载后顺序又变好。故改为按已知带名称的实现优先匹配，不依赖遍历顺序。
+local NAMED_WAY_OWNERS = { "MAPPINENHANCED", "SIMPLEWAYPOINTS", "TOMTOM" }
+
+-- 查找可用的「带名称」/way 实现。有效斜杠命令必伴生 SLASH_<KEY><n> 全局变量。
+-- 动态解析、不缓存：部分插件在 PLAYER_LOGIN 之后才注册 /way。找不到已知实现时返回 nil（走本地）。
+local function FindWayOwner()
+    if not _G.SlashCmdList then return nil end
+    local found = {}
+    for k, v in pairs(_G) do
+        if type(k) == "string" and type(v) == "string"
+            and k:sub(1, 6) == "SLASH_" and v:lower() == "/way" then
+            local key = k:match("^SLASH_(.-)%d+$")
+            if key and _G.SlashCmdList[key] then found[key] = true end
+        end
+    end
+    for _, key in ipairs(NAMED_WAY_OWNERS) do
+        if found[key] then return key end
+    end
+    return nil
+end
+
+--- Pin：优先委托「已知支持名称」的 /way 实现（Pin 才能带名称），否则本地实现。
+--- 原生 user waypoint 无名称通道，只有把 `/way #mapID x y 名称` 交给 MapPinEnhanced / SimpleWaypoints /
+--- TomTom 这类支持名称的插件，地图 Pin 才会显示名称。用白名单而非「任意 /way」，是为了避免在多个
+--- /way 并存时（如 adeMapTab_Delve 的无名称实现）被遍历顺序随机选中。
 function D.Pin(entry)
     if not entry or not entry.mapID or not entry.worldX or not entry.worldY then return false end
     if not C_Map or not UiMapPoint then return false end
     if C_Map.CanSetUserWaypointOnMap and not C_Map.CanSetUserWaypointOnMap(entry.mapID) then
         return false
     end
-    C_Map.SetUserWaypoint(UiMapPoint.CreateFromCoordinates(entry.mapID, entry.worldX, entry.worldY))
+    -- 名称进聊天/第三方插件：去掉控制符与管道符防注入（adeMapTab_Delve/UI/WorldMapPanel.lua:90）
+    local name = tostring(entry.name or ""):gsub("[%c|]", "")
+
+    -- 1) 委托 /way 占用者：其 `/way #mapID x y 名称` 会把名称显示在地图 Pin 上
+    local owner = FindWayOwner()
+    if owner and _G.SlashCmdList and _G.SlashCmdList[owner] then
+        local ok = pcall(_G.SlashCmdList[owner], string.format("#%d %.2f %.2f %s",
+            entry.mapID, entry.worldX * 100, entry.worldY * 100, name))
+        if ok then return true end
+        -- 对方 handler 报错则回退本地实现，避免 Pin 失效
+    end
+
+    -- 2) 无 /way 占用者（或委托失败）：本地实现（原生路点 + TomTom 同步 + 聊天反馈；原生无名称通道）
+    local point = UiMapPoint.CreateFromCoordinates(entry.mapID, entry.worldX, entry.worldY)
+    if not point then return false end
+    C_Map.SetUserWaypoint(point)
     if C_SuperTrack then C_SuperTrack.SetSuperTrackedUserWaypoint(true) end
+
+    local tomtom = _G.TomTom
+    if name ~= "" and tomtom and tomtom.AddWaypoint then
+        tomtom:AddWaypoint(entry.mapID, entry.worldX, entry.worldY, { title = name })
+    end
+    if DEFAULT_CHAT_FRAME then
+        local msg = L.PIN_SET_CONFIRM and string.format(L.PIN_SET_CONFIRM,
+            name ~= "" and name or L.STATUS_UNKNOWN, entry.worldX * 100, entry.worldY * 100) or ""
+        local link = C_Map.GetUserWaypointHyperlink and C_Map.GetUserWaypointHyperlink() or nil
+        if link and link ~= "" then msg = msg .. " " .. link end
+        DEFAULT_CHAT_FRAME:AddMessage("|cff00AAFF[ATT-NRE]|r " .. msg)
+    end
     return true
 end
 

@@ -20,8 +20,18 @@ local defaults = {
         showMinimap = true,      -- 显示小地图图标
         minimapAngle = 220,      -- 小地图按钮角度
         listGrow = "down",       -- 清单增长方向：down / up
+        -- 位置默认给绝对坐标（units）；首次运行时 List.EnsureAnchors 会按当前屏幕换算成百分比
+        -- 并写入 posUnit="pct"，之后一律存百分比（改分辨率/缩放后相对位置保持不变）。
+        listPos = { x = 20, y = -100 },         -- 当前生效坐标（镜像 = listPosDown 或 listPosUp）
+        listPosDown = { x = 20, y = -100 },     -- down 锚点：面板左上角
+        listPosUp = { x = 20, y = -240 },       -- up 锚点：面板左下角
         listCollapsed = false,       -- 清单最小化（标题栏按钮控制，不暴露到设置页）
         listDynamicHeight = true,   -- 清单动态高度：依条目累积高度显示，上限为调整后的高度
+        listLock = false,        -- 锁定位置：禁用拖动与尺寸手柄
+        listHideInCombat = false, -- 战斗中隐藏清单
+        listHideInInstance = false, -- 副本中隐藏（地下城/团队/场景战役）
+        listFade = false,        -- 面板淡出：静置用 listFadeAlpha，悬停/更新为 1
+        listFadeAlpha = 0.4,     -- 面板淡出透明度
         listAutoExpand = false,  -- 有新发现时自动展开
         showMapID = false,       -- 位置中显示地图 ID
         popupFontOutline = "outline", -- 目标信息文字描边：none / outline / thick

@@ -80,6 +80,14 @@ ns.Locale.Register("enUS", {
     OUTLINE_NONE = "None",
     OUTLINE_THIN = "Thin outline",
     OUTLINE_THICK = "Thick outline",
+    PIN_SET_CONFIRM = "Pinned: %s at %.1f, %.1f",
+    OPT_LIST_LOCK = "Lock position",
+    OPT_LIST_HIDE_COMBAT = "Hide in combat",
+    OPT_LIST_HIDE_INSTANCE = "Hide in instances",
+    OPT_LIST_HIDE_INSTANCE_DESC = "Hide in raid/party/arena/group instances",
+    OPT_LIST_FADE = "Fade panel",
+    OPT_LIST_FADE_DESC = "Idle at the set opacity; full opacity while hovered or on update, fading back 1 second after the update.",
+    OPT_LIST_FADE_ALPHA = "Faded opacity",
 })
 
 

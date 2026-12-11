@@ -80,6 +80,14 @@ ns.Locale.Register("zhTW", {
     OUTLINE_NONE = "無",
     OUTLINE_THIN = "細描邊",
     OUTLINE_THICK = "粗描邊",
+    PIN_SET_CONFIRM = "已標記：%s 於 %.1f, %.1f",
+    OPT_LIST_LOCK = "鎖定位置",
+    OPT_LIST_HIDE_COMBAT = "戰鬥中隱藏",
+    OPT_LIST_HIDE_INSTANCE = "副本中隱藏",
+    OPT_LIST_HIDE_INSTANCE_DESC = "在地城、團隊副本、情境戰役等環境中隱藏",
+    OPT_LIST_FADE = "面板淡出",
+    OPT_LIST_FADE_DESC = "依設定透明度顯示；滑鼠指向或條目更新時為不透明1，更新後1秒淡出。",
+    OPT_LIST_FADE_ALPHA = "面板淡出透明度",
 })
 
 
