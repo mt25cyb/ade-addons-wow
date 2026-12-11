@@ -9,7 +9,6 @@ local GetFFD = F.GetFFD
 function F.CreateCollectorToggle()
     if F.collectorToggle then return F.collectorToggle end
     local btn = CreateFrame("Button", nil, Minimap)
-    btn:SetSize(31, 31)
     btn:SetFrameLevel(Minimap:GetFrameLevel() + 10)
     btn:SetPoint("BOTTOMRIGHT", Minimap, "BOTTOMLEFT", 0, 0)
     btn:EnableMouse(true)
@@ -18,11 +17,9 @@ function F.CreateCollectorToggle()
     -- 原生圆环外观（与 RingButton.lua 一比一）
     local ring = btn:CreateTexture(nil, "OVERLAY")
     ring:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
-    ring:SetSize(53, 53)
     ring:SetPoint("TOPLEFT", btn, "TOPLEFT", 0, 0)
     local disc = btn:CreateTexture(nil, "BACKGROUND")
     disc:SetTexture("Interface\\Minimap\\UI-Minimap-Background")
-    disc:SetSize(20, 20)
     disc:SetPoint("CENTER", btn, "TOPLEFT", 16.6, -16.2)
     local hl = btn:CreateTexture(nil, "HIGHLIGHT")
     hl:SetTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
@@ -30,13 +27,27 @@ function F.CreateCollectorToggle()
     hl:SetAllPoints(btn)
     local mask = btn:CreateMaskTexture()
     mask:SetTexture(130937, "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
-    mask:SetSize(16, 16)
     mask:SetPoint("CENTER", btn, "TOPLEFT", 16.6, -16.2)
     local icon = btn:CreateTexture(nil, "ARTWORK")
-    icon:SetSize(16, 16)
     icon:SetPoint("CENTER", btn, "TOPLEFT", 16.6, -16.2)
     icon:SetAtlas("Map-Filter-Button")   -- 三条杠图标
     icon:AddMaskTexture(mask)
+
+    -- b030：与 RingButton 同款等比缩放（组按钮大小设置生效）。
+    -- 贴边锚点用 BOTTOMRIGHT→Minimap BOTTOMLEFT，按钮变大后仍贴小地图边缘。
+    function btn.ApplyRingSize()
+        local size = F.GroupButtonSize()
+        local k = size / F.RING_BASE_SIZE
+        btn:SetSize(size, size)
+        ring:SetSize(53 * k, 53 * k)
+        disc:SetSize(20 * k, 20 * k)
+        mask:SetSize(16 * k, 16 * k)
+        icon:SetSize(16 * k, 16 * k)
+        disc:SetPoint("CENTER", btn, "TOPLEFT", 16.6 * k, -16.2 * k)
+        mask:SetPoint("CENTER", btn, "TOPLEFT", 16.6 * k, -16.2 * k)
+        icon:SetPoint("CENTER", btn, "TOPLEFT", 16.6 * k, -16.2 * k)
+    end
+    btn.ApplyRingSize()
 
     btn:SetScript("OnClick", function(self)
         if GetFFD(self).freeMoveJustDragged then return end

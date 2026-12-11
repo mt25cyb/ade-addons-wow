@@ -6,6 +6,10 @@ _G.adeMinimapPlus = ns
 local F = {}
 ns.Collector = F
 
+-- b053：HidingBar 核心复刻数据结构（Core.lua）
+F.minimapButtons = {}
+F.btnParams = {}
+F.btnSettings = {}
 F._addonVisible = {}
 F.cachedAddonButtons = {}
 F.collectorOwnedFrames = {}
@@ -48,5 +52,25 @@ end
 
 -- ADE 默认强调色 #EEE4AE（v7r2 公约 §5）；替代 EUI 绿。
 F.ACCENT = { red = 238/255, green = 228/255, blue = 174/255 }
+
+-- b030：组按钮大小（interactableBtnSize）与环按钮等比缩放基准。
+-- EUI _ClassicRingButton 原生 31×31；纹理由创建处按 scale=size/31 等比缩放，
+-- 保持圆环/圆盘/图标比例、槽位间距（RowModes stepPx）与贴边锚点一致。
+F.RING_BASE_SIZE = 31
+function F.GroupButtonSize()
+    local s = ns.db and ns.db.settings
+    local v = (s and s.interactableBtnSize) or F.RING_BASE_SIZE
+    if type(v) ~= "number" or v <= 0 then return F.RING_BASE_SIZE end
+    return v
+end
+
+-- b043：收纳按钮宿主——列表模式挂在内部 ScrollFrame 的 content 上，
+-- 网格模式挂在 panel 上。守卫/回钉/显隐判断统一走这里，避免散落的 parent 比较。
+F.listContent = nil
+function F.GetCollectorHost()
+    local s = ns.db and ns.db.settings
+    if s and s.collectorAsList and F.listContent then return F.listContent end
+    return F.collectorPanel
+end
 
 return F

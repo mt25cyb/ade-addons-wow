@@ -108,7 +108,8 @@ function BR.PlaceRow(buttons)
     local radius = BR.ArcRadius()
     local offset = (s and s.groupAngleOffset) or 0
     local gap = (s and s.btnRowSpacing) or 0
-    local stepPx = 31  -- 环按钮固定 31×31（EUI _ClassicRingButton:620）
+    -- b030：槽位步长随组按钮大小变化（原写死 31），间距设置才与按钮尺寸同步。
+    local stepPx = (ns.Collector and ns.Collector.GroupButtonSize and ns.Collector.GroupButtonSize()) or 31
     local stepDeg = (stepPx + gap) / radius * 180 / math.pi
     -- 资料片按钮(42px) + 组按钮(31px) 半宽之和 = 36.5px，换算成角度即不重叠所需最小中心距。
     local folioDeg = BR.IsFolioVisible() and FolioAngle() or nil

@@ -11,7 +11,7 @@ local defaults = {
         -- O1 取消微缩地图按钮分组：按钮名 -> true/number（存量顺序）
         ungroupedButtons = {},
         -- O2 组内按钮大小 14–40（EUI 默认 24）
-        addonBtnSize = 24,
+        addonBtnSize = 31,  -- b026：与 MBB 同尺寸基准（原 24），减少图标视觉大小差异
         -- O3 显示额外按钮（存「隐藏」的键，EUI 口径）
         hideExtraBtns = {},
         extraBtnOrder = { "greatVault", "friendsOnline", "groupButton" },
@@ -36,12 +36,14 @@ local defaults = {
         -- 飞出收纳（按钮行最末的 Group Button）：列表视图 + 弹出方向
         collectorAsList = false,
         collectorGrowDir = "auto",
+        collectorCols = 6,  -- b022：收纳盒每行按钮数 4~16（EUI 原固定 4）
+        collectorSpacing = 4, -- b030：收纳按钮间距（横纵同步，默认沿用原常量 4）
+        collectorMasque = false, -- b025：可选 Masque 皮肤（默认关闭）
         collectorEnabled = true,
-        btnBackgrounds = true,
         -- v4 新增：图标间距/好友备注（btnRowDistance 已删除，整组固定贴边）
         btnRowSpacing = 0,
         friendsShowNotes = false,
-        interactableBtnSize = 21,
+        interactableBtnSize = 32,
         -- v4 新增隐藏开关（默认启用）
         hideActivityButton = true,
         hideExpansionButton = true,

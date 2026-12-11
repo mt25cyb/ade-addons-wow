@@ -24,19 +24,16 @@ ns.Locale.Register("enUS", {
 
     -- v3 新增：微缩地图与便捷功能按钮
     SECTION_BUTTONS = "Minimap & QOL Buttons",
-    BTN_SIZE = "In-Group Button Size",
     MOUSEOVER_EXTRA = "Mouseover Extra Buttons",
     SCROLL_ZOOM = "Scroll to Zoom",
     FLYOUT_LIST = "Show as List",
 
     -- v4 完整复刻
     SECTION_FLYOUT = "Minimap Icon Flyout",
-    FLYOUT_NOTE = "Ungroup per-button list is not provided; all buttons are grouped by default.",
-    BTN_BG = "Button Backgrounds",
     SECTION_BUTTONS = "Button Row",
-    INTERACT_BTN_SIZE = "Button Size",
-    ROW_SPACING = "Icon Spacing",
-    GROW_DIR = "Flyout Direction",
+    INTERACT_BTN_SIZE = "Group Button Size",
+    ROW_SPACING = "Group Button Spacing",
+    GROW_DIR = "Collector Popup Direction",
     SECTION_TOOLTIP = "Tooltips",
     FRIENDS_CAP = "Friends Tooltip Cap",
     TOOLTIP_SCALE = "Tooltip Size",
@@ -48,7 +45,7 @@ ns.Locale.Register("enUS", {
 
     -- b008 按钮组重构
     SECTION_BUTTONS = "Button Group",
-    BTN_SIZE = "Size of Grouped Buttons",
+    BTN_SIZE = "Collected Button Size",
     ANCHOR_TR = "Top Right",
     ANCHOR_BR = "Bottom Right",
     ANCHOR_BL = "Bottom Left",
@@ -60,4 +57,19 @@ ns.Locale.Register("enUS", {
     GROUP_FREE_MOVE = "Group Free Move",
     PLUMBER_NOTE = "When Plumber is loaded, Hide Expansion Button is disabled but its setting is kept.",
     SECTION_FRIENDS = "Friend Groups",
+
+    -- b022 收纳盒结构
+    COLLECTOR_COLS = "Buttons Per Row",
+    COLLECTOR_SPACING = "Collected Button Spacing",
+
+    -- b024 收纳弹出方向
+    GROW_DIR_AUTO = "Auto",
+    GROW_DIR_UP = "Up",
+    GROW_DIR_DOWN = "Down",
+    GROW_DIR_LEFT = "Left",
+    GROW_DIR_RIGHT = "Right",
+    COLLECTOR_MASQUE = "Masque skin",
+    COLLECTOR_MASQUE_NOTE = "When enabled and Masque is installed, collected icons use the Masque skin. Off by default; icons keep their original look otherwise.",
+    MASQUE_GROUP_COLLECTOR = "Collector Buttons",
+    LABEL_MINIMAP_ICON = "Show Minimap Icon",
 })

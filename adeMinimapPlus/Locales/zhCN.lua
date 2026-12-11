@@ -24,19 +24,16 @@ ns.Locale.Register("zhCN", {
 
     -- v3 新增：微缩地图与便捷功能按钮
     SECTION_BUTTONS = "微缩地图与便捷功能按钮",
-    BTN_SIZE = "组内按钮大小",
     MOUSEOVER_EXTRA = "悬停额外按钮",
     SCROLL_ZOOM = "滚动缩放",
     FLYOUT_LIST = "显示为列表",
 
     -- v4 完整复刻
     SECTION_FLYOUT = "小地图图标收纳",
-    FLYOUT_NOTE = "逐按钮取消收纳列表暂未提供；默认全部收纳。",
-    BTN_BG = "按钮背景",
     SECTION_BUTTONS = "按钮行",
-    INTERACT_BTN_SIZE = "按钮大小",
-    ROW_SPACING = "图标间距",
-    GROW_DIR = "弹出方向",
+    INTERACT_BTN_SIZE = "组按钮大小",
+    ROW_SPACING = "组按钮间距",
+    GROW_DIR = "收纳弹出方向",
     SECTION_TOOLTIP = "提示框",
     FRIENDS_CAP = "好友提示上限",
     TOOLTIP_SCALE = "提示框大小",
@@ -48,7 +45,7 @@ ns.Locale.Register("zhCN", {
 
     -- b008 按钮组重构
     SECTION_BUTTONS = "按钮组",
-    BTN_SIZE = "被收纳按钮的大小",
+    BTN_SIZE = "收纳按钮大小",
     ANCHOR_TR = "右上",
     ANCHOR_BR = "右下",
     ANCHOR_BL = "左下",
@@ -60,4 +57,19 @@ ns.Locale.Register("zhCN", {
     GROUP_FREE_MOVE = "按钮组自由移动",
     PLUMBER_NOTE = "Plumber 加载时「隐藏资料片按钮」由 Plumber 接管，此项禁用但保留设置值。",
     SECTION_FRIENDS = "好友分组",
+
+    -- b022 收纳盒结构
+    COLLECTOR_COLS = "每行按钮数",
+    COLLECTOR_SPACING = "收纳按钮间距",
+
+    -- b024 收纳弹出方向
+    GROW_DIR_AUTO = "自动",
+    GROW_DIR_UP = "上",
+    GROW_DIR_DOWN = "下",
+    GROW_DIR_LEFT = "左",
+    GROW_DIR_RIGHT = "右",
+    COLLECTOR_MASQUE = "Masque 皮肤",
+    COLLECTOR_MASQUE_NOTE = "启用且已安装 Masque 时，收纳图标使用 Masque 皮肤；默认关闭，关闭时图标保持原外观。",
+    MASQUE_GROUP_COLLECTOR = "收纳按钮",
+    LABEL_MINIMAP_ICON = "显示小地图图标",
 })
