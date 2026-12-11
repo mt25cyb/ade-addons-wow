@@ -1,0 +1,16 @@
+## Interface: 120105
+## Title: ChoreTracker - Entry Progress Bars
+## Notes: 为 ChoreTracker 计时区条目在文本下方叠加进度条。
+## Version: 1.0.4
+## Author: ADE 阿德
+## IconTexture: Interface\AddOns\ChoreTracker\Assets\icon.blp
+## Dependencies: ChoreTracker
+## Category: Quests
+
+Locales\enUS.lua
+Locales\zhCN.lua
+Core\Registry.lua
+ProgressBar.lua
+Hooks.lua
+Options.lua
+Init.lua
