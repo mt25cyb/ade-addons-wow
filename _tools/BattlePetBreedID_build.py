@@ -7,7 +7,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 D = r"d:/Dev-Workspace/ade-addons-wow/wow_Locales_zhCN/BattlePetBreedID/"
 
 # ---- 从主档提取词条 ----
-master = io.open(r"d:/Dev-Workspace/ade-addons-wow/wow_Locales_zhCN/_Locales_BattlePetBreedID_zhCN.lua", encoding="utf-8").read()
+master = io.open(r"d:/Dev-Workspace/ade-addons-wow/wow_Locales_zhCN/BattlePetBreedID_zhCN.lua", encoding="utf-8").read()
 body = master[master.index("return {") + 8 : master.rindex("}")]
 pairs = re.findall(r'\[\s*"((?:\\.|[^"\\])*)"\s*\]\s*=\s*"((?:\\.|[^"\\])*)"', body)
 trans = dict(pairs)
@@ -123,7 +123,7 @@ for k, v in pairs:
     lines.append('\t["%s"] = "%s",' % (k, v))
 locale = (
     "-- BPBIDLocale.lua · zhCN 语言表（E 类：源码级自建多语言改造）\n"
-    "-- 由 _tools/_bpbid_build.py 从 _Locales_BattlePetBreedID_zhCN.lua（唯一权威）生成。\n"
+    "-- 由 _tools/BattlePetBreedID_build.py 从 BattlePetBreedID_zhCN.lua（唯一权威）生成。\n"
     "-- key = 英文原文；缺键回退英文原文；非 zhCN 客户端全部回退（行为与原版一致）。\n"
     "-- TOC 中须位于 BattlePetBreedID.lua 之前（命名空间 internal 的首个使用者）。\n\n"
     "local addonname, internal = ...\n\n"
