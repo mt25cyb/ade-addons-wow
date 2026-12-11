@@ -1,0 +1,26 @@
+## Interface: 120105, 120107
+## Title: Zygor Skin ADE Pack
+## Title-zhCN: Zygor 皮肤包
+## Title-zhTW: Zygor 皮膚包
+## Notes: Three switchable skins for Zygor Guides Viewer: Blizzard, Forever and Glass.
+## Notes-zhCN: 为 Zygor 向导提供三套可切换皮肤：暴雪、永恒、玻璃。
+## Notes-zhTW: 為 Zygor 嚮導提供三套可切換皮膚：暴雪、永恆、玻璃。
+## Author: ADE 阿德
+## Version: 1.0.0
+## Dependencies: ZygorGuidesViewer
+## OptionalDeps: MiliUI_QuestTracker
+## SavedVariables: ZygorSkinADEPackDB
+## IconTexture: Interface\AddOns\ZygorSkinADEPack\Media\Icon
+
+Locales\Init.lua
+Locales\enUS.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+Locales\Load.lua
+Core.lua
+Palettes.lua
+Glass.lua
+Forever.lua
+Blizzard.lua
+MiliUIExt.lua
+Options.lua
