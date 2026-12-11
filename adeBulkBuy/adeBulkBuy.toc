@@ -1,0 +1,22 @@
+## Interface: 120105
+## Title: |cff00AAFF[ADE]|r Bulk Buy
+## Title-zhCN: |cff00AAFF[ADE]|r 批量购买
+## Title-zhTW: |cff00AAFF[ADE]|r 批量購買
+## Notes: 商人处一次购买多组物品（Shift+左键）
+## Author: ADE 阿德
+## Version: v7-r002-b012
+## Category: -|cff00D9FF ade |r-
+## Globe-Main: ADE
+## IconTexture: Interface\AddOns\adeBulkBuy\ade_64.tga
+## SavedVariables: ADEDB_BULKBUY
+## X-Localizations: enUS, zhCN, zhTW
+## X-License: MIT
+
+Libs\embeds.xml
+
+Locales\enUS.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+InitDB.lua
+Core.lua
+UI.lua
