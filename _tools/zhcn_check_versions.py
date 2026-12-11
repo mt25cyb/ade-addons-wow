@@ -49,6 +49,7 @@ HEADER_FILES = {
     "TipTacOptions": "TipTacOptions/locales/zhCN.lua",
     "MouseoverActionSettings": "MouseoverActionSettings_zhCN.lua",
     "CooldownManagerCentered": "CooldownManagerCentered_zhCN.lua",
+    "GoodRange": "GoodRange_zhCN.lua",
     "TLDRMissions": "TLDRMissions_zhCN.lua",
     "VanasKoS": "VanasKoS/VanasKoS_Locale.lua",
     "Fitter": "Fitter_zhCN.lua",
@@ -64,6 +65,10 @@ HEADER_FILES = {
     "ViewerLog_Monnaie": "AltViewerLog/ViewerLog_Monnaie_zhCN.lua",
     "ViewerLog_Professions": "AltViewerLog/ViewerLog_Professions_zhCN.lua",
     "ViewerLog_Recette": "AltViewerLog/ViewerLog_Recette_zhCN.lua",
+    "ChoreTracker": "ChoreTracker_zhCN.lua",
+    "ChoreTracker_CaptainTokka": "ChoreTracker_CaptainTokka/Locales/zhCN.lua",
+    "WorldQuestHub": "WorldQuestHub_zhCN.lua",
+    "ForeverPetsRetail": "ForeverPetsRetail_zhCN.lua",
     "ViewerLog_Reminder": "AltViewerLog/ViewerLog_Reminder_zhCN.lua",
 
 }

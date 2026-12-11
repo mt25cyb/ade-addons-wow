@@ -33,6 +33,12 @@ ADDONS = {
     "ItemEra": [
         ("ItemEra_zhCN.lua", "ItemEra/Locales/zhCN.lua"),
     ],
+    "WorldQuestHub": [
+        ("WorldQuestHub_zhCN.lua", "WorldQuestHub/Locales/zhCN.lua"),
+    ],
+    "ForeverPetsRetail": [
+        ("ForeverPetsRetail_zhCN.lua", "ForeverPetsRetail/Locale_zhCN.lua"),
+    ],
     "EmberLedger": [
         ("EmberLedger/Localization.lua", "EmberLedger/Localization.lua"),
     ],
@@ -209,6 +215,16 @@ ADDONS = {
     ],
     "ViewerLog_Professions": [
         ("AltViewerLog/ViewerLog_Professions_zhCN.lua", "ViewerLog_Professions/locales/Locales_zhCN.lua"),
+    ],
+    "ChoreTracker": [
+        ("ChoreTracker_zhCN.lua", "ChoreTracker/Locales/zhCN.lua"),
+    ],
+    # E 类源码改造产物：整目录同步（语言文件 + 改造源码 + TOC）
+    "ChoreTracker_CaptainTokka": [
+        ("ChoreTracker_CaptainTokka/Locales/enUS.lua", "ChoreTracker_CaptainTokka/Locales/enUS.lua"),
+        ("ChoreTracker_CaptainTokka/Locales/zhCN.lua", "ChoreTracker_CaptainTokka/Locales/zhCN.lua"),
+        ("ChoreTracker_CaptainTokka/CaptainTokka.lua", "ChoreTracker_CaptainTokka/CaptainTokka.lua"),
+        ("ChoreTracker_CaptainTokka/ChoreTracker_CaptainTokka.toc", "ChoreTracker_CaptainTokka/ChoreTracker_CaptainTokka.toc"),
     ],
     "ViewerLog_Recette": [
         ("AltViewerLog/ViewerLog_Recette_zhCN.lua", "ViewerLog_Recette/locales/Locales_zhCN.lua"),

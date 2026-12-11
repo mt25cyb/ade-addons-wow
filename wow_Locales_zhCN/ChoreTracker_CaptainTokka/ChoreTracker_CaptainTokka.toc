@@ -1,0 +1,9 @@
+## Interface: 120105
+## Title: Chore Tracker - Captain Tokka
+## Notes: Captain Tokka daily quest tracking for ChoreTracker.
+## Version: 1.0.0
+## Dependencies: ChoreTracker
+## Category: Quests
+Locales\enUS.lua
+Locales\zhCN.lua
+CaptainTokka.lua

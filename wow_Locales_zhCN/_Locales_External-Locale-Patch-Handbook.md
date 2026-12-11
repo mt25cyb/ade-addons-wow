@@ -2,7 +2,7 @@
 
 > **归属**：`wow_Locales_zhCN` 子项目的**补充手段（类型 D）**。当目标插件自身没有多语言机制、
 > 且不便 / 不愿修改源文件时，做一个独立的外挂插件，在运行时劫持目标插件的文本输出 API，
-> 把英文原文整串替换为本地化文本。类型 A/B/C 的常规做法见 `_Locales_zhCN_README.md`。
+> 把英文原文整串替换为本地化文本。类型 A/B/C 的常规做法见 [`_Locales_zhCN_README.md`](_Locales_zhCN_README.md)。
 > 本手册基于 `CooldownManagerProfiles_LocalesPatch`（CMP 简体中文补丁）实战提炼，可直接套用到新目标插件。
 
 ---

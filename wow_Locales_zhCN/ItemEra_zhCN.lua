@@ -1,4 +1,4 @@
--- ItemEra 3.1.1 · zhCN 本地化（基准 enUS 3.1.1）
+-- ItemEra 3.2.1 · zhCN 本地化（基准 enUS 3.2.1）
 
 local addonName = ...
 local L = LibStub("AceLocale-3.0"):NewLocale(addonName, "zhCN")
@@ -13,6 +13,7 @@ L["SELECT_EXPANSION"] = "选择资料片"
 L["ALL_EXPANSION"] = "所有资料片"
 L["EXPANSION"] = "资料片:"
 L["PROFESSION"] = "专业:"
+L["SPELL_REAGENT"] = "法术:"
 
 L["Classic"] = "经典旧世"
 L["The Burning Crusade"] = "燃烧的远征"
@@ -60,6 +61,14 @@ L["SETTINGS_SHOW_PROFESSION_ICON_DESC"] = "在工具提示中显示专业图标"
 
 L["SETTINGS_WRAP_PROFESSION_TEXT_NAME"] = "专业文字换行"
 L["SETTINGS_WRAP_PROFESSION_TEXT_DESC"] = "当专业文字过长时，将其换行显示"
+
+L["SETTINGS_SPELL_REAGENT_HEADER_NAME"] = "职业法术施法材料"
+L["SETTINGS_SPELL_REAGENT_DESCRIPTION_NAME"] =
+"有些物品会被职业法术消耗（例如萨满的水上行走消耗鱼油、重生消耗重生十字章），但游戏既没有把它们标记为施法材料，也没有标记为杂物。可在此显示是哪些职业以及哪些法术使用它们。"
+L["SETTINGS_SHOW_SPELL_REAGENT_NAME"] = "职业法术施法材料"
+L["SETTINGS_SHOW_SPELL_REAGENT_DESC"] = "在工具提示中显示消耗该物品的职业"
+L["SETTINGS_SHOW_SPELL_REAGENT_SPELLS_NAME"] = "法术名称"
+L["SETTINGS_SHOW_SPELL_REAGENT_SPELLS_DESC"] = "在职业名称旁列出消耗该物品的法术"
 
 L["SETTINGS_TOOLTIP_PREVIEW_HIDDEN"] = "（不会显示工具提示）"
 L["SETTINGS_TOOLTIP_PREVIEW_NAME"] = "工具提示预览："

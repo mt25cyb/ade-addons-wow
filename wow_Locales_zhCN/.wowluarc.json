@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/TradeSkillMaster/wowlua-ls/main/editors/vscode/wowluarc.schema.json",
+  "addonRoot": true,
+  "flavors": [
+    "retail"
+  ],
+  "ignore": [
+    "**/Libs/**",
+    "**/libs/**",
+    "Kemayo_HandyNotes/plugins/HandyNotes_DragonflightTreasures/**"
+  ],
+  "diagnostics": {
+    "enable": [
+      "need-check-nil"
+    ],
+    "disable": [
+      "nil-index",
+      "nil-table-key",
+      "implicit-nil-return",
+      "inject-field"
+    ]
+  },
+  "inference": {
+    "correlatedReturnOverloads": false
+  }
+}

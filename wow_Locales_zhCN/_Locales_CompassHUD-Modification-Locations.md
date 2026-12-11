@@ -1,5 +1,6 @@
 # CompassHUD 源码级多语言改造 — 修改位置明细
 
+> 返回主文档：[_Locales_CompassHUD.md](_Locales_CompassHUD.md)
 > 基准 CompassHUD **2.1.1**（原版 = 镜像 `z-ref_retail_Interface_AddOns\CompassHUD`；
 > 改造后完整备份 = `_temp\CompassHUD_zhCN\`；项目成果 = `wow_Locales_zhCN\CompassHUD\`
 > （插件目录镜像，可整目录覆盖游戏插件安装目录；应用脚本 `_tools\CompassHUD_zhCN_Locations-apply.ps1`）。
@@ -12,7 +13,7 @@
 |------|------|---------|--------------|-----------|
 | `CompassHUD.toc` | 改 | 1 | — | Locales 两行移到 `Libs\libs.xml` 之前 |
 | `Locales/enUS.lua` | **新建** | — | 0 | 全局表 `CompassHUDLocale` + 缺键回退元方法 + 回退说明（不登记词条） |
-| `Locales/zhCN.lua` | **新建**（主档同步副本） | — | 520 条 | 中英词条主档为子项目根 `_Locales_CompassHUD_zhCN.lua`，本文件是其应用副本 |
+| `Locales/zhCN.lua` | **新建**（主档同步副本） | — | 520 条 | 中英词条主档为子项目根 `CompassHUD_zhCN.lua`，本文件是其应用副本 |
 | `Init.lua` | 改 | 2 | 0 | env 注入 `L`；键位标签走 CompassHUDLocale |
 | `Options.lua` | 改 | 271 个 hunk | 478 | 设置主树全面包裹（见下） |
 | `Looks.lua` | 改 | 33 个 hunk | 70 | 外观定义 / 分享导入 / looksArgs |
@@ -61,7 +62,7 @@ Libs 不再属于成果。）
 
 ### Locales/zhCN.lua（新建，520 条）
 
-- 主档在子项目根 `_Locales_CompassHUD_zhCN.lua`（唯一权威）；成果目录
+- 主档在子项目根 `CompassHUD_zhCN.lua`（唯一权威）；成果目录
   `CompassHUD\Locales\zhCN.lua` 是其同步副本（应用脚本每次运行先刷新），应用时一并
   复制为插件 `Locales\zhCN.lua`。
 - 结构：头部 `local L = CompassHUDLocale`；key = 英文原文整串（含颜色码 / `\n` /

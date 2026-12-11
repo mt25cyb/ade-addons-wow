@@ -41,6 +41,14 @@ ADDONS = {
         "zhcn": "ReputationGuide_zhCN.lua",
         "dotted": r"REP_TXT(?:\.\w+)*|BINDING_\w+",
     },
+    "WorldQuestHub": {
+        "enus": "WorldQuestHub/Locales/enUS.lua",
+        "zhcn": "WorldQuestHub_zhCN.lua",
+    },
+    "ForeverPetsRetail": {
+        "enus": "ForeverPetsRetail/Locale_enUS.lua",
+        "zhcn": "ForeverPetsRetail_zhCN.lua",
+    },
     "Krowi_AchievementFilter_Khamuls_ExpMetaAchievementFilter": {
         "enus": "Krowi_AchievementFilter_Khamuls_ExpMetaAchievementFilter/Localization/enUS.lua",
         "zhcn": "Krowi_AchievementFilter_Khamuls_ExpMetaAchievementFilter_zhCN.lua",
@@ -99,6 +107,16 @@ ADDONS = {
         "enus_mode": "list",
     },
     # PRAT_L 全局共享表（enUS 建 local L={}; PRAT_L=L，各语言 GetLocale 守卫 + 同表覆盖）。
+    # AceLocale：ChoreTracker/Locales/enUS.lua ↔ 子项目主档（57 键补全 + 错译修正）
+    "ChoreTracker": {
+        "enus": "ChoreTracker/Locales/enUS.lua",
+        "zhcn": "ChoreTracker_zhCN.lua",
+    },
+    # 子插件自建 AceLocale（enUS 默认 + zhCN 覆盖）
+    "ChoreTracker_CaptainTokka": {
+        "enus": "ChoreTracker_CaptainTokka/Locales/enUS.lua",
+        "zhcn": "ChoreTracker_CaptainTokka/Locales/zhCN.lua",
+    },
     "Prat-3.0": {
         "enus": "Prat-3.0/locales/enUS.lua",
         "zhcn": "Prat-3.0_zhCN.lua",

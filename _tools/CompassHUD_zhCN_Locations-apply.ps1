@@ -13,7 +13,7 @@ param(
 $ErrorActionPreference = "Stop"
 $LocalesRoot = "d:\Dev-Workspace\ade-addons-wow\wow_Locales_zhCN"
 $Overlay = Join-Path $LocalesRoot "CompassHUD"                            # 成果目录 = 插件目录镜像
-$Master  = Join-Path $LocalesRoot "_Locales_CompassHUD_zhCN.lua"          # zhCN 词条主档（中英对照）
+$Master  = Join-Path $LocalesRoot "CompassHUD_zhCN.lua"          # zhCN 词条主档（中英对照）
 
 if (-not (Test-Path $Target)) {
     Write-Error "目标插件目录不存在：$Target（插件已卸载？）"
@@ -33,7 +33,7 @@ $tocPath = Join-Path $Target "CompassHUD.toc"
 $version = (Select-String -Path $tocPath -Pattern "^## Version:\s*(.+)$").Matches[0].Groups[1].Value.Trim()
 if ($version -ne "2.1.1" -and -not $Force) {
     Write-Warning "目标插件版本为 $version，而成果基于 2.1.1 制作。上游更新可能已改动措辞/结构，"
-    Write-Warning "直接覆盖可能造成功能异常或词条 key 失效。请先阅读 wow_Locales_zhCN\_Locales_CompassHUD_zhCN_Modification-Locations.md 复核差异，"
+    Write-Warning "直接覆盖可能造成功能异常或词条 key 失效。请先阅读 wow_Locales_zhCN\_Locales_CompassHUD-Modification-Locations.md 复核差异，"
     Write-Warning "确认无冲突后加 -Force 继续；或按文档对上游新版重新应用包裹修改。"
     exit 2
 }
