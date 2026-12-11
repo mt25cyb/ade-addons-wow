@@ -1,6 +1,6 @@
 # idTipExt 开发计划
 
-> 状态：**v1.4.21 诊断构建**（2026-11-29）。本文为 README / CHANGELOG 的完整归档与开发约定；插件目录 `idTipExt/` 内只保留精简版 README / CHANGELOG，本文件不随插件打包。
+> 状态：**v1.4.22**（2026-12-08）。本文为 README / CHANGELOG 的完整归档与开发约定；插件目录 `idTipExt/` 内只保留精简版 README / CHANGELOG，本文件不随插件打包。
 > 客户端基线：12.1.5（TOC `## Interface: 120105`），12.x 正式服单端，零依赖，不进 ADE 生态。
 > 许可：扩展代码 MIT（`idTipExt/LICENSE`）；架构基底 idTip 的版权归其原作者所有。
 > 证据约定：代码注释中的依据统一为 `Gethe/wow-ui-source:Interface/...`（项目 https://github.com/Gethe/wow-ui-source）与 `Warcraft Wiki: API Xxx`（wiki.gg）条目；文档与注释均不含本地绝对路径、本地文档文件名。
@@ -157,6 +157,14 @@ idTip Extension / idTip 功能扩展版：在魔兽世界 12.x 的各种鼠标�
 - 两个面板的整体透明度统一 clamp 到 0.1~1.0；`gwBgAlpha` / `gwBorderAlpha` 允许 0，不套用整体透明度的 clamp 范围。
 
 ## 六、版本历史
+
+### 1.4.22 - 2026-12-08
+
+**新增「不在战斗时显示」选项（设置页基础组，紧跟「启用」项下方，默认关闭）：勾选后战斗中不写入本插件的任何 ID 信息与 NPC 信息。** 存档键 `hideInCombat = false`（`InitDB.lua` 基础组；旧存档由「缺失键按 DB_DEFAULTS 补齐」机制自动获得，无需迁移）；三语标签 `L.HideInCombat` 分别为 Don't Show in Combat / 不在战斗时显示 / 不在戰鬥時顯示；`Options.lua` 用既有 `registerCheckbox` 注册，位置在 `enabled` 之后、`style` 之前。
+
+**战斗判定统一入口：`Core.lua` 新增 `ns.hideInCombat()`（`idTipExtDB.hideInCombat` + `InCombatLockdown()`，实时判定，战斗中切换选项立即生效），并接入 `ns.isEnabled(kind)`——所有经 `shouldAdd` / `ns.addLine` / `ns.collect` 的路径（Base 全模块、Cooldown、Core 的 bonus/gem/species/资料片 ID 等）自动生效。`addExpansionInfo` 的直写路径单独接入。绕过 `isEnabled` 的 `NPCInfo.lua` 直写路径（Unit postCall、Object postCall、相位切换聊天提示）逐一补 `ns.hideInCombat()` 守卫；`MountInfo.lua` 的 `process` / `addUnitMount` 原已无条件在战斗中 return，无需改动。**
+
+验证：全部 Lua 语法编译通过（lupa Lua 5.4）；全仓写入点枚举复核（`AddLine` / `AddDoubleLine` / `SetText` / `isEnabled`），无遗漏直写路径。
 
 ### 1.4.21 - 2026-11-29
 
@@ -323,6 +331,7 @@ idTip Extension / idTip 功能扩展版：基于 idTip，在魔兽世界 12.x �
 
 | 版本 | 日期 | 要点 |
 | --- | --- | --- |
+| 1.4.22 | 2026-12-08 | 新增「不在战斗时显示」选项（位于「启用」下方，默认开启），勾选后战斗中不写入任何 ID 与 NPC 信息；战斗判定统一入口 `ns.hideInCombat()` 并覆盖所有直写路径 |
 | 1.4.21 | 2026-11-29 | 新增 `/idtipdiag` 临时诊断开关，用于定位战斗中提示框导致的 secret 值污染报错（定位完成后移除） |
 | 1.4.20 | 2026-11-27 | 修复加载时 `script ran too long` 报错：移除 11.x 遗留的 ADDON_LOADED 全客户端帧遍历扫描，第三方提示框统一由全局 TooltipDataProcessor postCall 覆盖；修复法术书提示框不显示法术 ID（改用 12.x 的 `C_SpellBook.GetSpellBookItemInfo`） |
 | 1.4.19 | 2026-11-27 | 修复坐骑光环提示框不显示坐骑速度：改从 postCall 的 tooltipData 说明行取百分比，不再依赖已失效的光环索引 |
