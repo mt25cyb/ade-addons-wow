@@ -71,7 +71,7 @@ end)
 events:RegisterEvent("ADDON_LOADED")
 events:RegisterEvent("PLAYER_LOGIN")
 
-_G.SLASH_ADETIMEPANEL1 = "/atp"
+_G.SLASH_ADETIMEPANEL1 = "/adetp"
 _G.SLASH_ADETIMEPANEL2 = "/adeTimePanel"
 SlashCmdList["ADETIMEPANEL"] = function(msg)
     if not ns.db then ns:Init() end
