@@ -1,15 +1,35 @@
 {
   "$schema": "https://raw.githubusercontent.com/TradeSkillMaster/wowlua-ls/main/editors/vscode/wowluarc.schema.json",
+  "flavors": [
+    "retail"
+  ],
   "ignore": [
-    "z-ref_*/**",
+    "**/Libs/**",
+    "**/libs/**",
+    ".git/**",
+    ".vscode/**",
+    ".codebuddy/**",
     "wow-textures/**",
+    "z-ref_*/**",
     "_backup/**",
     "_temp/**",
     "_tools/**",
-    ".git/**",
-    ".codebuddy/**"
+    "wow_Locales_zhCN/Kemayo_HandyNotes/plugins/**"
   ],
-  "flavors": ["retail"],
+  "diagnostics": {
+    "enable": [
+      "need-check-nil"
+    ],
+    "disable": [
+      "nil-index",
+      "nil-table-key",
+      "implicit-nil-return",
+      "inject-field"
+    ]
+  },
+  "inference": {
+    "correlatedReturnOverloads": false
+  },
   "hint": {
     "enable": false
   },
