@@ -3,7 +3,7 @@
 ## Title-zhCN: |cff00AAFF[ADE]|r 清单追踪
 ## Title-zhTW: |cff00AAFF[ADE]|r 清單追蹤
 ## Author: ADE 阿德
-## Version: v7-r002-b008
+## Version: v7-r002-b011
 ## Category: -|cff00D9FF ade |r-
 ## Notes: Checklist-style tracker for events and profession knowledge points.
 ## Notes-zhCN: 清单式追踪面板：事件追踪与专业知识点。
@@ -29,5 +29,4 @@ Modules\EventTracker.lua
 Modules\ProfKnowledge.lua
 UI\RightClickMenu.lua
 UI\Panel.lua
-UI\WorldMapOverlay.lua
 UI\Settings.lua

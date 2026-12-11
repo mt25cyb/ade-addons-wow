@@ -12,7 +12,6 @@ _G.ADE_TrackList = ns
 local L = ns.L
 
 local MAX_CACHE = 10
-local MAX_EVENTS = 3
 local EXPIRED_KEEP_SECONDS = 300
 local UPCOMING_LIMIT_SECONDS = 3600
 local cached = nil
@@ -275,33 +274,6 @@ function ET.GetEntries()
             and ScheduledInMode(data, mode, now) then
             out[#out + 1] = data
         end
-    end
-    return out
-end
-
---- 世界地图最近 3 项：只取 scheduled，保持 DFCN overlay 原语义；
---- 仅由世界地图 overlay 调用，includeCompleted 缺省为 true。
-function ET.GetUpcoming(limit, includeCompleted)
-    limit = limit or MAX_EVENTS
-    if includeCompleted == nil then includeCompleted = true end
-    local now = time()
-    local out = {}
-    for attempt = 1, 2 do
-        local entries = cachedScheduled
-        if not entries then
-            BuildEntries()
-            entries = cachedScheduled or {}
-        end
-        for _, data in ipairs(entries) do
-            if #out >= limit then break end
-            if data.startTime and data.startTime + EXPIRED_KEEP_SECONDS > now
-                and (includeCompleted or not data.isCompleted) then
-                out[#out + 1] = data
-            end
-        end
-        if #out > 0 or attempt == 2 then break end
-        cached = nil
-        cachedScheduled = nil
     end
     return out
 end

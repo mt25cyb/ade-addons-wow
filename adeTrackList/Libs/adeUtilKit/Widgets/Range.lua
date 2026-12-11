@@ -27,7 +27,9 @@ function S.Range(spec)
     box:SetAutoFocus(false)
     box:SetJustifyH("CENTER")
     box:SetMaxLetters(8)
-    if NumberFont_Shadow_Small then box:SetFontObject(NumberFont_Shadow_Small) end
+    -- 值编辑框字号 12→10（NumberFont_Shadow_Small 无更小 FontObject，
+    -- 用 SetFont 保留 ARIALN 字体；阴影换 OUTLINE，SetFont 不支持阴影）。
+    box:SetFont("Fonts\\ARIALN.TTF", 10, "OUTLINE")
 
     if inline then
         local labelW = math.min(96, math.floor(colW * 0.34))

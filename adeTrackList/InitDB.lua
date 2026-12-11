@@ -33,7 +33,6 @@ local defaults = {
             event = { -- 事件追踪模块设置
                 enabled         = true,  -- modules.event.enabled：启用事件追踪
                 expanded        = true,  -- modules.event.expanded：事件模块展开状态
-                worldMapOverlay = true,  -- modules.event.worldMapOverlay：启用地图事件检测（世界地图叠加层）
                 showBar         = true,  -- modules.event.showBar：显示倒计时条
                 showCompleted   = false, -- modules.event.showCompleted：显示已完成的游戏活动
                 displayMode = "mixed",   -- modules.event.displayMode：显示范围（mixed=即将开始+进行中，upcoming=仅即将开始，ongoing=仅进行中，all=全部事件）

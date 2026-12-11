@@ -27,7 +27,7 @@ adeTrackList/
 ├── UI/
 │   ├── Panel.lua                 # 主面板（原生 CreateFrame）
 │   ├── Settings.lua              # v7.2 重写：S.Window.Create，3 页 720×600
-│   ├── WorldMapOverlay.lua / RightClickMenu.lua
+│   └── RightClickMenu.lua
 └── Libs/
     ├── embeds.xml
     ├── adeUtilKit/               # 24 碎片（Locale/Color/FramePosition/SettingsUI/Widgets/MinimapButton 链）
@@ -135,3 +135,24 @@ adeTrackList/
 - 进度条 bar 只在条目行显示（AddModuleRow 不操作），锚点无需改。
 
 验证：44 Lua 语法通过；锚定链核对（388/402/406 分组，430/438 条目）。
+
+## 2026-12-08 小地图图标选项统一
+
+文案统一为「显示小地图图标 / Show Minimap Icon / 顯示小地圖圖示」，功能统一为勾选=显示。adeStatPlus 的 minimap.hide 存档键加 get/set 反转；adeMinimapPlus 补缺失开关并新增本地化键 LABEL_MINIMAP_ICON。版本 v7-r002-b009。
+
+## 2026-12-08 滑动条值编辑框字号
+
+Widgets/Range.lua 值编辑框由 NumberFont_Shadow_Small（12px ARIALN+阴影）改为 SetFont("Fonts\ARIALN.TTF", 10, "OUTLINE")，字号 12→10（用户选小两号）。SetFont 不支持阴影，改用 OUTLINE。主库 !adeUtilKit 与 6 个内嵌副本共 7 份同步。版本 v7-r002-b010。
+
+## 移除「最近事件显示在世界地图」（v7-r002-b011）
+
+用户要求移除该功能（已独立为 `adeMapExt_EventTracker`）。全量引用点删除：
+
+- 删除 `UI/WorldMapOverlay.lua` 文件；TOC 去加载行。
+- `Core.lua` 去 `ns.WorldMapOverlay.Refresh()/Init()` 两处调用。
+- `UI/Settings.lua` 去 `modules.event.worldMapOverlay` 开关，SideBySide 退化为单个 showBar Toggle。
+- `InitDB.lua` 去 `modules.event.worldMapOverlay` 默认值。
+- `Modules/EventTracker.lua` 删除只服务该功能的 `GetUpcoming()` 与 `MAX_EVENTS`。
+- 三语删 `OPT_WORLD_MAP` / `_TIP` / `_DESC` 共 9 条；规划文档目录清单去 `WorldMapOverlay.lua`。
+- 全仓 grep `WorldMapOverlay|worldMapOverlay|OPT_WORLD_MAP|GetUpcoming` 零命中。
+- 需验证：事件追踪主面板与专业知识点功能不受影响，设置页事件分组正常。

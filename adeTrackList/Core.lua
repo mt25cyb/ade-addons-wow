@@ -77,7 +77,6 @@ function ns.RefreshAll()
     if ns.EventTracker then ns.EventTracker.Invalidate() end
     if ns.ProfKnowledge and ns.ProfKnowledge.Sync then ns.ProfKnowledge.Sync() end
     if ns.Panel then ns.Panel.Render() end
-    if ns.WorldMapOverlay then ns.WorldMapOverlay.Refresh() end
     if ns.RefreshSettings then ns.RefreshSettings() end
 end
 
@@ -296,11 +295,10 @@ eventFrame:SetScript("OnEvent", function(self, event, loaded)
     if ns.ProfKnowledge and ns.ProfKnowledge.Init then ns.ProfKnowledge.Init() end
     if ns.EventTracker then ns.EventTracker.Init() end
     if ns.Panel then ns.Panel.Init() end
-    if ns.WorldMapOverlay then ns.WorldMapOverlay.Init() end
     if ns.Minimap then ns.Minimap.Init() end
     if ns.Settings and ns.Settings.Init then ns.Settings.Init() end
     ns.ApplyAll()
     SlashCmdList["ADE_TRACKLIST"] = SlashHandler
-    SLASH_ADE_TRACKLIST1 = "/atl"
-    SLASH_ADE_TRACKLIST2 = "/tracklist"
+    SLASH_ADE_TRACKLIST1 = "/adetl"
+    SLASH_ADE_TRACKLIST2 = "/adetracklist"
 end)

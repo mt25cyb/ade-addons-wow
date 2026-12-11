@@ -84,10 +84,7 @@ end
 local function BuildEvent()
     S.Subheading(L.TAB_MODULES)
     S.Toggle({ key = "modules.event.enabled", label = L.OPT_MODULE_ENABLED })
-    S.SideBySide({
-        { kind = "Toggle", key = "modules.event.worldMapOverlay", label = L.OPT_WORLD_MAP },
-        { kind = "Toggle", key = "modules.event.showBar", label = L.OPT_SHOW_BAR },
-    })
+    S.Toggle({ key = "modules.event.showBar", label = L.OPT_SHOW_BAR })
     S.Toggle({ key = "modules.event.showCompleted", label = L.OPT_SHOW_COMPLETED })
     S.Select({ key = "modules.event.displayMode", label = L.OPT_DISPLAY_MODE, items = DISPLAY_MODES })
     S.Note(L.NOTE_EVENT)
