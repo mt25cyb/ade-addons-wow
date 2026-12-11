@@ -11,7 +11,7 @@
   - 其他语言为空表 + 同款元表，缺键回退 key = 英文原文。
 - key 约定：英文原文逐字对齐（含 `\124c` 颜色码等源码字面转义）；未翻译串自动回退英文。
 - 命名空间安全：各文件均以 `local addonname, internal = ...` 取共享命名空间（全局 `BPBID_Internal`），`internal.L` 对全部文件可见，无 CompassHUD 的 setfenv 环境问题。
-- 词条主档：`BattlePetBreedID_zhCN.lua`（53 条中英对照，唯一权威）；插件内 `BPBIDLocale.lua` 由 `_tools/_bpbid_build.py` 从主档生成。
+- 词条主档：`BattlePetBreedID_zhCN.lua`（53 条中英对照，唯一权威）；插件内 `BPBIDLocale.lua` 由 `_tools/BattlePetBreedID_build.py` 从主档生成。
 
 ## 翻译范围决策
 
@@ -37,9 +37,9 @@
 ## 重新应用
 
 1. 用上游新文件覆盖成果目录中的未改文件（BattlePetBreedID.lua、PetData.lua、BPBIDAccessOptions.lua、CHANGELOG.md）。
-2. 若上游改动 `BreedTooltips.lua` / `OptionsPanel.lua`：对照新版重新执行 `python _tools/_bpbid_build.py`（逐条断言命中数，上游行文变化会报错并指出锚点）。
+2. 若上游改动 `BreedTooltips.lua` / `OptionsPanel.lua`：对照新版重新执行 `python _tools/BattlePetBreedID_build.py`（逐条断言命中数，上游行文变化会报错并指出锚点）。
 3. 对照上游新增/改动的英文串更新主档 `BattlePetBreedID_zhCN.lua` 后重跑构建。
-4. `python _tools/_bpbid_verify.py` 做语法 + 残留校验，整目录覆盖游戏插件目录。
+4. `python _tools/BattlePetBreedID_verify.py` 做语法 + 残留校验，整目录覆盖游戏插件目录。
 
 ## 实机验证清单
 

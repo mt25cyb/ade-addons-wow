@@ -1,6 +1,6 @@
 -- GoodRange v0.13.0 · zhCN 本地化（基准 enUS v0.13.0）
 -- 译文底子：社区爱好者汉化 v0.11.3（145 条）；v0.12/v0.13 新增与改动串自译，/grange 调试输出全译。
--- 本文件是词条唯一权威；插件内 zhCN.lua 由 _tools/_gr_build.py 从本表生成。
+-- 本文件是词条唯一权威；插件内 zhCN.lua 由 _tools/GoodRange_build.py 从本表生成。
 
 local zhCN = {
   ["Not shown for this target: friendly NPCs and the Show settings skip it."] = "此目标不显示：友善NPC以及“显示”设置会跳过它。",

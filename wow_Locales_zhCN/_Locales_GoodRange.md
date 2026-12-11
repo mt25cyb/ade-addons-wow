@@ -6,7 +6,7 @@
 
 - 上游基线：**v0.13.0**（`GoodRange.toc:5`，`## Interface: 120107, 120105, 16001, 20506`）。
 - 社区参考：`_temp/GoodRange_zhCN/`，v0.11.3，`zhCN.lua` 共 145 条（其中 1 条 key 为多行拼接，纯 String-key 提取只拿到 144 条）。
-- 主档：`GoodRange_zhCN.lua`，**173 条**，是词条唯一权威；插件内 `zhCN.lua` 由 `_tools/_gr_build.py` 从主档生成。
+- 主档：`GoodRange_zhCN.lua`，**173 条**，是词条唯一权威；插件内 `zhCN.lua` 由 `_tools/GoodRange_build.py` 从主档生成。
 - 译文来源：社区 145 条沿用；上游 v0.12/v0.13 改写的 4 条旧串按新英文 key 重译；其余新增串与 `/grange` 调试输出自译。占位符 `%s` / `%d` / `%.2f`、颜色码 `|cffffd100..|r`、`\194\183`（`·`）转义结构全部保留。
 
 ## 机制
@@ -36,16 +36,16 @@
 
 ## 重新应用
 
-**构建唯一权威源是纯净上游快照** `wow_Locales_zhCN/_gr_upstream_v0.13.0/`，不是游戏镜像（镜像是已本地化产物，不能作源）。快照由脚本的逆变换从成果目录生成，已验证 `python _tools/_gr_build.py` 连续两次产物 md5 完全一致（幂等）。
+**构建唯一权威源是纯净上游快照** `wow_Locales_zhCN/_gr_upstream_v0.13.0/`，不是游戏镜像（镜像是已本地化产物，不能作源）。快照由脚本的逆变换从成果目录生成，已验证 `python _tools/GoodRange_build.py` 连续两次产物 md5 完全一致（幂等）。
 
 1. 上游升级时：用新版整目录覆盖 `wow_Locales_zhCN/_gr_upstream_v0.13.0/`（去掉 `Locales.lua` / `zhCN.lua`，TOC 还原为无这两行的原版）；同版重装则无需动快照。
 2. 对照新版 enUS 文案更新主档 `GoodRange_zhCN.lua`（格式 `-- <插件> <版本> · zhCN 本地化（基准 enUS <版本>）` 首行 + `local zhCN = {...}` + `return zhCN`）。
-3. 运行 `python _tools/_gr_build.py`：从快照出发逐条断言锚点命中数，生成 `wow_Locales_zhCN/GoodRange/`；上游行文变化会立即报出具体锚点，按新版调整 `_gr_build.py` 中的 `e.rep(...)` 规则。
-4. 运行 `python _tools/_gr_verify.py`：校验语法、key 齐平、译文覆盖、加载序、版本头。
+3. 运行 `python _tools/GoodRange_build.py`：从快照出发逐条断言锚点命中数，生成 `wow_Locales_zhCN/GoodRange/`；上游行文变化会立即报出具体锚点，按新版调整 `GoodRange_build.py` 中的 `e.rep(...)` 规则。
+4. 运行 `python _tools/GoodRange_verify.py`：校验语法、key 齐平、译文覆盖、加载序、版本头。
 5. 把成果目录整体覆盖游戏插件目录（含 `z-ref_retail_Interface_AddOns/GoodRange/` 镜像）。
 6. 更新 `_tools/zhcn_check_versions.py` 的版本基线（登记名 `GoodRange` → `GoodRange_zhCN.lua`）。
 
-首次建立快照 / 快照丢失时：`python _tools/_gr_build.py --snapshot` 会从当前成果目录逆变换重建一份纯净上游到 `_gr_upstream_v0.13.0/`（退出前请确认快照内容与上游发布包一致）。
+首次建立快照 / 快照丢失时：`python _tools/GoodRange_build.py --snapshot` 会从当前成果目录逆变换重建一份纯净上游到 `_gr_upstream_v0.13.0/`（退出前请确认快照内容与上游发布包一致）。
 
 E 类源码改造**不走** `zhcn_sync.py`；重装后须重跑上述构建流程。
 

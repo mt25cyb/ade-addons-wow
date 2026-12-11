@@ -27,7 +27,7 @@
 - 同日第三次更新 3.1.3 → 3.2.1（跨 3.2.0）：这次有实际文案新增——enUS 102 / zhCN 95，缺 7 键（`SPELL_REAGENT` + 6 条 `SETTINGS_*SPELL_REAGENT*`）。读 enUS 原文、`Settings.lua:268-291` 与 `Utils.lua:441` 语境后自译补齐：tooltip 标签「法术:」、设置页「职业法术施法材料」分组与 3 个开关的名称/说明。主档 bump 至 3.2.1，回同步；diff 102/102 零缺失、check_versions MATCH、dry-run EQUAL。
 - 术语补记：从 wowhead CN `spell=546` 确认「水上行走」（同页写明施法材料为鱼油）、`item=17058` 确认「鱼油」（繁体页与简体数据库交叉印证）；两条以 `source=wowhead` 入 `wow_dict`，并补 `term/Reagent → 施法材料`。三项均 `status=confirmed`。
 - E 类项目单独核查（均不走 `zhcn_sync.py`）：
-  - GoodRange v0.13.0：成果目录与镜像 `diff -rq` EQUAL，`_gr_verify.py` 六项全过。
+  - GoodRange v0.13.0：成果目录与镜像 `diff -rq` EQUAL，`GoodRange_verify.py` 六项全过。
   - CompassHUD：成果目录内全部改造文件与镜像逐字节一致，无需动作。
   - BattlePetBreedID：成果目录与镜像 `diff -rq` EQUAL，无需动作。
   - Kemayo HandyNotes：上游 v177 大规模重构并重命名，新版本改为标准 A 类且上游自带完整 zhCN；旧 E 类成果（v13–v112）不适用，本项目不覆盖上游自带 zhCN。后续若要维护 v177，应按 A 类重新登记主档与 sync 落点（待用户确认）。

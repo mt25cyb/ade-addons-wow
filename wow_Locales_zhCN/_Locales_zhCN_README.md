@@ -49,8 +49,8 @@
 | `_tools/zhcn_sync.py` | 把子项目语言文件同步进镜像。默认同步所有不一致文件；`--dry-run` 只报告；`--plugin <名>` 指定插件；`--list` 列出登记表。`ADDONS` 登记文件级落点（`UNINSTALLED` / `NO_LOCALE`），`PATCHES` 登记 D 类补丁整目录。 |
 | `_tools/zhcn_check_versions.py` | 语言文件首行版本头 vs 镜像 TOC `## Version:` 的基线核对；版本升高 = 插件已更新，需对照 enUS 复查。支持标准版本头与套件旧式头 `-- <名> <版本> (zhCN 汉化 / Ade)`。 |
 | `_tools/zhcn_diff_keys.py` | enUS ↔ zhCN key 齐平比对（缺失 / 多余 / 值相同）。支持方括号型、点号型、多行长括号字符串、跨行赋值、AceLocale 同文件分段；enUS 基准支持常规文件、`list`（字符串清单表）、`scan`（扫源码 `L[...]` 调用点）。 |
-| `_tools/_gr_build.py` / `_tools/_gr_verify.py` | E 类 GoodRange 专用：从上游源码 + 主档重建完整改造插件，并校验语法、key 齐平、译文覆盖、加载序、版本头。 |
-| `_tools/_bpbid_build.py` / `_tools/_bpbid_verify.py` | E 类 BattlePetBreedID 专用：从主档生成 `BPBIDLocale.lua`，逐条断言锚点命中数并做残留校验。 |
+| `_tools/GoodRange_build.py` / `_tools/GoodRange_verify.py` | E 类 GoodRange 专用：从上游源码 + 主档重建完整改造插件，并校验语法、key 齐平、译文覆盖、加载序、版本头。 |
+| `_tools/BattlePetBreedID_build.py` / `_tools/BattlePetBreedID_verify.py` | E 类 BattlePetBreedID 专用：从主档生成 `BPBIDLocale.lua`，逐条断言锚点命中数并做残留校验。 |
 | `_tools/_kemayo_*.py` | Kemayo HandyNotes 系列专用：提取、简转繁、构建、校验。 |
 | `_tools/CompassHUD_zhCN_Locations-apply.ps1` | CompassHUD 一键应用：核对版本 → 主档刷新成果目录 → 整体覆盖 → 哨兵行核验。 |
 
