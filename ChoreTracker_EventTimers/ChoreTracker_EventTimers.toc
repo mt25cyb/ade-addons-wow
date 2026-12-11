@@ -1,0 +1,19 @@
+## Interface: 120105
+## Title: ChoreTracker - Event Timers
+## Notes: 为 ChoreTracker 补齐资料片事件计时（军团突袭、阵营突袭、折磨者、元素风暴、幼鳞日托所）。
+## Version: 1.0.1
+## Author: ADE 阿德
+## IconTexture: Interface\AddOns\ChoreTracker\Assets\icon.blp
+## Dependencies: ChoreTracker
+## Category: Quests
+
+Locales\enUS.lua
+Locales\zhCN.lua
+Core\Registry.lua
+Core\Phase.lua
+Core\Names.lua
+Data\Legion.lua
+Data\BattleForAzeroth.lua
+Data\Shadowlands.lua
+Data\Dragonflight.lua
+Init.lua
